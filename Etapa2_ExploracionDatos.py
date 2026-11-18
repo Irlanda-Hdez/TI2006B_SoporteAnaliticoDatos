@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 df = pd.read_excel('Catalogo_Colaboradores.xlsx')
 
 # Mostrar las primeras 5 filas
-display(df.head())
+print(df.head())
 
 
 
@@ -24,7 +24,7 @@ df.info()
 # Mostrar el total de nulos por columna ordenados de mayor a menor
 print("\n=== Cantidad de valores nulos por columna ===")
 nulos_por_columna = df.isnull().sum()
-display(nulos_por_columna[nulos_por_columna > 0])
+print(nulos_por_columna[nulos_por_columna > 0])
 
 # ============================================================================
 # 03 | Distribución de estatus, nómina, departamento y puesto
@@ -38,7 +38,7 @@ def distribucion_definida(columna, max_categorias=20):
     serie = df[columna].astype("string").str.strip()
     serie = serie[serie.notna() & ~serie.str.upper().isin(excluir_en_descriptivos)]
     print(f"\n{columna} — distribución de categorías registradas:")
-    display(serie.value_counts().head(max_categorias).rename_axis(columna)
+    print(serie.value_counts().head(max_categorias).rename_axis(columna)
             .reset_index(name="Colaboradores"))
 
 for variable in ["Estatus", "Tipo Nómina", "Departamento", "Puesto"]:
@@ -53,7 +53,7 @@ for variable in ["Estatus", "Tipo Nómina", "Departamento", "Puesto"]:
 if "Fecha Incorporación" in df.columns:
     fechas = pd.to_datetime(df["Fecha Incorporación"], errors="coerce")
     incorporaciones = fechas.dt.year.dropna().astype(int).value_counts().sort_index()
-    display(incorporaciones.rename_axis("Año de incorporación").reset_index(name="Registros"))
+    print(incorporaciones.rename_axis("Año de incorporación").reset_index(name="Registros"))
     if not incorporaciones.empty:
         incorporaciones.plot(kind="bar", figsize=(9, 4), title="Incorporaciones registradas por año")
         plt.ylabel("Número de registros")
@@ -72,7 +72,7 @@ for columna in columnas_monetarias:
 
 if all(c in montos.columns for c in ["Sueldo Neto Total", "Sueldo Total Integrado"]):
     print("\nResumen agregado de los dos importes registrados:")
-    display(montos[["Sueldo Neto Total", "Sueldo Total Integrado"]]
+    print(montos[["Sueldo Neto Total", "Sueldo Total Integrado"]]
             .describe().loc[["count", "mean", "50%", "min", "max"]].round(2))
     ambos = montos[["Sueldo Neto Total", "Sueldo Total Integrado"]].dropna()
     if not ambos.empty:
@@ -124,7 +124,7 @@ for archivo in archivos_adicionales:
             print(f"Dimensiones: {df_temp.shape[0]} filas, {df_temp.shape[1]} columnas")
             print(f"Columnas: {list(df_temp.columns)}")
             print(f"{'='*50}")
-            display(df_temp.head(3))
+            print(df_temp.head(3))
         except Exception as e:
             print(f"Error al leer {archivo}: {e}")
     else:
@@ -188,7 +188,7 @@ df_corr = pd.DataFrame({
 top_correlaciones = df_corr.sort_values(by='Corr_Sueldo_Neto', ascending=False).head(15)
 
 print("=== Top 15 Habilidades con mayor correlación con el Sueldo Neto Total ===")
-display(top_correlaciones)
+print(top_correlaciones)
 
 # 5. Visualización gráfica de las correlaciones más significativas
 plt.figure(figsize=(10, 6))
@@ -248,7 +248,7 @@ if os.path.exists(ruta_asignaciones):
     colab_por_proyecto.columns = ['Proyecto', 'Colaboradores Únicos']
 
     print("=== Distribución de Colaboradores Únicos por Proyecto ===")
-    display(colab_por_proyecto)
+    print(colab_por_proyecto)
 
     # Generar la gráfica de distribución
     plt.figure(figsize=(12, 6))
@@ -290,7 +290,7 @@ if os.path.exists(ruta_clientes):
     df_proyectos_fechas = df_proyectos_fechas.sort_values(by='Fecha Inicio', ascending=True)
 
     print("=== Catálogo de Proyectos con su Rango de Fechas ===")
-    display(df_proyectos_fechas)
+    print(df_proyectos_fechas)
 
     # Filtrar proyectos que están vigentes actualmente (considerando la fecha actual de ejecución)
     hoy = pd.Timestamp.now()
@@ -300,7 +300,7 @@ if os.path.exists(ruta_clientes):
     ]
 
     print(f"\n=== Proyectos Activos Hoy ({hoy.strftime('%Y-%m-%d')}) ===")
-    display(proyectos_activos_hoy)
+    print(proyectos_activos_hoy)
 else:
     print(f"No se encontró el archivo {ruta_clientes}.")
 
@@ -337,7 +337,7 @@ if os.path.exists(ruta_asig) and os.path.exists(ruta_colab):
     resumen_costos = resumen_costos.sort_values(by='Sueldo Total Integrado', ascending=False)
 
     print("=== Costo Mensual de Nómina por Proyecto ===")
-    display(resumen_costos.style.format({
+    print(resumen_costos.style.format({
         'Sueldo Neto Total': '${:,.2f}',
         'Sueldo Total Integrado': '${:,.2f}'
     }))
