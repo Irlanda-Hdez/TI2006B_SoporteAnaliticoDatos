@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototipo OT Consulting v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tablero de trabajo para el socio formador, sobrio y honesto con lo simulado.
+   IDEA: cartel de laboratorio; panel de control de escenarios a la izquierda del análisis.
+   PICTURE: la barra de capacidad (horas asignadas SIM vs. libres) y los parámetros que la mueven.
+   COLOUR and TYPE: azul oxford #0b1f4b; azul = dato original, naranja = SIM (como en la guía del equipo); Red Hat.
+   LAYOUT: banda de título, parámetros, KPIs y secciones en rejilla que se apila en celular. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#070f26);--panel:light-dark(#fff,#0f1a3a);--ink:light-dark(#0b1f4b,#e8ecf7);--muted:light-dark(#5a6788,#9aa6c4);--line:light-dark(#dfe4f0,#22305a);--navy:#0b1f4b;--orig:light-dark(#2f5bd3,#7f9ef5);--sim:#e8590c;--simsoft:light-dark(#fff0e6,#3a2312);--soft:light-dark(#e6ebf7,#1b2852)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;margin:0;line-height:1.1;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--navy);color:#fff;padding:clamp(24px,4vw,46px) max(5vw,16px) clamp(44px,5vw,60px)}
+.top h1{font-size:clamp(28px,4vw,44px)}.top h1 b{color:#ff9a5c}
+.top p{margin:8px 0 0;color:#c8d2ee;max-width:78ch}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 8px;border-radius:99px;vertical-align:2px;white-space:nowrap}
+.tag.o{background:#dfe7fb;color:#1d3f9e}.tag.s{background:#ffe3d1;color:#9a3a05}
+.band{padding:clamp(16px,2.6vw,28px) max(5vw,16px)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.card.sim{border-top:4px solid var(--sim)}.card.orig{border-top:4px solid var(--orig)}
+.params{margin-top:-40px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 18px;margin-top:10px}
+.pgrid label{display:grid;gap:2px;font-size:13px;font-weight:600;color:var(--muted)}
+.pgrid output{font:700 20px "Red Hat Display",sans-serif;color:var(--ink)}
+.pgrid small{font-weight:400}
+input[type=range]{width:100%;accent-color:var(--sim);min-height:30px}
+select,input[type=number]{font:16px "Red Hat Text",sans-serif;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+button{font:600 15px "Red Hat Text",sans-serif;min-height:44px;padding:6px 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+:focus-visible{outline:3px solid var(--sim);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;border-left:4px solid var(--orig)}
+.kpi.s{border-left-color:var(--sim)}
+.kpi .n{font:700 clamp(20px,2vw,26px)/1.1 "Red Hat Display",sans-serif;white-space:nowrap}
+.kpi .l{color:var(--muted);font-size:14px}
+.sec{font-size:clamp(22px,2.6vw,30px);margin:6px 0 2px}
+.sub{color:var(--muted);font-size:14px;margin:4px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px}
+.bars{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 7.5em;gap:10px;align-items:center;font-size:14px}
+.wide .bar{grid-template-columns:minmax(0,20em) minmax(0,1fr) 7.5em}.bar .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track{position:relative;background:var(--soft);border-radius:5px;height:22px;display:flex;overflow:hidden}
+.track div{height:100%}
+.bar .v{text-align:right;font-weight:600;white-space:nowrap}
+.range{position:absolute;top:9px;height:4px;background:var(--ink);opacity:.35;border-radius:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.note{font-size:13px;color:var(--muted);margin-top:12px;border-left:3px solid var(--sim);padding-left:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:var(--navy);color:#fff;text-align:left;padding:8px 10px;font-weight:600;position:sticky;top:0;z-index:1}
+th.s{background:#9a3a05}
+td{padding:7px 10px;border-bottom:1px solid var(--line)}
+tbody tr:nth-child(even) td{background:var(--soft)}
+td.num{text-align:right;white-space:nowrap}
+.scroll{overflow:auto;max-height:480px}
+.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:12px}
+.filters label{display:grid;gap:4px;font-size:13px;color:var(--muted);font-weight:600}
+.empty{color:var(--muted);font-style:italic}
+footer{color:var(--muted);font-size:13px}
+@media(max-width:600px){.bar,.wide .bar{grid-template-columns:minmax(0,6.5em) minmax(0,1fr) 6.5em}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;font-weight:600;color:var(--muted)}.stack td:empty{display:none}.params{margin-top:-30px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <h1 id="titulo">Capacidad y costos del talento de OT Consulting</h1>
+  <p>Prototipo con la base de datos enriquecida del equipo. <span class="tag o">Original</span> = dato del caso. <span class="tag s">SIM</span> = escenario calculado con supuestos por validar; no es un dato confirmado. Solo se muestra el ID de cada colaborador.</p>
+</div></header>
+
+<main class="wrap">
+<section class="band params" style="padding-bottom:0">
+  <div class="card sim" id="parametros">
+    <div class="row"><h2 style="font-size:20px">Parámetros del escenario</h2><button id="reset" type="button">Restablecer valores del Excel</button></div>
+    <div class="pgrid" id="pgrid"></div>
+  </div>
+</section>
+
+<section class="band"><div class="kpis" id="kpis"></div></section>
+
+<section class="band" style="padding-top:0" id="sec-capacidad">
+  <h2 class="sec">1. Capacidad mensual por nivel</h2>
+  <p class="sub">Horas asignadas SIM vs. horas libres SIM sobre la capacidad de referencia. Son capacidad teórica, no horas trabajadas.</p>
+  <div class="grid">
+    <div class="card sim" id="card-cap">
+      <h3>Horas por nivel integrado</h3>
+      <div class="bars" id="barCap" style="margin-top:12px"></div>
+      <div class="legend"><span><i style="background:var(--sim)"></i>Asignadas SIM</span><span><i style="background:var(--soft);border:1px solid var(--line)"></i>Libres SIM</span></div>
+    </div>
+    <div class="card orig" id="card-ocup">
+      <h3>Colaboradores según proyectos en curso</h3>
+      <div class="bars" id="barOcup" style="margin-top:12px"></div>
+      <p class="note">"Proyectos en curso" es un conteo; no equivale a horas de ocupación.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" id="sec-costos">
+  <h2 class="sec">2. Costo por hora ajustado por nivel</h2>
+  <p class="sub">Costo mensual integrado ÷ horas mensuales × (1 + carga administrativa). La barra es el promedio; la línea gris, del mínimo al máximo del nivel.</p>
+  <div class="card orig" id="card-costo">
+    <div class="bars" id="barCosto"></div>
+    <p class="note" id="notaCosto"></p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" id="sec-proyectos">
+  <h2 class="sec">3. Escenarios por proyecto</h2>
+  <p class="sub">Costo mensual del equipo SIM e ingreso objetivo SIM para el margen elegido. Los proyectos sin asignaciones no tienen escenario.</p>
+  <div class="card sim" id="card-proy-bar">
+    <h3>Costo del equipo vs. ingreso objetivo (mensual)</h3>
+    <div class="bars wide" id="barProy" style="margin-top:12px"></div>
+    <div class="legend"><span><i style="background:var(--sim)"></i>Costo mensual equipo SIM</span><span><i style="background:#f7b58c"></i>Margen hasta el ingreso objetivo SIM</span></div>
+  </div>
+  <div class="card" style="margin-top:16px" id="card-proy-tabla">
+    <div class="scroll"><table class="stack" id="tProy"><thead><tr><th>Cliente</th><th>Proyecto</th><th>Estatus</th><th>Consultores</th><th>Composición observada</th><th class="s">Horas/mes SIM</th><th class="s">Costo equipo SIM</th><th class="s">Ingreso objetivo SIM</th></tr></thead><tbody></tbody></table></div>
+    <p class="note">Las habilidades avanzadas observadas son referencia del equipo actual, no requisitos del proyecto.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" id="sec-consulta">
+  <h2 class="sec">4. Consulta de colaboradores</h2>
+  <p class="sub">Filtra por nivel, horas libres SIM y habilidad. Sirve para explorar opciones; no es un recomendador.</p>
+  <div class="card" id="card-consulta">
+    <div class="filters">
+      <label>Nivel<select id="fNivel"></select></label>
+      <label>Horas libres SIM mínimas<select id="fLibres"><option value="0">Cualquiera</option><option value="1">Más de 0</option><option value="88">88 o más (½ mes)</option><option value="176">176 (sin asignación)</option></select></label>
+      <label>Habilidad<select id="fHab"><option value="">Cualquiera</option></select></label>
+      <label>Nivel mínimo de habilidad<select id="fDom"><option value="1">Básico</option><option value="2">Intermedio</option><option value="3" selected>Avanzado</option><option value="4">Experto</option></select></label>
+    </div>
+    <p class="sub" id="resConsulta"></p>
+    <div class="scroll"><table class="stack" id="tCol"><thead><tr><th>ID</th><th>Puesto original</th><th>Nivel</th><th>Costo hora ajustado</th><th>Vs. su nivel</th><th class="s">Horas asignadas SIM</th><th class="s">Horas libres SIM</th><th class="s">Tarifa sugerida SIM</th><th>Habilidades</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" id="sec-pend">
+  <h2 class="sec">5. Supuestos por validar y datos que faltan</h2>
+  <div class="card scroll" style="max-height:none"><table class="stack"><thead><tr><th>Tema</th><th>Cómo está hoy</th><th>Qué necesitamos de OT Consulting</th></tr></thead><tbody id="tPend"></tbody></table></div>
+</section>
+
+<footer class="band">Fuente: OT_Consulting_Base_Datos_Enriquecida.xlsx (hojas Colaboradores analisis, Asignaciones estimadas, Proyectos escenarios y Habilidades referencia) y Catálogo de habilidades. Datos de prueba del caso académico; las columnas SIM se recalculan con las mismas fórmulas del Excel.</footer>
+</main>
+
+<script>
+{
+const D = /*__DATOS__*/null;
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = (n, d = 0) => n == null || !isFinite(n) ? '—' : n.toLocaleString('es-MX', {minimumFractionDigits: d, maximumFractionDigits: d});
+const money = (n, d = 2) => n == null || !isFinite(n) ? '—' : '$' + fmt(n, d);
+const pct = n => n == null || !isFinite(n) ? '—' : (n > 0 ? '+' : '') + fmt(n * 100, 0) + '%';
+const NIV = ['Básico','Intermedio','Avanzado','Experto'];
+const ORDEN = ['Gerente','Senior','Analista','Practicante','Sin validar'];
+
+const P0 = {...D.params};
+const DEF = [
+  ['horas', 'Horas mensuales', 120, 200, 1, v => fmt(v) + ' h', 'Referencia OT Consulting'],
+  ['carga', 'Carga administrativa', 0, 0.5, 0.01, v => fmt(v * 100) + '%', 'Referencia OT Consulting'],
+  ['ded_asig', 'Dedicación "Asignación"', 0.1, 1, 0.05, v => fmt(v * 100) + '%', 'Supuesto del equipo'],
+  ['ded_proy', 'Dedicación "Proyecto"', 0.1, 1, 0.05, v => fmt(v * 100) + '%', 'Supuesto del equipo'],
+  ['ocupacion', 'Ocupación facturable', 0.4, 1, 0.05, v => fmt(v * 100) + '%', 'Supuesto del equipo'],
+  ['margen', 'Margen objetivo', 0, 0.6, 0.01, v => fmt(v * 100) + '%', 'Supuesto del equipo'],
+];
+let P = {...P0};
+$('pgrid').innerHTML = DEF.map(([k, l, mn, mx, st, , src]) => `<label for="p-${k}">${esc(l)} <small>(${esc(src)})</small><output id="o-${k}"></output><input type="range" id="p-${k}" min="${mn}" max="${mx}" step="${st}"></label>`).join('');
+const setInputs = () => DEF.forEach(([k, , , , , f]) => { $('p-' + k).value = P[k]; $('o-' + k).textContent = f(P[k]); });
+
+// Mismas fórmulas que el Excel del equipo
+function calcular() {
+  const col = D.colaboradores.map(([id, puesto, nivel, cm, proyectos, fin, cob]) => {
+    const base = cm > 0 ? cm / P.horas : null;
+    return {id, puesto, nivel, cm, proyectos, fin, cob, aj: base == null ? null : base * (1 + P.carga)};
+  });
+  const byId = new Map(col.map(c => [c.id, c]));
+  const prom = {};
+  ORDEN.forEach(n => { const v = col.filter(c => c.nivel === n && c.aj != null).map(c => c.aj); prom[n] = v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; });
+  col.forEach(c => { c.prom = c.nivel === 'Sin validar' || c.aj == null ? null : prom[c.nivel]; c.dif = c.prom ? c.aj / c.prom - 1 : null; });
+  const pesoSum = new Map();
+  const asig = D.asignaciones.map(([id, cliente, proyecto, tipo, fin]) => { const w = tipo === 'Asignación' ? P.ded_asig : P.ded_proy; pesoSum.set(id, (pesoSum.get(id) || 0) + w); return {id, cliente, proyecto, tipo, fin, w}; });
+  asig.forEach(a => { const c = byId.get(a.id); a.horas = P.horas * a.w / Math.max(1, pesoSum.get(a.id)); a.costo = c && c.aj != null ? a.horas * c.aj : null; });
+  col.forEach(c => {
+    c.hAsig = asig.filter(a => a.id === c.id).reduce((s, a) => s + a.horas, 0);
+    c.hLib = Math.max(0, P.horas - c.hAsig);
+    c.tarEq = c.aj == null ? null : c.aj / P.ocupacion;
+    c.tarSug = c.tarEq == null ? null : c.tarEq / (1 - P.margen);
+    c.ingPot = c.tarSug == null ? null : c.tarSug * P.horas * P.ocupacion;
+  });
+  const proy = D.proyectos.map(([cliente, proyecto, estatus, consultores, comp, habs]) => {
+    const as = asig.filter(a => a.cliente === cliente && a.proyecto === proyecto);
+    const horas = as.length ? as.reduce((s, a) => s + a.horas, 0) : null;
+    const costo = as.length && as.every(a => a.costo != null) ? as.reduce((s, a) => s + a.costo, 0) : null;
+    return {cliente, proyecto, estatus, consultores, comp, habs, horas, costo, ingreso: costo == null ? null : costo / (1 - P.margen)};
+  });
+  return {col, asig, proy, prom};
+}
+
+function bars(el, rows) {
+  const max = Math.max(1, ...rows.map(r => r.max));
+  el.innerHTML = rows.map(r => `<div class="bar" title="${esc(r.t)}"><span class="t">${esc(r.t)}</span><span class="track">${r.segs.map(s => `<div style="width:${s.v / max * 100}%;background:${s.c}" title="${esc(s.tip || '')}"></div>`).join('')}${r.range ? `<span class="range" style="left:${r.range[0] / max * 100}%;width:${(r.range[1] - r.range[0]) / max * 100}%"></span>` : ''}</span><span class="v">${esc(r.label)}</span></div>`).join('') || '<p class="empty">Sin datos.</p>';
+}
+
+// Opciones de la consulta
+$('fNivel').innerHTML = '<option value="">Todos</option>' + ORDEN.map(n => `<option>${esc(n)}</option>`).join('');
+const habCount = new Map(); D.habilidades.forEach(h => habCount.set(h[1], (habCount.get(h[1]) || 0) + 1));
+const grupos = [...new Set(D.hab_cat.map(h => h[2]))];
+$('fHab').innerHTML += grupos.map(g => `<optgroup label="${esc(g)}">${D.hab_cat.map((h, i) => [h, i]).filter(([h]) => h[2] === g).map(([h, i]) => `<option value="${i}">${esc(h[0])}</option>`).join('')}</optgroup>`).join('');
+const habDe = new Map(); D.habilidades.forEach(([id, j, n]) => { if (!habDe.has(id)) habDe.set(id, new Map()); habDe.get(id).set(j, n); });
+
+let R;
+function render() {
+  R = calcular();
+  const {col, asig, proy} = R;
+  const cap = col.length * P.horas, hA = col.reduce((s, c) => s + c.hAsig, 0);
+  const costoAsig = asig.reduce((s, a) => s + (a.costo || 0), 0);
+  const ingObj = proy.reduce((s, p) => s + (p.ingreso || 0), 0);
+  const conProy = col.filter(c => c.proyectos > 0).length;
+  $('titulo').innerHTML = `Se usa el <b>${esc(fmt(hA / cap * 100))}%</b> de la capacidad mensual del talento activo`;
+  $('kpis').innerHTML = [
+    ['', fmt(col.length), 'Colaboradores activos'],
+    ['', fmt(conProy), 'Con proyecto en curso'],
+    ['', fmt(col.length - conProy), 'Sin proyecto en curso'],
+    ['s', fmt(hA) + ' h', `Horas asignadas SIM de ${fmt(cap)} h`],
+    ['s', money(costoAsig, 0), 'Costo mensual asignado SIM'],
+    ['s', money(ingObj, 0), 'Ingreso objetivo mensual SIM'],
+  ].map(([c, n, l]) => `<div class="kpi ${c}"><div class="n">${esc(n)}</div><div class="l">${esc(l)}</div></div>`).join('');
+
+  // 1. Capacidad
+  bars($('barCap'), ORDEN.map(n => { const g = col.filter(c => c.nivel === n); const a = g.reduce((s, c) => s + c.hAsig, 0), t = g.length * P.horas; return {t: `${n} (${g.length})`, max: t, segs: [{v: a, c: 'var(--sim)', tip: 'Asignadas SIM: ' + fmt(a) + ' h'}], label: fmt(a) + ' / ' + fmt(t) + ' h'}; }).map((r, _, all) => ({...r, max: Math.max(...all.map(x => x.max))})));
+  bars($('barOcup'), [0, 1, 2].map(k => { const v = col.filter(c => c.proyectos === k).length; return {t: k === 1 ? '1 proyecto' : k + ' proyectos', max: col.length, segs: [{v, c: 'var(--orig)'}], label: fmt(v)}; }));
+
+  // 2. Costos por nivel
+  bars($('barCosto'), ORDEN.map(n => { const v = col.filter(c => c.nivel === n && c.aj != null).map(c => c.aj); if (!v.length) return null; const avg = v.reduce((a, b) => a + b, 0) / v.length; return {t: `${n} (${v.length})`, max: Math.max(...col.filter(c => c.aj != null).map(c => c.aj)), segs: [{v: avg, c: 'var(--orig)', tip: 'Promedio'}], range: [Math.min(...v), Math.max(...v)], label: money(avg) + '/h'}; }).filter(Boolean).map((r, _, all) => ({...r, max: all[0].max})));
+  const sinCosto = col.filter(c => c.aj == null).length, conCosto = col.filter(c => c.aj != null);
+  $('notaCosto').textContent = `Promedio general: ${money(conCosto.reduce((s, c) => s + c.aj, 0) / conCosto.length)}/h. ${sinCosto} colaboradores no tienen costo válido y no se incluyen. "Sin validar" no se compara contra un nivel porque su puesto no tiene equivalencia confirmada.`;
+
+  // 3. Proyectos
+  const conEsc = proy.filter(p => p.costo != null).sort((a, b) => b.ingreso - a.ingreso);
+  const maxI = Math.max(1, ...conEsc.map(p => p.ingreso));
+  bars($('barProy'), conEsc.map(p => ({t: `${p.cliente} · ${p.proyecto}`, max: maxI, segs: [{v: p.costo, c: 'var(--sim)', tip: 'Costo: ' + money(p.costo, 0)}, {v: p.ingreso - p.costo, c: '#f7b58c', tip: 'Margen: ' + money(p.ingreso - p.costo, 0)}], label: money(p.ingreso, 0)})));
+  $('tProy').tBodies[0].innerHTML = proy.slice().sort((a, b) => (b.ingreso ?? -1) - (a.ingreso ?? -1)).map(p => `<tr><td>${esc(p.cliente)}</td><td>${esc(p.proyecto)}</td><td>${esc(p.estatus)}</td><td class="num">${esc(p.consultores)}</td><td>${esc(p.comp)}</td><td class="num">${esc(fmt(p.horas))}</td><td class="num">${esc(money(p.costo, 0))}</td><td class="num">${esc(money(p.ingreso, 0))}</td></tr>`).join('');
+
+  consulta();
+}
+
+function consulta() {
+  const fn = $('fNivel').value, fl = +$('fLibres').value, fh = $('fHab').value, fd = +$('fDom').value;
+  const r = R.col.filter(c => (!fn || c.nivel === fn) && c.hLib >= fl && (fh === '' || (habDe.get(c.id)?.get(+fh) || 0) >= fd))
+    .sort((a, b) => b.hLib - a.hLib || (fh !== '' ? (habDe.get(b.id).get(+fh) - habDe.get(a.id).get(+fh)) : 0) || (a.aj ?? 1e9) - (b.aj ?? 1e9));
+  $('resConsulta').textContent = `${r.length} colaboradores cumplen los filtros.` + (fh !== '' ? ` Solo se consideran los ${habDe.size} activos con matriz de habilidades.` : '');
+  $('tCol').tBodies[0].innerHTML = r.length ? r.map(c => { const h = fh !== '' ? NIV[habDe.get(c.id).get(+fh) - 1] : (c.cob === 'Con matriz' ? 'Con matriz' : 'Sin matriz'); return `<tr><td>${esc(c.id)}</td><td>${esc(c.puesto)}</td><td>${esc(c.nivel)}</td><td class="num">${esc(money(c.aj))}</td><td class="num">${esc(pct(c.dif))}</td><td class="num">${esc(fmt(c.hAsig, 1))}</td><td class="num">${esc(fmt(c.hLib, 1))}</td><td class="num">${esc(money(c.tarSug))}</td><td>${esc(h)}</td></tr>`; }).join('') : '<tr><td colspan="9" class="empty">Nadie cumple estos filtros.</td></tr>';
+}
+
+const PEND = [
+  ['Horas asignadas', 'Simuladas: 80% si es "Asignación" y 60% si es "Proyecto"', 'Registro real de horas por colaborador y proyecto'],
+  ['Tarifas e ingresos', 'Tarifa sugerida = costo ajustado ÷ ocupación ÷ (1 − margen)', 'Tarifas de venta reales o monto acordado por proyecto'],
+  ['Carga administrativa 20%', 'Se suma al costo mensual integrado', 'Confirmar que no esté incluida ya en el costo original'],
+  ['Nivel de los colaboradores', '29 activos con nivel "Sin validar"', 'Equivalencia de cada puesto con el catálogo de roles'],
+  ['Costo de 5 activos', 'Sin costo válido (vacío o en cero)', 'Costo mensual integrado correcto'],
+  ['Habilidades', '28 activos sin matriz ("Sin matriz" = falta información)', 'Matriz completa de habilidades'],
+  ['Requisitos por proyecto', 'Solo hay habilidades observadas del equipo actual', 'Habilidades y nivel mínimo que pide cada proyecto'],
+  ['Fechas de fin', 'Solo 6 activos tienen fecha de fin registrada', 'Fecha de término de cada asignación'],
+];
+$('tPend').innerHTML = PEND.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('');
+
+DEF.forEach(([k, , , , , f]) => $('p-' + k).addEventListener('input', e => { P[k] = +e.target.value; $('o-' + k).textContent = f(P[k]); render(); }));
+$('reset').addEventListener('click', () => { P = {...P0}; setInputs(); render(); });
+['fNivel','fLibres','fHab','fDom'].forEach(id => $(id).addEventListener('change', consulta));
+setInputs(); render();
+window.__R = () => R;
+}
+</script>
+</body>
+</html>
