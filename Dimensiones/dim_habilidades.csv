@@ -1,0 +1,72 @@
+﻿id_habilidad,nombre_habilidad,tipo_habilidad,tecnologia,estatus
+H0002,GL,HARD,Oracle eBS,Activo
+H0003,FSG,HARD,Oracle eBS,Activo
+H0004,SLA,HARD,Oracle eBS,Activo
+H0005,CE,HARD,Oracle eBS,Activo
+H0006,FA,HARD,Oracle eBS,Activo
+H0007,XTR,HARD,Oracle eBS,Activo
+H0008,eBTAX,HARD,Oracle eBS,Activo
+H0009,PO,HARD,Oracle eBS,Activo
+H0010,AP,HARD,Oracle eBS,Activo
+H0011,iEXP,HARD,Oracle eBS,Activo
+H0012,!PROC,HARD,Oracle eBS,Activo
+H0013,!SUP,HARD,Oracle eBS,Activo
+H0014,AME,HARD,Oracle eBS,Activo
+H0015,AR,HARD,Oracle eBS,Activo
+H0016,OM,HARD,Oracle eBS,Activo
+H0017,INV,HARD,Oracle eBS,Activo
+H0018,CM,HARD,Oracle eBS,Activo
+H0019,QP,HARD,Oracle eBS,Activo
+H0020,WMS,HARD,Oracle eBS,Activo
+H0021,MSCA,HARD,Oracle eBS,Activo
+H0022,MFG,HARD,Oracle eBS,Activo
+H0023,OPM,HARD,Oracle eBS,Activo
+H0024,MPS MRP,HARD,Oracle eBS,Activo
+H0025,QA,HARD,Oracle eBS,Activo
+H0026,PAY,HARD,Oracle eBS,Activo
+H0027,HR,HARD,Oracle eBS,Activo
+H0028,TALEO,HARD,Oracle eBS,Activo
+H0029,PRJ,HARD,Oracle eBS,Activo
+H0030,eAM,HARD,Oracle eBS,Activo
+H0031,GL,HARD,Oracle Fusion Cloud,Activo
+H0032,SLA,HARD,Oracle Fusion Cloud,Activo
+H0033,CE,HARD,Oracle Fusion Cloud,Activo
+H0034,FA,HARD,Oracle Fusion Cloud,Activo
+H0035,TAX,HARD,Oracle Fusion Cloud,Activo
+H0036,PO,HARD,Oracle Fusion Cloud,Activo
+H0037,AP,HARD,Oracle Fusion Cloud,Activo
+H0038,AME,HARD,Oracle Fusion Cloud,Activo
+H0039,AR,HARD,Oracle Fusion Cloud,Activo
+H0040,OM,HARD,Oracle Fusion Cloud,Activo
+H0041,INV,HARD,Oracle Fusion Cloud,Activo
+H0042,CM,HARD,Oracle Fusion Cloud,Activo
+H0043,Landed Cost,HARD,Oracle Fusion Cloud,Activo
+H0044,WMS,HARD,Oracle Fusion Cloud,Activo
+H0045,MFG,HARD,Oracle Fusion Cloud,Activo
+H0046,BC,HARD,Oracle Fusion Cloud,Activo
+H0047,Expenses,HARD,Oracle Fusion Cloud,Activo
+H0048,DBA,HARD,Plataformas Tecnológicas,Activo
+H0049,OBI,HARD,Plataformas Tecnológicas,Activo
+H0050,OCI,HARD,Plataformas Tecnológicas,Activo
+H0051,ODI,HARD,Plataformas Tecnológicas,Activo
+H0052,PLSQL,HARD,Plataformas Tecnológicas,Activo
+H0053,FORMS,HARD,Plataformas Tecnológicas,Activo
+H0054,FORMS PERSONALIZADOS,HARD,Plataformas Tecnológicas,Activo
+H0055,REPORTS,HARD,Plataformas Tecnológicas,Activo
+H0056,PUBLISHER,HARD,Plataformas Tecnológicas,Activo
+H0057,APEX,HARD,Plataformas Tecnológicas,Activo
+H0058,OAF,HARD,Plataformas Tecnológicas,Activo
+H0059,DISCOVERER,HARD,Plataformas Tecnológicas,Activo
+H0060,MOBILE,HARD,Plataformas Tecnológicas,Activo
+H0061,PHP,HARD,Plataformas Tecnológicas,Activo
+H0062,FUSE,HARD,Plataformas Tecnológicas,Activo
+H0063,.NET,HARD,Plataformas Tecnológicas,Activo
+H0064,ECLIPSE,HARD,Plataformas Tecnológicas,Activo
+H0065,ANDROID,HARD,Plataformas Tecnológicas,Activo
+H0066,IOS,HARD,Plataformas Tecnológicas,Activo
+H0067,JAVA,HARD,Plataformas Tecnológicas,Activo
+S0001,NIVEL DE INGLES,SOFT,Idiomas,Activo
+S0002,CERTIFICADO ORACLE,SOFT,Certificaciones,Activo
+H0068,Oracle EBS,HARD,Oracle eBS,Activo
+S0004,Empatia,SOFT,Otros,Activo
+S0005,Manejo de Conflictos,SOFT,Otros,Activo

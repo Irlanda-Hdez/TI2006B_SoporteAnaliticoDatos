@@ -1,0 +1,432 @@
+id_hallazgo,id_fecha_corte,entidad,id_registro_afectado,atributo,tipo_hallazgo,descripcion,severidad,cantidad_hallazgos
+Q00001,2026-11-29,Proyecto,P0001,fecha_inicio,Faltante,Sin fecha de inicio en catálogo,Media,1
+Q00002,2026-11-29,Proyecto,P0001,fecha_fin,Sin fecha de fin,Validar si corresponde a servicio abierto,Baja,1
+Q00003,2026-11-29,Proyecto,P0001,pm_otc,Faltante,Sin responsable en catálogo,Media,1
+Q00004,2026-11-29,Proyecto,P0001,habilidades_requeridas,Dato no exportado,No disponible en los archivos originales,Media,1
+Q00005,2026-11-29,Proyecto,P0001,tarifa_venta,Dato no exportado,No disponible en los archivos originales,Alta,1
+Q00006,2026-11-29,Proyecto,P0001,horas_planeadas,Dato no exportado,No disponible en los archivos originales,Alta,1
+Q00007,2026-11-29,Proyecto,P0001,horas_trabajadas,Dato no exportado,No disponible en los archivos originales,Media,1
+Q00008,2026-11-29,Proyecto,P0001,monto_contratado,Dato no exportado,No disponible en los archivos originales,Media,1
+Q00009,2026-11-29,Proyecto,P0002,fecha_inicio,Faltante,Sin fecha de inicio en catálogo,Media,1
+Q00010,2026-11-29,Proyecto,P0002,fecha_fin,Sin fecha de fin,Validar si corresponde a servicio abierto,Baja,1
+Q00011,2026-11-29,Proyecto,P0002,pm_otc,Faltante,Sin responsable en catálogo,Media,1
+Q00012,2026-11-29,Proyecto,P0002,habilidades_requeridas,Dato no exportado,No disponible en los archivos originales,Media,1
+Q00013,2026-11-29,Proyecto,P0002,tarifa_venta,Dato no exportado,No disponible en los archivos originales,Alta,1
+Q00014,2026-11-29,Proyecto,P0002,horas_planeadas,Dato no exportado,No disponible en los archivos originales,Alta,1
+Q00015,2026-11-29,Proyecto,P0002,horas_trabajadas,Dato no exportado,No disponible en los archivos originales,Media,1
+Q00016,2026-11-29,Proyecto,P0002,monto_contratado,Dato no exportado,No disponible en los archivos originales,Media,1
+Q00017,2026-11-29,Proyecto,P0003,fecha_inicio,Faltante,Sin fecha de inicio en catálogo,Media,1
+Q00018,2026-11-29,Proyecto,P0003,fecha_fin,Sin fecha de fin,Validar si corresponde a servicio abierto,Baja,1
+Q00019,2026-11-29,Proyecto,P0003,pm_otc,Faltante,Sin responsable en catálogo,Media,1
+Q00020,2026-11-29,Proyecto,P0003,estatus_proyecto,Inconsistencia,Estatus fuente difiere de la clasificación por fechas,Media,1
+Q00021,2026-11-29,Proyecto,P0004,pm_otc,Faltante,Sin responsable en catálogo,Media,1
+Q00022,2026-11-29,Proyecto,P0004,estatus_proyecto,Inconsistencia,Estatus fuente difiere de la clasificación por fechas,Media,1
+Q00023,2026-11-29,Proyecto,P0004,habilidades_requeridas,Dato no exportado,No disponible en los archivos originales,Media,1
+Q00024,2026-11-29,Proyecto,P0004,tarifa_venta,Dato no exportado,No disponible en los archivos originales,Alta,1
+Q00025,2026-11-29,Proyecto,P0004,horas_planeadas,Dato no exportado,No disponible en los archivos originales,Alta,1
+Q00026,2026-11-29,Proyecto,P0004,horas_trabajadas,Dato no exportado,No disponible en los archivos originales,Media,1
+Q00027,2026-11-29,Proyecto,P0004,monto_contratado,Dato no exportado,No disponible en los archivos originales,Media,1
+Q00028,2026-11-29,Proyecto,P0005,fecha_inicio,Faltante,Sin fecha de inicio en catálogo,Media,1
+Q00029,2026-11-29,Proyecto,P0005,fecha_fin,Sin fecha de fin,Validar si corresponde a servicio abierto,Baja,1
+Q00030,2026-11-29,Proyecto,P0005,habilidades_requeridas,Dato no exportado,No disponible en los archivos originales,Media,1
+Q00031,2026-11-29,Proyecto,P0005,tarifa_venta,Dato no exportado,No disponible en los archivos originales,Alta,1
+Q00032,2026-11-29,Proyecto,P0005,horas_planeadas,Dato no exportado,No disponible en los archivos originales,Alta,1
+Q00033,2026-11-29,Proyecto,P0005,horas_trabajadas,Dato no exportado,No disponible en los archivos originales,Media,1
+Q00034,2026-11-29,Proyecto,P0005,monto_contratado,Dato no exportado,No disponible en los archivos originales,Media,1
+Q00035,2026-11-29,Proyecto,P0006,fecha_inicio,Faltante,Sin fecha de inicio en catálogo,Media,1
+Q00036,2026-11-29,Proyecto,P0006,fecha_fin,Sin fecha de fin,Validar si corresponde a servicio abierto,Baja,1
+Q00037,2026-11-29,Proyecto,P0006,habilidades_requeridas,Dato no exportado,No disponible en los archivos originales,Media,1
+Q00038,2026-11-29,Proyecto,P0006,tarifa_venta,Dato no exportado,No disponible en los archivos originales,Alta,1
+Q00039,2026-11-29,Proyecto,P0006,horas_planeadas,Dato no exportado,No disponible en los archivos originales,Alta,1
+Q00040,2026-11-29,Proyecto,P0006,horas_trabajadas,Dato no exportado,No disponible en los archivos originales,Media,1
+Q00041,2026-11-29,Proyecto,P0006,monto_contratado,Dato no exportado,No disponible en los archivos originales,Media,1
+Q00042,2026-11-29,Proyecto,P0007,pm_otc,Faltante,Sin responsable en catálogo,Media,1
+Q00043,2026-11-29,Proyecto,P0007,habilidades_requeridas,Dato no exportado,No disponible en los archivos originales,Media,1
+Q00044,2026-11-29,Proyecto,P0007,tarifa_venta,Dato no exportado,No disponible en los archivos originales,Alta,1
+Q00045,2026-11-29,Proyecto,P0007,horas_planeadas,Dato no exportado,No disponible en los archivos originales,Alta,1
+Q00046,2026-11-29,Proyecto,P0007,horas_trabajadas,Dato no exportado,No disponible en los archivos originales,Media,1
+Q00047,2026-11-29,Proyecto,P0007,monto_contratado,Dato no exportado,No disponible en los archivos originales,Media,1
+Q00048,2026-11-29,Proyecto,P0008,fecha_fin,Sin fecha de fin,Validar si corresponde a servicio abierto,Baja,1
+Q00049,2026-11-29,Proyecto,P0008,habilidades_requeridas,Dato no exportado,No disponible en los archivos originales,Media,1
+Q00050,2026-11-29,Proyecto,P0008,tarifa_venta,Dato no exportado,No disponible en los archivos originales,Alta,1
+Q00051,2026-11-29,Proyecto,P0008,horas_planeadas,Dato no exportado,No disponible en los archivos originales,Alta,1
+Q00052,2026-11-29,Proyecto,P0008,horas_trabajadas,Dato no exportado,No disponible en los archivos originales,Media,1
+Q00053,2026-11-29,Proyecto,P0008,monto_contratado,Dato no exportado,No disponible en los archivos originales,Media,1
+Q00054,2026-11-29,Proyecto,P0009,fecha_inicio,Faltante,Sin fecha de inicio en catálogo,Media,1
+Q00055,2026-11-29,Proyecto,P0009,fecha_fin,Sin fecha de fin,Validar si corresponde a servicio abierto,Baja,1
+Q00056,2026-11-29,Proyecto,P0009,pm_otc,Faltante,Sin responsable en catálogo,Media,1
+Q00057,2026-11-29,Proyecto,P0009,habilidades_requeridas,Dato no exportado,No disponible en los archivos originales,Media,1
+Q00058,2026-11-29,Proyecto,P0009,tarifa_venta,Dato no exportado,No disponible en los archivos originales,Alta,1
+Q00059,2026-11-29,Proyecto,P0009,horas_planeadas,Dato no exportado,No disponible en los archivos originales,Alta,1
+Q00060,2026-11-29,Proyecto,P0009,horas_trabajadas,Dato no exportado,No disponible en los archivos originales,Media,1
+Q00061,2026-11-29,Proyecto,P0009,monto_contratado,Dato no exportado,No disponible en los archivos originales,Media,1
+Q00062,2026-11-29,Proyecto,P0010,estatus_proyecto,Inconsistencia,Estatus fuente difiere de la clasificación por fechas,Media,1
+Q00063,2026-11-29,Proyecto,P0010,habilidades_requeridas,Dato no exportado,No disponible en los archivos originales,Media,1
+Q00064,2026-11-29,Proyecto,P0010,tarifa_venta,Dato no exportado,No disponible en los archivos originales,Alta,1
+Q00065,2026-11-29,Proyecto,P0010,horas_planeadas,Dato no exportado,No disponible en los archivos originales,Alta,1
+Q00066,2026-11-29,Proyecto,P0010,horas_trabajadas,Dato no exportado,No disponible en los archivos originales,Media,1
+Q00067,2026-11-29,Proyecto,P0010,monto_contratado,Dato no exportado,No disponible en los archivos originales,Media,1
+Q00068,2026-11-29,Proyecto,P0011,fecha_fin,Sin fecha de fin,Validar si corresponde a servicio abierto,Baja,1
+Q00069,2026-11-29,Proyecto,P0011,habilidades_requeridas,Dato no exportado,No disponible en los archivos originales,Media,1
+Q00070,2026-11-29,Proyecto,P0011,tarifa_venta,Dato no exportado,No disponible en los archivos originales,Alta,1
+Q00071,2026-11-29,Proyecto,P0011,horas_planeadas,Dato no exportado,No disponible en los archivos originales,Alta,1
+Q00072,2026-11-29,Proyecto,P0011,horas_trabajadas,Dato no exportado,No disponible en los archivos originales,Media,1
+Q00073,2026-11-29,Proyecto,P0011,monto_contratado,Dato no exportado,No disponible en los archivos originales,Media,1
+Q00074,2026-11-29,Proyecto,P0012,fecha_fin,Sin fecha de fin,Validar si corresponde a servicio abierto,Baja,1
+Q00075,2026-11-29,Proyecto,P0012,estatus_proyecto,Inconsistencia,Estatus fuente difiere de la clasificación por fechas,Media,1
+Q00076,2026-11-29,Proyecto,P0012,habilidades_requeridas,Dato no exportado,No disponible en los archivos originales,Media,1
+Q00077,2026-11-29,Proyecto,P0012,tarifa_venta,Dato no exportado,No disponible en los archivos originales,Alta,1
+Q00078,2026-11-29,Proyecto,P0012,horas_planeadas,Dato no exportado,No disponible en los archivos originales,Alta,1
+Q00079,2026-11-29,Proyecto,P0012,horas_trabajadas,Dato no exportado,No disponible en los archivos originales,Media,1
+Q00080,2026-11-29,Proyecto,P0012,monto_contratado,Dato no exportado,No disponible en los archivos originales,Media,1
+Q00081,2026-11-29,Colaborador,OTC004,habilidades,Faltante,Sin evaluación registrada en matriz original,Media,1
+Q00082,2026-11-29,Colaborador,OTC010,habilidades,Faltante,Sin evaluación registrada en matriz original,Media,1
+Q00083,2026-11-29,Colaborador,OTC013,habilidades,Faltante,Sin evaluación registrada en matriz original,Media,1
+Q00084,2026-11-29,Colaborador,OTC019,habilidades,Faltante,Sin evaluación registrada en matriz original,Media,1
+Q00085,2026-11-29,Colaborador,OTC023,habilidades,Faltante,Sin evaluación registrada en matriz original,Media,1
+Q00086,2026-11-29,Colaborador,OTC032,habilidades,Faltante,Sin evaluación registrada en matriz original,Media,1
+Q00087,2026-11-29,Colaborador,OTC039,habilidades,Faltante,Sin evaluación registrada en matriz original,Media,1
+Q00088,2026-11-29,Colaborador,OTC049,habilidades,Faltante,Sin evaluación registrada en matriz original,Media,1
+Q00089,2026-11-29,Colaborador,OTC051,habilidades,Faltante,Sin evaluación registrada en matriz original,Media,1
+Q00090,2026-11-29,Colaborador,OTC063,habilidades,Faltante,Sin evaluación registrada en matriz original,Media,1
+Q00091,2026-11-29,Colaborador,OTC073,habilidades,Faltante,Sin evaluación registrada en matriz original,Media,1
+Q00092,2026-11-29,Colaborador,OTC074,habilidades,Faltante,Sin evaluación registrada en matriz original,Media,1
+Q00093,2026-11-29,Colaborador,OTC075,habilidades,Faltante,Sin evaluación registrada en matriz original,Media,1
+Q00094,2026-11-29,Colaborador,OTC080,habilidades,Faltante,Sin evaluación registrada en matriz original,Media,1
+Q00095,2026-11-29,Colaborador,OTC081,habilidades,Faltante,Sin evaluación registrada en matriz original,Media,1
+Q00096,2026-11-29,Colaborador,OTC082,habilidades,Faltante,Sin evaluación registrada en matriz original,Media,1
+Q00097,2026-11-29,Colaborador,OTC084,habilidades,Faltante,Sin evaluación registrada en matriz original,Media,1
+Q00098,2026-11-29,Colaborador,OTC087,habilidades,Faltante,Sin evaluación registrada en matriz original,Media,1
+Q00099,2026-11-29,Colaborador,OTC088,habilidades,Faltante,Sin evaluación registrada en matriz original,Media,1
+Q00100,2026-11-29,Colaborador,OTC099,habilidades,Faltante,Sin evaluación registrada en matriz original,Media,1
+Q00101,2026-11-29,Colaborador,OTC100,habilidades,Faltante,Sin evaluación registrada en matriz original,Media,1
+Q00102,2026-11-29,Colaborador,OTC104,habilidades,Faltante,Sin evaluación registrada en matriz original,Media,1
+Q00103,2026-11-29,Colaborador,OTC105,habilidades,Faltante,Sin evaluación registrada en matriz original,Media,1
+Q00104,2026-11-29,Colaborador,OTC106,habilidades,Faltante,Sin evaluación registrada en matriz original,Media,1
+Q00105,2026-11-29,Colaborador,OTC107,habilidades,Faltante,Sin evaluación registrada en matriz original,Media,1
+Q00106,2026-11-29,Colaborador,OTC108,habilidades,Faltante,Sin evaluación registrada en matriz original,Media,1
+Q00107,2026-11-29,Colaborador,OTC109,habilidades,Faltante,Sin evaluación registrada en matriz original,Media,1
+Q00108,2026-11-29,Colaborador,OTC110,habilidades,Faltante,Sin evaluación registrada en matriz original,Media,1
+Q00109,2026-11-29,Asignación,AS0001,fecha_inicio,Inconsistencia,Fecha de inicio centinela o anterior al alta; requiere confirmación,Alta,1
+Q00110,2026-11-29,Asignación,AS0001,fecha_fin,Sin fecha de fin,Asignación abierta según fuente,Baja,1
+Q00111,2026-11-29,Asignación,AS0001,id_rol,Faltante,Rol asignado pendiente en origen,Media,1
+Q00112,2026-11-29,Asignación,AS0002,fecha_inicio,Inconsistencia,Fecha de inicio centinela o anterior al alta; requiere confirmación,Alta,1
+Q00113,2026-11-29,Asignación,AS0002,fecha_fin,Sin fecha de fin,Asignación abierta según fuente,Baja,1
+Q00114,2026-11-29,Asignación,AS0002,id_rol,Faltante,Rol asignado pendiente en origen,Media,1
+Q00115,2026-11-29,Asignación,AS0003,fecha_fin,Sin fecha de fin,Asignación abierta según fuente,Baja,1
+Q00116,2026-11-29,Asignación,AS0004,fecha_inicio,Inconsistencia,Fecha de inicio centinela o anterior al alta; requiere confirmación,Alta,1
+Q00117,2026-11-29,Asignación,AS0004,fecha_fin,Sin fecha de fin,Asignación abierta según fuente,Baja,1
+Q00118,2026-11-29,Asignación,AS0004,id_rol,Faltante,Rol asignado pendiente en origen,Media,1
+Q00119,2026-11-29,Asignación,AS0005,id_rol,Faltante,Rol asignado pendiente en origen,Media,1
+Q00120,2026-11-29,Asignación,AS0005,fecha_fin,Inconsistencia,Fin de asignación excede el fin del proyecto o es indefinido,Alta,1
+Q00121,2026-11-29,Asignación,AS0005,fecha_inicio,Inconsistencia,Inicio de asignación anterior a inicio del proyecto,Alta,1
+Q00122,2026-11-29,Asignación,AS0006,fecha_inicio,Inconsistencia,Fecha de inicio centinela o anterior al alta; requiere confirmación,Alta,1
+Q00123,2026-11-29,Asignación,AS0006,fecha_fin,Sin fecha de fin,Asignación abierta según fuente,Baja,1
+Q00124,2026-11-29,Asignación,AS0006,id_rol,Faltante,Rol asignado pendiente en origen,Media,1
+Q00125,2026-11-29,Asignación,AS0007,fecha_inicio,Inconsistencia,Fecha de inicio centinela o anterior al alta; requiere confirmación,Alta,1
+Q00126,2026-11-29,Asignación,AS0007,fecha_fin,Sin fecha de fin,Asignación abierta según fuente,Baja,1
+Q00127,2026-11-29,Asignación,AS0007,id_rol,Faltante,Rol asignado pendiente en origen,Media,1
+Q00128,2026-11-29,Asignación,AS0008,fecha_inicio,Inconsistencia,Fecha de inicio centinela o anterior al alta; requiere confirmación,Alta,1
+Q00129,2026-11-29,Asignación,AS0008,fecha_fin,Sin fecha de fin,Asignación abierta según fuente,Baja,1
+Q00130,2026-11-29,Asignación,AS0008,id_rol,Faltante,Rol asignado pendiente en origen,Media,1
+Q00131,2026-11-29,Asignación,AS0009,fecha_inicio,Inconsistencia,Fecha de inicio centinela o anterior al alta; requiere confirmación,Alta,1
+Q00132,2026-11-29,Asignación,AS0009,fecha_fin,Sin fecha de fin,Asignación abierta según fuente,Baja,1
+Q00133,2026-11-29,Asignación,AS0009,id_rol,Faltante,Rol asignado pendiente en origen,Media,1
+Q00134,2026-11-29,Asignación,AS0010,id_rol,Faltante,Rol asignado pendiente en origen,Media,1
+Q00135,2026-11-29,Asignación,AS0010,fecha_fin,Inconsistencia,Fin de asignación excede el fin del proyecto o es indefinido,Alta,1
+Q00136,2026-11-29,Asignación,AS0010,fecha_inicio,Inconsistencia,Inicio de asignación anterior a inicio del proyecto,Alta,1
+Q00137,2026-11-29,Asignación,AS0011,fecha_inicio,Inconsistencia,Fecha de inicio centinela o anterior al alta; requiere confirmación,Alta,1
+Q00138,2026-11-29,Asignación,AS0011,fecha_fin,Sin fecha de fin,Asignación abierta según fuente,Baja,1
+Q00139,2026-11-29,Asignación,AS0011,id_rol,Faltante,Rol asignado pendiente en origen,Media,1
+Q00140,2026-11-29,Asignación,AS0012,fecha_fin,Sin fecha de fin,Asignación abierta según fuente,Baja,1
+Q00141,2026-11-29,Asignación,AS0012,id_rol,Faltante,Rol asignado pendiente en origen,Media,1
+Q00142,2026-11-29,Asignación,AS0012,fecha_fin,Inconsistencia,Fin de asignación excede el fin del proyecto o es indefinido,Alta,1
+Q00143,2026-11-29,Asignación,AS0013,fecha_inicio,Inconsistencia,Fecha de inicio centinela o anterior al alta; requiere confirmación,Alta,1
+Q00144,2026-11-29,Asignación,AS0013,fecha_fin,Sin fecha de fin,Asignación abierta según fuente,Baja,1
+Q00145,2026-11-29,Asignación,AS0013,id_rol,Faltante,Rol asignado pendiente en origen,Media,1
+Q00146,2026-11-29,Asignación,AS0014,fecha_inicio,Inconsistencia,Fecha de inicio centinela o anterior al alta; requiere confirmación,Alta,1
+Q00147,2026-11-29,Asignación,AS0014,fecha_fin,Sin fecha de fin,Asignación abierta según fuente,Baja,1
+Q00148,2026-11-29,Asignación,AS0014,id_rol,Faltante,Rol asignado pendiente en origen,Media,1
+Q00149,2026-11-29,Asignación,AS0015,fecha_inicio,Inconsistencia,Fecha de inicio centinela o anterior al alta; requiere confirmación,Alta,1
+Q00150,2026-11-29,Asignación,AS0015,fecha_fin,Sin fecha de fin,Asignación abierta según fuente,Baja,1
+Q00151,2026-11-29,Asignación,AS0015,id_rol,Faltante,Rol asignado pendiente en origen,Media,1
+Q00152,2026-11-29,Asignación,AS0016,fecha_inicio,Inconsistencia,Fecha de inicio centinela o anterior al alta; requiere confirmación,Alta,1
+Q00153,2026-11-29,Asignación,AS0016,fecha_fin,Sin fecha de fin,Asignación abierta según fuente,Baja,1
+Q00154,2026-11-29,Asignación,AS0016,id_rol,Faltante,Rol asignado pendiente en origen,Media,1
+Q00155,2026-11-29,Asignación,AS0017,fecha_inicio,Inconsistencia,Fecha de inicio centinela o anterior al alta; requiere confirmación,Alta,1
+Q00156,2026-11-29,Asignación,AS0017,fecha_fin,Sin fecha de fin,Asignación abierta según fuente,Baja,1
+Q00157,2026-11-29,Asignación,AS0017,id_rol,Faltante,Rol asignado pendiente en origen,Media,1
+Q00158,2026-11-29,Asignación,AS0018,fecha_inicio,Inconsistencia,Fecha de inicio centinela o anterior al alta; requiere confirmación,Alta,1
+Q00159,2026-11-29,Asignación,AS0018,fecha_fin,Sin fecha de fin,Asignación abierta según fuente,Baja,1
+Q00160,2026-11-29,Asignación,AS0018,id_rol,Faltante,Rol asignado pendiente en origen,Media,1
+Q00161,2026-11-29,Asignación,AS0019,fecha_inicio,Inconsistencia,Fecha de inicio centinela o anterior al alta; requiere confirmación,Alta,1
+Q00162,2026-11-29,Asignación,AS0019,fecha_fin,Sin fecha de fin,Asignación abierta según fuente,Baja,1
+Q00163,2026-11-29,Asignación,AS0019,id_rol,Faltante,Rol asignado pendiente en origen,Media,1
+Q00164,2026-11-29,Asignación,AS0020,fecha_inicio,Inconsistencia,Fecha de inicio centinela o anterior al alta; requiere confirmación,Alta,1
+Q00165,2026-11-29,Asignación,AS0020,fecha_fin,Sin fecha de fin,Asignación abierta según fuente,Baja,1
+Q00166,2026-11-29,Asignación,AS0020,id_rol,Faltante,Rol asignado pendiente en origen,Media,1
+Q00167,2026-11-29,Asignación,AS0021,fecha_inicio,Inconsistencia,Fecha de inicio centinela o anterior al alta; requiere confirmación,Alta,1
+Q00168,2026-11-29,Asignación,AS0021,fecha_fin,Sin fecha de fin,Asignación abierta según fuente,Baja,1
+Q00169,2026-11-29,Asignación,AS0021,id_rol,Faltante,Rol asignado pendiente en origen,Media,1
+Q00170,2026-11-29,Asignación,AS0022,fecha_inicio,Inconsistencia,Fecha de inicio centinela o anterior al alta; requiere confirmación,Alta,1
+Q00171,2026-11-29,Asignación,AS0022,fecha_fin,Sin fecha de fin,Asignación abierta según fuente,Baja,1
+Q00172,2026-11-29,Asignación,AS0022,id_rol,Faltante,Rol asignado pendiente en origen,Media,1
+Q00173,2026-11-29,Asignación,AS0023,id_rol,Faltante,Rol asignado pendiente en origen,Media,1
+Q00174,2026-11-29,Asignación,AS0023,fecha_fin,Inconsistencia,Fin de asignación excede el fin del proyecto o es indefinido,Alta,1
+Q00175,2026-11-29,Asignación,AS0023,fecha_inicio,Inconsistencia,Inicio de asignación anterior a inicio del proyecto,Alta,1
+Q00176,2026-11-29,Asignación,AS0024,fecha_inicio,Inconsistencia,Fecha de inicio centinela o anterior al alta; requiere confirmación,Alta,1
+Q00177,2026-11-29,Asignación,AS0024,fecha_fin,Sin fecha de fin,Asignación abierta según fuente,Baja,1
+Q00178,2026-11-29,Asignación,AS0024,id_rol,Faltante,Rol asignado pendiente en origen,Media,1
+Q00179,2026-11-29,Asignación,AS0025,fecha_inicio,Inconsistencia,Fecha de inicio centinela o anterior al alta; requiere confirmación,Alta,1
+Q00180,2026-11-29,Asignación,AS0025,fecha_fin,Sin fecha de fin,Asignación abierta según fuente,Baja,1
+Q00181,2026-11-29,Asignación,AS0025,id_rol,Faltante,Rol asignado pendiente en origen,Media,1
+Q00182,2026-11-29,Asignación,AS0026,fecha_fin,Sin fecha de fin,Asignación abierta según fuente,Baja,1
+Q00183,2026-11-29,Asignación,AS0027,fecha_inicio,Inconsistencia,Fecha de inicio centinela o anterior al alta; requiere confirmación,Alta,1
+Q00184,2026-11-29,Asignación,AS0027,fecha_fin,Sin fecha de fin,Asignación abierta según fuente,Baja,1
+Q00185,2026-11-29,Asignación,AS0027,id_rol,Faltante,Rol asignado pendiente en origen,Media,1
+Q00186,2026-11-29,Asignación,AS0028,id_rol,Faltante,Rol asignado pendiente en origen,Media,1
+Q00187,2026-11-29,Asignación,AS0029,id_rol,Faltante,Rol asignado pendiente en origen,Media,1
+Q00188,2026-11-29,Asignación,AS0030,id_rol,Faltante,Rol asignado pendiente en origen,Media,1
+Q00189,2026-11-29,Asignación,AS0031,id_rol,Faltante,Rol asignado pendiente en origen,Media,1
+Q00190,2026-11-29,Colaborador,OTC003,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00191,2026-11-29,Colaborador,OTC003,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00192,2026-11-29,Colaborador,OTC006,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00193,2026-11-29,Colaborador,OTC006,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00194,2026-11-29,Colaborador,OTC007,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00195,2026-11-29,Colaborador,OTC007,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00196,2026-11-29,Colaborador,OTC008,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00197,2026-11-29,Colaborador,OTC008,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00198,2026-11-29,Colaborador,OTC008,fecha_baja,Faltante,Baja sin fecha,Media,1
+Q00199,2026-11-29,Colaborador,OTC009,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00200,2026-11-29,Colaborador,OTC009,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00201,2026-11-29,Colaborador,OTC011,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00202,2026-11-29,Colaborador,OTC011,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00203,2026-11-29,Colaborador,OTC011,fecha_baja,Faltante,Baja sin fecha,Media,1
+Q00204,2026-11-29,Colaborador,OTC012,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00205,2026-11-29,Colaborador,OTC012,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00206,2026-11-29,Colaborador,OTC013,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00207,2026-11-29,Colaborador,OTC013,sueldo_total_integrado,Cero o faltante,Costo laboral no válido,Alta,1
+Q00208,2026-11-29,Colaborador,OTC014,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00209,2026-11-29,Colaborador,OTC014,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00210,2026-11-29,Colaborador,OTC015,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00211,2026-11-29,Colaborador,OTC015,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00212,2026-11-29,Colaborador,OTC017,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00213,2026-11-29,Colaborador,OTC018,fecha_baja,Faltante,Baja sin fecha,Media,1
+Q00214,2026-11-29,Colaborador,OTC020,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00215,2026-11-29,Colaborador,OTC020,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00216,2026-11-29,Colaborador,OTC020,fecha_baja,Faltante,Baja sin fecha,Media,1
+Q00217,2026-11-29,Colaborador,OTC021,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00218,2026-11-29,Colaborador,OTC021,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00219,2026-11-29,Colaborador,OTC022,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00220,2026-11-29,Colaborador,OTC022,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00221,2026-11-29,Colaborador,OTC023,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00222,2026-11-29,Colaborador,OTC024,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00223,2026-11-29,Colaborador,OTC025,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00224,2026-11-29,Colaborador,OTC025,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00225,2026-11-29,Colaborador,OTC025,fecha_baja,Faltante,Baja sin fecha,Media,1
+Q00226,2026-11-29,Colaborador,OTC026,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00227,2026-11-29,Colaborador,OTC027,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00228,2026-11-29,Colaborador,OTC027,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00229,2026-11-29,Colaborador,OTC027,fecha_baja,Faltante,Baja sin fecha,Media,1
+Q00230,2026-11-29,Colaborador,OTC028,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00231,2026-11-29,Colaborador,OTC028,fecha_baja,Faltante,Baja sin fecha,Media,1
+Q00232,2026-11-29,Colaborador,OTC029,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00233,2026-11-29,Colaborador,OTC029,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00234,2026-11-29,Colaborador,OTC029,estatus,Inconsistencia,Activo con fecha de baja,Media,1
+Q00235,2026-11-29,Colaborador,OTC030,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00236,2026-11-29,Colaborador,OTC030,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00237,2026-11-29,Colaborador,OTC031,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00238,2026-11-29,Colaborador,OTC031,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00239,2026-11-29,Colaborador,OTC032,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00240,2026-11-29,Colaborador,OTC033,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00241,2026-11-29,Colaborador,OTC033,fecha_baja,Faltante,Baja sin fecha,Media,1
+Q00242,2026-11-29,Colaborador,OTC036,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00243,2026-11-29,Colaborador,OTC037,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00244,2026-11-29,Colaborador,OTC038,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00245,2026-11-29,Colaborador,OTC039,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00246,2026-11-29,Colaborador,OTC040,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00247,2026-11-29,Colaborador,OTC040,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00248,2026-11-29,Colaborador,OTC041,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00249,2026-11-29,Colaborador,OTC041,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00250,2026-11-29,Colaborador,OTC042,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00251,2026-11-29,Colaborador,OTC043,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00252,2026-11-29,Colaborador,OTC043,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00253,2026-11-29,Colaborador,OTC043,sueldo_total_integrado,Cero o faltante,Costo laboral no válido,Alta,1
+Q00254,2026-11-29,Colaborador,OTC044,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00255,2026-11-29,Colaborador,OTC045,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00256,2026-11-29,Colaborador,OTC046,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00257,2026-11-29,Colaborador,OTC046,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00258,2026-11-29,Colaborador,OTC047,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00259,2026-11-29,Colaborador,OTC048,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00260,2026-11-29,Colaborador,OTC048,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00261,2026-11-29,Colaborador,OTC049,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00262,2026-11-29,Colaborador,OTC049,sueldo_total_integrado,Cero o faltante,Costo laboral no válido,Alta,1
+Q00263,2026-11-29,Colaborador,OTC050,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00264,2026-11-29,Colaborador,OTC051,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00265,2026-11-29,Colaborador,OTC051,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00266,2026-11-29,Colaborador,OTC052,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00267,2026-11-29,Colaborador,OTC052,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00268,2026-11-29,Colaborador,OTC052,fecha_baja,Faltante,Baja sin fecha,Media,1
+Q00269,2026-11-29,Colaborador,OTC053,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00270,2026-11-29,Colaborador,OTC053,fecha_baja,Faltante,Baja sin fecha,Media,1
+Q00271,2026-11-29,Colaborador,OTC054,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00272,2026-11-29,Colaborador,OTC054,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00273,2026-11-29,Colaborador,OTC055,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00274,2026-11-29,Colaborador,OTC055,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00275,2026-11-29,Colaborador,OTC056,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00276,2026-11-29,Colaborador,OTC056,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00277,2026-11-29,Colaborador,OTC057,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00278,2026-11-29,Colaborador,OTC057,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00279,2026-11-29,Colaborador,OTC058,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00280,2026-11-29,Colaborador,OTC059,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00281,2026-11-29,Colaborador,OTC060,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00282,2026-11-29,Colaborador,OTC060,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00283,2026-11-29,Colaborador,OTC061,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00284,2026-11-29,Colaborador,OTC061,fecha_baja,Faltante,Baja sin fecha,Media,1
+Q00285,2026-11-29,Colaborador,OTC062,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00286,2026-11-29,Colaborador,OTC063,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00287,2026-11-29,Colaborador,OTC063,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00288,2026-11-29,Colaborador,OTC064,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00289,2026-11-29,Colaborador,OTC065,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00290,2026-11-29,Colaborador,OTC065,fecha_baja,Faltante,Baja sin fecha,Media,1
+Q00291,2026-11-29,Colaborador,OTC066,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00292,2026-11-29,Colaborador,OTC066,fecha_baja,Faltante,Baja sin fecha,Media,1
+Q00293,2026-11-29,Colaborador,OTC067,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00294,2026-11-29,Colaborador,OTC067,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00295,2026-11-29,Colaborador,OTC068,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00296,2026-11-29,Colaborador,OTC068,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00297,2026-11-29,Colaborador,OTC068,fecha_baja,Faltante,Baja sin fecha,Media,1
+Q00298,2026-11-29,Colaborador,OTC069,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00299,2026-11-29,Colaborador,OTC070,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00300,2026-11-29,Colaborador,OTC070,fecha_baja,Faltante,Baja sin fecha,Media,1
+Q00301,2026-11-29,Colaborador,OTC071,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00302,2026-11-29,Colaborador,OTC072,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00303,2026-11-29,Colaborador,OTC072,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00304,2026-11-29,Colaborador,OTC073,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00305,2026-11-29,Colaborador,OTC073,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00306,2026-11-29,Colaborador,OTC073,sueldo_total_integrado,Cero o faltante,Costo laboral no válido,Alta,1
+Q00307,2026-11-29,Colaborador,OTC074,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00308,2026-11-29,Colaborador,OTC075,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00309,2026-11-29,Colaborador,OTC076,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00310,2026-11-29,Colaborador,OTC076,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00311,2026-11-29,Colaborador,OTC077,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00312,2026-11-29,Colaborador,OTC077,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00313,2026-11-29,Colaborador,OTC078,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00314,2026-11-29,Colaborador,OTC079,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00315,2026-11-29,Colaborador,OTC079,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00316,2026-11-29,Colaborador,OTC080,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00317,2026-11-29,Colaborador,OTC080,sueldo_total_integrado,Cero o faltante,Costo laboral no válido,Alta,1
+Q00318,2026-11-29,Colaborador,OTC081,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00319,2026-11-29,Colaborador,OTC082,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00320,2026-11-29,Colaborador,OTC083,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00321,2026-11-29,Colaborador,OTC084,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00322,2026-11-29,Colaborador,OTC085,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00323,2026-11-29,Colaborador,OTC085,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00324,2026-11-29,Colaborador,OTC086,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00325,2026-11-29,Colaborador,OTC087,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00326,2026-11-29,Colaborador,OTC087,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00327,2026-11-29,Colaborador,OTC088,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00328,2026-11-29,Colaborador,OTC089,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00329,2026-11-29,Colaborador,OTC089,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00330,2026-11-29,Colaborador,OTC090,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00331,2026-11-29,Colaborador,OTC091,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00332,2026-11-29,Colaborador,OTC091,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00333,2026-11-29,Colaborador,OTC092,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00334,2026-11-29,Colaborador,OTC093,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00335,2026-11-29,Colaborador,OTC093,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00336,2026-11-29,Colaborador,OTC093,fecha_baja,Faltante,Baja sin fecha,Media,1
+Q00337,2026-11-29,Colaborador,OTC094,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00338,2026-11-29,Colaborador,OTC095,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00339,2026-11-29,Colaborador,OTC096,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00340,2026-11-29,Colaborador,OTC096,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00341,2026-11-29,Colaborador,OTC097,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00342,2026-11-29,Colaborador,OTC097,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00343,2026-11-29,Colaborador,OTC098,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00344,2026-11-29,Colaborador,OTC098,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00345,2026-11-29,Colaborador,OTC098,fecha_baja,Faltante,Baja sin fecha,Media,1
+Q00346,2026-11-29,Colaborador,OTC099,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00347,2026-11-29,Colaborador,OTC100,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00348,2026-11-29,Colaborador,OTC100,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00349,2026-11-29,Colaborador,OTC101,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00350,2026-11-29,Colaborador,OTC102,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00351,2026-11-29,Colaborador,OTC102,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00352,2026-11-29,Colaborador,OTC103,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00353,2026-11-29,Colaborador,OTC103,id_rol,Faltante,Puesto pendiente o vacío,Media,1
+Q00354,2026-11-29,Colaborador,OTC103,fecha_baja,Faltante,Baja sin fecha,Media,1
+Q00355,2026-11-29,Colaborador,OTC108,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00356,2026-11-29,Colaborador,OTC109,id_departamento,Faltante,Departamento sin captura,Media,1
+Q00357,2026-11-29,Colaborador,OTC109,fecha_incorporacion,Faltante,Sin fecha de ingreso,Media,1
+Q00358,2026-11-29,Departamento,D0001,responsable,Faltante,Responsable vacío en catálogo,Media,1
+Q00359,2026-11-29,Departamento,D0001,centro_costos,Faltante,Campo vacío en catálogo original; centro de costos excluido del modelo,Media,1
+Q00360,2026-11-29,Departamento,D0002,responsable,Faltante,Responsable vacío en catálogo,Media,1
+Q00361,2026-11-29,Departamento,D0002,centro_costos,Faltante,Campo vacío en catálogo original; centro de costos excluido del modelo,Media,1
+Q00362,2026-11-29,Departamento,D0003,responsable,Faltante,Responsable vacío en catálogo,Media,1
+Q00363,2026-11-29,Departamento,D0003,centro_costos,Faltante,Campo vacío en catálogo original; centro de costos excluido del modelo,Media,1
+Q00364,2026-11-29,Departamento,D0004,responsable,Faltante,Responsable vacío en catálogo,Media,1
+Q00365,2026-11-29,Departamento,D0004,centro_costos,Faltante,Campo vacío en catálogo original; centro de costos excluido del modelo,Media,1
+Q00366,2026-11-29,Departamento,D0005,responsable,Faltante,Responsable vacío en catálogo,Media,1
+Q00367,2026-11-29,Departamento,D0005,centro_costos,Faltante,Campo vacío en catálogo original; centro de costos excluido del modelo,Media,1
+Q00368,2026-11-29,Departamento,D0006,responsable,Faltante,Responsable vacío en catálogo,Media,1
+Q00369,2026-11-29,Departamento,D0006,centro_costos,Faltante,Campo vacío en catálogo original; centro de costos excluido del modelo,Media,1
+Q00370,2026-11-29,Asignación,AS0001,horas_planeadas,Dato no exportado,No disponible en la exportación,Alta,1
+Q00371,2026-11-29,Asignación,AS0001,tarifa_venta,Dato no exportado,No disponible en la exportación,Alta,1
+Q00372,2026-11-29,Asignación,AS0002,horas_planeadas,Dato no exportado,No disponible en la exportación,Alta,1
+Q00373,2026-11-29,Asignación,AS0002,tarifa_venta,Dato no exportado,No disponible en la exportación,Alta,1
+Q00374,2026-11-29,Asignación,AS0003,horas_planeadas,Dato no exportado,No disponible en la exportación,Alta,1
+Q00375,2026-11-29,Asignación,AS0003,tarifa_venta,Dato no exportado,No disponible en la exportación,Alta,1
+Q00376,2026-11-29,Asignación,AS0004,horas_planeadas,Dato no exportado,No disponible en la exportación,Alta,1
+Q00377,2026-11-29,Asignación,AS0004,tarifa_venta,Dato no exportado,No disponible en la exportación,Alta,1
+Q00378,2026-11-29,Asignación,AS0005,horas_planeadas,Dato no exportado,No disponible en la exportación,Alta,1
+Q00379,2026-11-29,Asignación,AS0005,tarifa_venta,Dato no exportado,No disponible en la exportación,Alta,1
+Q00380,2026-11-29,Asignación,AS0006,horas_planeadas,Dato no exportado,No disponible en la exportación,Alta,1
+Q00381,2026-11-29,Asignación,AS0006,tarifa_venta,Dato no exportado,No disponible en la exportación,Alta,1
+Q00382,2026-11-29,Asignación,AS0007,horas_planeadas,Dato no exportado,No disponible en la exportación,Alta,1
+Q00383,2026-11-29,Asignación,AS0007,tarifa_venta,Dato no exportado,No disponible en la exportación,Alta,1
+Q00384,2026-11-29,Asignación,AS0008,horas_planeadas,Dato no exportado,No disponible en la exportación,Alta,1
+Q00385,2026-11-29,Asignación,AS0008,tarifa_venta,Dato no exportado,No disponible en la exportación,Alta,1
+Q00386,2026-11-29,Asignación,AS0009,horas_planeadas,Dato no exportado,No disponible en la exportación,Alta,1
+Q00387,2026-11-29,Asignación,AS0009,tarifa_venta,Dato no exportado,No disponible en la exportación,Alta,1
+Q00388,2026-11-29,Asignación,AS0010,horas_planeadas,Dato no exportado,No disponible en la exportación,Alta,1
+Q00389,2026-11-29,Asignación,AS0010,tarifa_venta,Dato no exportado,No disponible en la exportación,Alta,1
+Q00390,2026-11-29,Asignación,AS0011,horas_planeadas,Dato no exportado,No disponible en la exportación,Alta,1
+Q00391,2026-11-29,Asignación,AS0011,tarifa_venta,Dato no exportado,No disponible en la exportación,Alta,1
+Q00392,2026-11-29,Asignación,AS0012,horas_planeadas,Dato no exportado,No disponible en la exportación,Alta,1
+Q00393,2026-11-29,Asignación,AS0012,tarifa_venta,Dato no exportado,No disponible en la exportación,Alta,1
+Q00394,2026-11-29,Asignación,AS0013,horas_planeadas,Dato no exportado,No disponible en la exportación,Alta,1
+Q00395,2026-11-29,Asignación,AS0013,tarifa_venta,Dato no exportado,No disponible en la exportación,Alta,1
+Q00396,2026-11-29,Asignación,AS0014,horas_planeadas,Dato no exportado,No disponible en la exportación,Alta,1
+Q00397,2026-11-29,Asignación,AS0014,tarifa_venta,Dato no exportado,No disponible en la exportación,Alta,1
+Q00398,2026-11-29,Asignación,AS0015,horas_planeadas,Dato no exportado,No disponible en la exportación,Alta,1
+Q00399,2026-11-29,Asignación,AS0015,tarifa_venta,Dato no exportado,No disponible en la exportación,Alta,1
+Q00400,2026-11-29,Asignación,AS0016,horas_planeadas,Dato no exportado,No disponible en la exportación,Alta,1
+Q00401,2026-11-29,Asignación,AS0016,tarifa_venta,Dato no exportado,No disponible en la exportación,Alta,1
+Q00402,2026-11-29,Asignación,AS0017,horas_planeadas,Dato no exportado,No disponible en la exportación,Alta,1
+Q00403,2026-11-29,Asignación,AS0017,tarifa_venta,Dato no exportado,No disponible en la exportación,Alta,1
+Q00404,2026-11-29,Asignación,AS0018,horas_planeadas,Dato no exportado,No disponible en la exportación,Alta,1
+Q00405,2026-11-29,Asignación,AS0018,tarifa_venta,Dato no exportado,No disponible en la exportación,Alta,1
+Q00406,2026-11-29,Asignación,AS0019,horas_planeadas,Dato no exportado,No disponible en la exportación,Alta,1
+Q00407,2026-11-29,Asignación,AS0019,tarifa_venta,Dato no exportado,No disponible en la exportación,Alta,1
+Q00408,2026-11-29,Asignación,AS0020,horas_planeadas,Dato no exportado,No disponible en la exportación,Alta,1
+Q00409,2026-11-29,Asignación,AS0020,tarifa_venta,Dato no exportado,No disponible en la exportación,Alta,1
+Q00410,2026-11-29,Asignación,AS0021,horas_planeadas,Dato no exportado,No disponible en la exportación,Alta,1
+Q00411,2026-11-29,Asignación,AS0021,tarifa_venta,Dato no exportado,No disponible en la exportación,Alta,1
+Q00412,2026-11-29,Asignación,AS0022,horas_planeadas,Dato no exportado,No disponible en la exportación,Alta,1
+Q00413,2026-11-29,Asignación,AS0022,tarifa_venta,Dato no exportado,No disponible en la exportación,Alta,1
+Q00414,2026-11-29,Asignación,AS0023,horas_planeadas,Dato no exportado,No disponible en la exportación,Alta,1
+Q00415,2026-11-29,Asignación,AS0023,tarifa_venta,Dato no exportado,No disponible en la exportación,Alta,1
+Q00416,2026-11-29,Asignación,AS0024,horas_planeadas,Dato no exportado,No disponible en la exportación,Alta,1
+Q00417,2026-11-29,Asignación,AS0024,tarifa_venta,Dato no exportado,No disponible en la exportación,Alta,1
+Q00418,2026-11-29,Asignación,AS0025,horas_planeadas,Dato no exportado,No disponible en la exportación,Alta,1
+Q00419,2026-11-29,Asignación,AS0025,tarifa_venta,Dato no exportado,No disponible en la exportación,Alta,1
+Q00420,2026-11-29,Asignación,AS0026,horas_planeadas,Dato no exportado,No disponible en la exportación,Alta,1
+Q00421,2026-11-29,Asignación,AS0026,tarifa_venta,Dato no exportado,No disponible en la exportación,Alta,1
+Q00422,2026-11-29,Asignación,AS0027,horas_planeadas,Dato no exportado,No disponible en la exportación,Alta,1
+Q00423,2026-11-29,Asignación,AS0027,tarifa_venta,Dato no exportado,No disponible en la exportación,Alta,1
+Q00424,2026-11-29,Asignación,AS0028,horas_planeadas,Dato no exportado,No disponible en la exportación,Alta,1
+Q00425,2026-11-29,Asignación,AS0028,tarifa_venta,Dato no exportado,No disponible en la exportación,Alta,1
+Q00426,2026-11-29,Asignación,AS0029,horas_planeadas,Dato no exportado,No disponible en la exportación,Alta,1
+Q00427,2026-11-29,Asignación,AS0029,tarifa_venta,Dato no exportado,No disponible en la exportación,Alta,1
+Q00428,2026-11-29,Asignación,AS0030,horas_planeadas,Dato no exportado,No disponible en la exportación,Alta,1
+Q00429,2026-11-29,Asignación,AS0030,tarifa_venta,Dato no exportado,No disponible en la exportación,Alta,1
+Q00430,2026-11-29,Asignación,AS0031,horas_planeadas,Dato no exportado,No disponible en la exportación,Alta,1
+Q00431,2026-11-29,Asignación,AS0031,tarifa_venta,Dato no exportado,No disponible en la exportación,Alta,1

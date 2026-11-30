@@ -1,0 +1,13 @@
+﻿id_proyecto,id_cliente,nombre_proyecto,pm_otc,fecha_inicio_proyecto,fecha_fin_proyecto,estatus_proyecto,es_asignacion_indefinida
+P0001,C0001,AMS Manufactura,Colaborador OTC095,2026-10-01,,Vigente,0
+P0002,C0001,Soporte AMS Manufacta,Colaborador OTC023,2025-11-03,,Vigente,0
+P0003,C0001,Asignación indefinida,Colaborador OTC095,2003-04-01,,Vigente,1
+P0004,C0002,Marazzi,Colaborador OTC023,2026-07-15,2026-09-23,Finalizado,0
+P0005,C0002,Asignación EBS temporal (3 meses),PM-01,2026-12-01,2027-02-28,Por iniciar,0
+P0006,C0002,Asignación Funcional-Técnico (4 meses),PM-01,2026-12-01,2027-03-31,Por iniciar,0
+P0007,C0003,Migración eBs,Colaborador OTC095,2026-10-13,2028-10-30,Vigente,0
+P0008,C0004,Soporte Oracle Cloud,PM-01,2025-06-01,,Vigente,0
+P0009,C0005,Desarrollo de Indicadores,Colaborador OTC095,2026-12-01,2027-03-31,Por iniciar,0
+P0010,C0006,SHINE - Asiganci´ñon de recursos de apoyo,PM-01,2026-06-30,2026-10-30,Finalizado,0
+P0011,C0007,Soporte DBA,PM-02,2021-01-01,,Vigente,0
+P0012,C0008,Hosting eBS,PM-01,2023-01-01,,Vigente,0

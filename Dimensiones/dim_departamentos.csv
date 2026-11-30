@@ -1,0 +1,7 @@
+﻿id_departamento,nombre_departamento,responsable,tipo_departamento,objetivo,estatus
+D0001,Ventas,Director comercial,Comercial,"Conseguir nuevos clientes, dar seguimiento a las oportunidades, facturar las etapas de los proyectos y las asignaciones mensuales de los consultores",Activo
+D0002,Administración y Finanzas,Gerente de administración y finanzas,Administrativo,"Tener el control de los ingresos y egresos de OTC, llevar la contabilidad, hacer las transferencias y el Pago de los impuestos",Activo
+D0003,Recursos Humanos,Gerente de recursos humanos,Administrativo,"Reclutamiento y selección del personal, administración de requerimientos de los empleados",Activo
+D0004,Operaciones y Soporte,Director de operaciones y soporte,Operativo,"Control y seguimiento a los proyectos, administración de Soporte técnico y funcional a los clientes y administración de equipo de cómputo / licencias / accesos a los empleados",Activo
+D0005,Dirección General,Director general,Administrativo,Administración general de OTC,Activo
+D0006,Procesos y Mejora Continua,Coordinador de procesos y mejora continua,Administrativo,Administrar la documentación y automatización de los procesos internos de OTC. Implementar procesos de mejora continua.,Activo

@@ -1,0 +1,9 @@
+﻿id_cliente,nombre_cliente,industria,estatus_cliente
+C0001,METALSA,Automotriz,Activo
+C0002,Grupo Daltile,Manufactura,Activo
+C0003,Allegion,Manufactura,Activo
+C0004,CITI,Consultoría,Activo
+C0005,Parker Servicios de México,Manufactura,Activo
+C0006,Rent A Center (RAC Mèxico Operaciones),Rentas de equipo,Activo
+C0007,Fanosa,Manufactura,Activo
+C0008,Novocast,Manufactura,Activo
