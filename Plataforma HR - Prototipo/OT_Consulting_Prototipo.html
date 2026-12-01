@@ -1,5 +1,629 @@
 <!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OT Consulting | Gestión de recursos</title><style>
 :root{--red:#b91c1c;--dark:#891b1b;--ink:#20252b;--muted:#657181;--line:#e3e6eb;--bg:#f5f6f8;--green:#16803d;--amber:#a65d09;--white:#fff;--radius:12px}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 'Segoe UI',Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f6a5a5;outline-offset:2px}button{border:1px solid var(--line);background:white;color:var(--ink);border-radius:7px;padding:8px 13px;font-weight:600}button:hover{background:#f6f6f7}button.primary{background:var(--red);color:white;border-color:var(--red)}button.primary:hover{background:var(--dark)}button.link{border:0;background:transparent;color:var(--red);padding:3px 5px}button:disabled{opacity:.5;cursor:not-allowed}.shell{display:grid;grid-template-columns:235px minmax(0,1fr);min-height:100vh}aside{background:white;border-right:1px solid var(--line);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:23px 15px;overflow:auto}.brand{display:flex;align-items:center;gap:10px;padding:0 6px 22px}.mark{display:grid;place-items:center;background:var(--red);color:white;width:42px;height:42px;border-radius:9px;font-weight:800;font-size:19px;letter-spacing:-1px}.brand strong{font-size:16px}.brand small{display:block;color:var(--muted);font-size:11px}.navlabel{font-size:10px;font-weight:700;letter-spacing:1.2px;color:#858c98;margin:20px 10px 6px}.nav{width:100%;border:0;text-align:left;color:#424a57;background:transparent;display:flex;align-items:center;gap:11px;margin:2px 0;padding:10px 12px;font-weight:500}.nav.active{background:#fceaea;color:var(--red);font-weight:700}.nav svg{width:18px;height:18px;flex:none}.sidebarfoot{margin-top:auto;padding:18px 8px 0;color:var(--muted);font-size:11px}header{position:sticky;top:0;z-index:3;background:white;border-bottom:1px solid var(--line);padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:10px}.topright,.actions,.filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.demo{background:#fff4df;color:#88521a;border:1px solid #f5deb5;border-radius:6px;padding:4px 8px;font-size:11px;font-weight:700}.avatar{background:#fbe7e7;color:var(--red);border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-weight:700}.main{padding:25px 30px 40px;max-width:1500px;margin:auto}.heading{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:20px}.heading h1{font-size:28px;line-height:1.2;margin:0 0 6px;letter-spacing:-.6px}.heading p,.muted{color:var(--muted);margin:0}.section{margin-top:20px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}h2{font-size:17px;margin:0}h3{font-size:14px;margin:0 0 7px}.grid{display:grid;gap:14px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.panel,.kpi{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:17px;min-width:0}.kpi{position:relative;text-align:left;display:block;width:100%;font-weight:400}.kpi:hover{border-color:#e3b5b5;background:#fff}.kpi .label{font-size:12px;color:var(--muted);font-weight:600}.kpi .value{font-size:27px;font-weight:700;letter-spacing:-.7px;margin:8px 0 3px;font-variant-numeric:tabular-nums}.kpi small{font-size:11px;color:var(--muted);display:block}.good{color:var(--green)}.warn{color:var(--amber)}.bad{color:var(--red)}.tag{display:inline-block;padding:3px 8px;border-radius:5px;font-size:11px;font-weight:600;background:#eef0f3;color:#465160;white-space:nowrap}.tag.good{background:#e8f5ec;color:var(--green)}.tag.warn{background:#fff2df;color:var(--amber)}.tag.bad{background:#fdeaea;color:var(--red)}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:9px}table{width:100%;border-collapse:collapse;background:white;text-align:left;font-size:12px}th{background:#f8f9fa;color:#586272;font-weight:650;white-space:nowrap}td,th{padding:11px 12px;border-bottom:1px solid #eceef1;vertical-align:middle}tbody tr:hover{background:#fcfcfd}tbody tr:last-child td{border-bottom:0}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.panel .tablewrap{border:0}.empty{padding:28px;color:var(--muted);text-align:center}.filters{margin-bottom:14px}.filters input[type=search]{min-width:210px;flex:1}input,select,textarea{border:1px solid #d9dde3;border-radius:7px;background:white;color:var(--ink);padding:8px 10px;min-width:0}input[type=checkbox]{accent-color:var(--red);width:16px;height:16px}label.field{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;color:#485363}.field span.hint{font-weight:400;color:var(--muted);font-size:11px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.formgrid .wide{grid-column:1/-1}.notice{background:#fff7e9;border:1px solid #f0dfbd;border-radius:8px;padding:12px 14px;color:#77521e;font-size:12px;margin-bottom:14px}.info{background:#f5f6f8;border:1px solid var(--line);border-radius:8px;padding:12px 14px;color:#526071;font-size:12px;margin:10px 0}.barrow{display:grid;grid-template-columns:minmax(95px,1fr) 2fr 62px;align-items:center;gap:10px;font-size:12px;margin:12px 0}.track{background:#edf0f3;border-radius:4px;height:10px;overflow:hidden}.fill{height:100%;border-radius:4px;background:var(--red)}.statrow{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);gap:12px}.statrow:last-child{border:0}.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:12px}.dot{width:9px;height:9px;display:inline-block;border-radius:50%;margin-right:5px}.splitbar{display:flex;overflow:hidden;height:16px;border-radius:5px;background:#e9ebef;margin:15px 0}.alertrow{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.alertrow:last-child{border:0}.alertrow .detail{flex:1}.alertrow strong{display:block}.alertrow p{font-size:12px;color:var(--muted);margin:3px 0}.chiprow{display:flex;gap:5px;flex-wrap:wrap}.subtabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:0 0 17px;overflow:auto}.subtabs button{border:0;background:none;border-bottom:2px solid transparent;border-radius:0;white-space:nowrap;color:var(--muted)}.subtabs button.active{border-bottom-color:var(--red);color:var(--red)}dialog{width:min(780px,95vw);max-height:90vh;border:0;border-radius:14px;padding:0;box-shadow:0 15px 60px #1114;color:var(--ink)}dialog::backdrop{background:#151b2580}.modalhead{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}.modalbody{padding:20px 22px}.modalfoot{padding:14px 22px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:9px}.error{color:var(--red);font-size:12px;margin:8px 0}.toast{position:fixed;bottom:20px;right:20px;z-index:20;background:#25313d;color:white;padding:12px 18px;border-radius:8px;max-width:400px;box-shadow:0 5px 20px #0002}.svgchart{display:block;width:100%;height:auto;max-height:210px}.footnote{margin-top:20px;color:var(--muted);font-size:11px}.mobile{display:none}.nowrap{white-space:nowrap}.right{text-align:right}.big{font-size:23px;font-weight:700}.small{font-size:12px}.spacer{flex:1}@media(max-width:1050px){.shell{grid-template-columns:200px minmax(0,1fr)}.main{padding:20px}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:760px){.shell{display:block}aside{position:fixed;left:0;top:0;width:235px;z-index:10;display:none;box-shadow:4px 0 20px #0002}aside.open{display:flex}.mobile{display:inline-block}header{padding:10px 14px}.main{padding:17px}.heading{flex-wrap:wrap}.heading h1{font-size:24px}.g2,.g3{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.topright .roletext{display:none}}@media print{aside,header,button,.filters{display:none!important}.shell{display:block}.main{padding:0}.panel,.kpi{break-inside:avoid}}
+
+.assistant-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 1100px);
+  height: calc(100vh - 230px);
+  height: calc(100dvh - 230px);
+  min-height: 440px;
+  max-height: 820px;
+  margin: 0 auto;
+  padding: 22px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 8px 28px #17202b0a;
+}
+
+.assistant-panel + .footnote {
+  width: min(100%, 1100px);
+  margin: 12px auto;
+}
+
+.assistant-brand {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  padding: 0 0 17px;
+  border-bottom: 1px solid var(--line);
+}
+
+.assistant-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: #fff;
+  font-size: 23px;
+  background: var(--red);
+  border-radius: 12px;
+}
+
+.assistant-brand strong {
+  display: block;
+  font-size: 15px;
+  letter-spacing: -.1px;
+}
+
+.assistant-brand small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.assistant-connection {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.assistant-connection::before {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 7px;
+  content: "";
+  background: #a1a8b2;
+  border-radius: 50%;
+}
+
+.assistant-connection.connected {
+  color: var(--green);
+}
+
+.assistant-connection.connected::before {
+  background: var(--green);
+}
+
+.assistant-connection.disconnected {
+  color: var(--red);
+}
+
+.assistant-connection.disconnected::before {
+  background: var(--red);
+}
+
+.assistant-welcome {
+  flex: none;
+  padding: 24px 12px 15px;
+  text-align: center;
+}
+
+.assistant-welcome h2 {
+  margin: 0 0 6px;
+  font-size: 21px;
+  letter-spacing: -.3px;
+}
+
+.assistant-welcome p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.assistant-suggestions {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin: 0 0 10px;
+}
+
+.assistant-suggestion {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 10px 12px;
+  color: #343a40;
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1.4;
+  text-align: left;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  transition: border-color .15s ease, background .15s ease, transform .15s ease;
+}
+
+.assistant-suggestion:hover {
+  background: #fffafa;
+  border-color: #e5bebe;
+  transform: translateY(-1px);
+}
+
+.assistant-suggestion span {
+  flex: none;
+  color: var(--red);
+  font-size: 18px;
+}
+
+.assistant-history {
+  flex: 1 1 auto;
+  min-height: 80px;
+  padding: 16px 5px 12px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+  scrollbar-color: #d7dbe0 transparent;
+  scrollbar-width: thin;
+}
+
+.assistant-message {
+  display: flex;
+  flex-direction: column;
+  width: fit-content;
+  max-width: 82%;
+  margin: 0 0 14px;
+  padding: 11px 15px;
+  overflow-wrap: anywhere;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.assistant-message.user {
+  align-self: flex-end;
+  margin-left: auto;
+  background: #fff6f6;
+  border-color: #f0d7d7;
+  border-bottom-right-radius: 5px;
+}
+
+.assistant-message.copilot {
+  align-self: flex-start;
+  width: 100%;
+  max-width: 100%;
+  margin-bottom: 8px;
+  padding: 12px 2px 18px;
+  border: 0;
+  border-bottom: 1px solid #eceef1;
+  border-radius: 0;
+}
+
+.assistant-message-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 24px;
+}
+
+.assistant-message-head strong {
+  color: var(--red);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.assistant-copy {
+  padding: 4px 8px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  background: transparent;
+  border: 0;
+}
+
+.assistant-copy:hover {
+  color: var(--red);
+  background: #fff4f4;
+}
+
+.assistant-message-content {
+  margin-top: 5px;
+  color: #303740;
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.assistant-markdown {
+  white-space: normal;
+}
+
+.assistant-markdown > :first-child {
+  margin-top: 0;
+}
+
+.assistant-markdown > :last-child {
+  margin-bottom: 0;
+}
+
+.assistant-markdown p {
+  margin: 8px 0;
+}
+
+.assistant-markdown h3,
+.assistant-markdown h4,
+.assistant-markdown h5 {
+  margin: 17px 0 7px;
+  color: #282d33;
+  line-height: 1.35;
+}
+
+.assistant-markdown h3 {
+  font-size: 17px;
+}
+
+.assistant-markdown h4 {
+  font-size: 15px;
+}
+
+.assistant-markdown h5 {
+  font-size: 14px;
+}
+
+.assistant-markdown strong {
+  color: #262b31;
+  font-weight: 700;
+}
+
+.assistant-markdown em {
+  font-style: italic;
+}
+
+.assistant-markdown ul,
+.assistant-markdown ol {
+  margin: 8px 0;
+  padding-left: 23px;
+}
+
+.assistant-markdown li {
+  margin: 4px 0;
+  padding-left: 2px;
+}
+
+.assistant-markdown li::marker {
+  color: var(--red);
+}
+
+.assistant-table-wrap {
+  max-width: 100%;
+  margin: 12px 0;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.assistant-table {
+  width: 100%;
+  min-width: 440px;
+  border-collapse: collapse;
+  background: #fff;
+  font-size: 12px;
+  text-align: left;
+}
+
+.assistant-table th,
+.assistant-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid #eceef1;
+}
+
+.assistant-table th {
+  color: #4c5663;
+  font-weight: 700;
+  background: #f7f8fa;
+}
+
+.assistant-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.assistant-table .assistant-align-center {
+  text-align: center;
+}
+
+.assistant-table .assistant-align-right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.assistant-markdown-rule {
+  height: 1px;
+  margin: 15px 0;
+  background: var(--line);
+  border: 0;
+}
+
+.assistant-markdown code {
+  padding: 2px 5px;
+  color: #8d2020;
+  font-family: Consolas, "Liberation Mono", monospace;
+  font-size: .9em;
+  background: #f7eeee;
+  border-radius: 4px;
+}
+
+.assistant-markdown pre {
+  max-width: 100%;
+  margin: 11px 0;
+  padding: 12px 14px;
+  overflow: auto;
+  color: #f7f7f7;
+  background: #292d32;
+  border-radius: 8px;
+}
+
+.assistant-markdown pre code {
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border-radius: 0;
+}
+
+.assistant-loading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.assistant-typing {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 18px;
+}
+
+.assistant-typing i {
+  width: 6px;
+  height: 6px;
+  background: #c57a7a;
+  border-radius: 50%;
+  animation: assistant-type 1s ease-in-out infinite;
+}
+
+.assistant-typing i:nth-child(2) {
+  animation-delay: .15s;
+}
+
+.assistant-typing i:nth-child(3) {
+  animation-delay: .3s;
+}
+
+@keyframes assistant-type {
+  0%, 60%, 100% { opacity: .35; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-3px); }
+}
+
+.assistant-error {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 4px 0 9px;
+  padding: 10px 12px;
+  color: var(--red);
+  font-size: 12px;
+  background: #fff5f5;
+  border: 1px solid #f0d0d0;
+  border-radius: 9px;
+}
+
+.assistant-retry {
+  flex: none;
+  padding: 6px 10px;
+  color: var(--red);
+  font-size: 12px;
+  background: #fff;
+  border-color: #edcaca;
+}
+
+.assistant-retry:hover {
+  background: #fffafa;
+}
+
+.assistant-footer {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0 7px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.assistant-references {
+  flex: none;
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.assistant-references summary {
+  cursor: pointer;
+}
+
+.assistant-reference-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 14px;
+  max-height: 125px;
+  padding: 8px 0;
+  overflow: auto;
+}
+
+.assistant-reference-list strong {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+  color: var(--ink);
+}
+
+.assistant-reference-list span {
+  overflow-wrap: anywhere;
+}
+
+.assistant-composer {
+  position: sticky;
+  z-index: 1;
+  bottom: 0;
+  display: flex;
+  flex: none;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 8px 9px 8px 14px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.assistant-composer:focus-within {
+  border-color: #d58e8e;
+  box-shadow: 0 0 0 3px #fbe7e7;
+}
+
+.assistant-composer textarea {
+  flex: 1;
+  min-height: 42px;
+  max-height: 140px;
+  padding: 8px 0;
+  resize: vertical;
+  border: 0;
+  box-shadow: none;
+}
+
+.assistant-composer textarea:focus {
+  outline: 0;
+}
+
+.assistant-composer textarea:disabled {
+  background: #fff;
+}
+
+.assistant-send {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  color: #fff;
+  font-size: 19px;
+  line-height: 1;
+  background: var(--red);
+  border: 0;
+  border-radius: 50%;
+}
+
+.assistant-send:hover {
+  background: var(--dark);
+}
+
+.assistant-send:disabled {
+  background: #bd8888;
+}
+
+@media (max-width: 760px) {
+  .assistant-panel {
+    height: calc(100vh - 185px);
+    height: calc(100dvh - 185px);
+    min-height: 400px;
+    padding: 14px;
+  }
+
+  .assistant-panel + .footnote {
+    margin: 10px auto;
+  }
+
+  .assistant-brand {
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+
+  .assistant-mark {
+    width: 40px;
+    height: 40px;
+  }
+
+  .assistant-brand > div {
+    flex: 1;
+    min-width: 180px;
+  }
+
+  .assistant-connection {
+    margin-left: 49px;
+  }
+
+  .assistant-welcome {
+    padding: 15px 4px 11px;
+  }
+
+  .assistant-welcome h2 {
+    font-size: 18px;
+  }
+
+  .assistant-suggestions {
+    grid-template-columns: 1fr;
+    max-height: 170px;
+    gap: 6px;
+    overflow-y: auto;
+  }
+
+  .assistant-suggestion {
+    min-height: 42px;
+    padding: 8px 10px;
+  }
+
+  .assistant-history {
+    padding: 11px 2px 9px;
+  }
+
+  .assistant-message {
+    max-width: 94%;
+  }
+
+  .assistant-message.copilot {
+    max-width: 100%;
+  }
+
+  .assistant-message-content {
+    font-size: 13px;
+  }
+
+  .assistant-footer {
+    align-items: flex-start;
+    gap: 5px;
+    font-size: 10px;
+  }
+
+  .assistant-reference-list {
+    grid-template-columns: 1fr;
+  }
+
+  .assistant-table {
+    min-width: 400px;
+  }
+}
+
+@media (max-height: 680px) {
+  .assistant-panel {
+    padding: 14px;
+  }
+
+  .assistant-welcome {
+    padding: 10px 6px;
+  }
+
+  .assistant-suggestions {
+    max-height: 115px;
+    overflow-y: auto;
+  }
+
+  .assistant-history {
+    min-height: 50px;
+  }
+}
 </style>
 </head><body><div class="shell"><aside id="sidebar"><div class="brand"><div class="mark">OT</div><div><strong>OT Consulting</strong><small>HR Management · Lumina</small></div></div><div id="nav"></div><div class="sidebarfoot">ENTORNO DE DEMOSTRACIÓN<br>Datos ficticios · almacenamiento local<br>Versión 2.0</div></aside><div><header><div class="actions"><button class="mobile" onclick="document.getElementById('sidebar').classList.toggle('open')" aria-label="Menú">☰</button><span id="crumb" class="muted">Gestión de recursos</span></div><div class="topright"><span class="demo">SANDBOX</span><button class="link" onclick="go('alerts')" id="bell">Alertas</button><span class="avatar">DG</span><span class="roletext small">Dirección general</span></div></header><main id="main" class="main"></main></div></div><dialog id="dialog"><div id="modal"></div></dialog><div id="toast" class="toast" hidden></div>
 <script>window.OTC_INITIAL_DATA={"version": 1, "departments": [{"id": "D0001", "name": "Operaciones y Soporte", "type": "Operativo", "owner": "Dirección de operaciones", "objective": "Entrega de servicios", "status": "Activo"}, {"id": "D0002", "name": "Administración y Finanzas", "type": "Administrativo", "owner": "Finanzas", "objective": "Control financiero", "status": "Activo"}, {"id": "D0003", "name": "Comercial", "type": "Comercial", "owner": "Dirección comercial", "objective": "Desarrollo de negocio", "status": "Activo"}], "roles": [{"id": "R0001", "name": "Consultor funcional senior", "level": "Senior", "dept": "D0001", "multi": false, "status": "Activo", "description": "Consultor funcional senior"}, {"id": "R0002", "name": "Consultor técnico analista", "level": "Analista", "dept": "D0001", "multi": false, "status": "Activo", "description": "Consultor técnico analista"}, {"id": "R0003", "name": "Gerente de proyectos", "level": "Gerente", "dept": "D0001", "multi": true, "status": "Activo", "description": "Gerente de proyectos"}, {"id": "R0004", "name": "Consultor junior", "level": "Junior", "dept": "D0001", "multi": false, "status": "Activo", "description": "Consultor junior"}, {"id": "R0005", "name": "Analista de finanzas", "level": "Analista", "dept": "D0002", "multi": false, "status": "Activo", "description": "Analista de finanzas"}, {"id": "R0006", "name": "Ejecutivo comercial", "level": "Analista", "dept": "D0003", "multi": false, "status": "Activo", "description": "Ejecutivo comercial"}], "skills": [{"id": "H0001", "name": "Oracle EBS", "type": "Técnica", "technology": "Oracle", "status": "Activo"}, {"id": "H0002", "name": "PL/SQL", "type": "Técnica", "technology": "Oracle", "status": "Activo"}, {"id": "H0003", "name": "Oracle Cloud", "type": "Técnica", "technology": "Oracle", "status": "Activo"}, {"id": "H0004", "name": "DBA", "type": "Técnica", "technology": "Oracle", "status": "Activo"}, {"id": "H0005", "name": "APEX", "type": "Técnica", "technology": "Oracle", "status": "Activo"}, {"id": "H0006", "name": "Java", "type": "Técnica", "technology": "Oracle", "status": "Activo"}, {"id": "H0007", "name": "Finanzas GL", "type": "Técnica", "technology": "Oracle", "status": "Activo"}, {"id": "H0008", "name": "Inventarios INV", "type": "Técnica", "technology": "Oracle", "status": "Activo"}, {"id": "H0009", "name": "Inglés", "type": "Transversal", "technology": "Idiomas", "status": "Activo"}, {"id": "H0010", "name": "Power BI", "type": "Técnica", "technology": "Datos y desarrollo", "status": "Activo"}, {"id": "H0011", "name": "Integraciones API", "type": "Técnica", "technology": "Datos y desarrollo", "status": "Activo"}, {"id": "H0012", "name": "Inteligencia artificial", "type": "Técnica", "technology": "Datos y desarrollo", "status": "Activo"}], "clients": [{"id": "C0001", "name": "METALSA", "industry": "Manufactura", "status": "Activo"}, {"id": "C0002", "name": "Allegion", "industry": "Manufactura", "status": "Activo"}, {"id": "C0003", "name": "Grupo Daltile", "industry": "Manufactura", "status": "Activo"}, {"id": "C0004", "name": "Cliente demo 04", "industry": "Servicios", "status": "Activo"}, {"id": "C0005", "name": "Cliente demo 05", "industry": "Servicios", "status": "Activo"}], "employees": [{"id": "OTC001", "name": "Consultor demo 01", "role": "R0004", "dept": "D0001", "status": "Activo", "hire": "2022-01-10", "end": "", "eligible": true, "hours": 176, "salary": 30000, "comp": [{"date": "2026-01-01", "salary": 30000, "hours": 176}], "notes": ""}, {"id": "OTC002", "name": "Consultor demo 02", "role": "R0001", "dept": "D0001", "status": "Activo", "hire": "2022-01-10", "end": "", "eligible": true, "hours": 176, "salary": 36500, "comp": [{"date": "2026-01-01", "salary": 36500, "hours": 176}], "notes": ""}, {"id": "OTC003", "name": "Consultor demo 03", "role": "R0001", "dept": "D0001", "status": "Activo", "hire": "2022-01-10", "end": "", "eligible": true, "hours": 176, "salary": 43000, "comp": [{"date": "2026-01-01", "salary": 43000, "hours": 176}], "notes": ""}, {"id": "OTC004", "name": "Consultor demo 04", "role": "R0002", "dept": "D0001", "status": "Activo", "hire": "2022-01-10", "end": "", "eligible": true, "hours": 176, "salary": 49500, "comp": [{"date": "2026-01-01", "salary": 49500, "hours": 176}], "notes": ""}, {"id": "OTC005", "name": "Consultor demo 05", "role": "R0003", "dept": "D0001", "status": "Activo", "hire": "2022-01-10", "end": "", "eligible": true, "hours": 176, "salary": 56000, "comp": [{"date": "2026-01-01", "salary": 56000, "hours": 176}], "notes": ""}, {"id": "OTC006", "name": "Consultor demo 06", "role": "R0004", "dept": "D0001", "status": "Activo", "hire": "2022-01-10", "end": "", "eligible": true, "hours": 176, "salary": 62500, "comp": [{"date": "2026-01-01", "salary": 62500, "hours": 176}], "notes": ""}, {"id": "OTC007", "name": "Consultor demo 07", "role": "R0002", "dept": "D0001", "status": "Activo", "hire": "2022-01-10", "end": "", "eligible": true, "hours": 176, "salary": 69000, "comp": [{"date": "2026-01-01", "salary": 69000, "hours": 176}], "notes": ""}, {"id": "OTC008", "name": "Consultor demo 08", "role": "R0001", "dept": "D0001", "status": "Activo", "hire": "2022-01-10", "end": "", "eligible": true, "hours": 176, "salary": 30000, "comp": [{"date": "2026-01-01", "salary": 30000, "hours": 176}], "notes": ""}, {"id": "OTC009", "name": "Consultor demo 09", "role": "R0001", "dept": "D0001", "status": "Activo", "hire": "2022-01-10", "end": "", "eligible": true, "hours": 176, "salary": 36500, "comp": [{"date": "2026-01-01", "salary": 36500, "hours": 176}], "notes": ""}, {"id": "OTC010", "name": "Consultor demo 10", "role": "R0003", "dept": "D0001", "status": "Activo", "hire": "2022-01-10", "end": "", "eligible": true, "hours": 176, "salary": 43000, "comp": [{"date": "2026-01-01", "salary": 43000, "hours": 176}], "notes": ""}, {"id": "OTC011", "name": "Consultor demo 11", "role": "R0004", "dept": "D0001", "status": "Activo", "hire": "2022-01-10", "end": "", "eligible": true, "hours": 176, "salary": 49500, "comp": [{"date": "2026-01-01", "salary": 49500, "hours": 176}], "notes": ""}, {"id": "OTC012", "name": "Consultor demo 12", "role": "R0001", "dept": "D0001", "status": "Activo", "hire": "2022-01-10", "end": "", "eligible": true, "hours": 176, "salary": 56000, "comp": [{"date": "2026-01-01", "salary": 56000, "hours": 176}], "notes": ""}, {"id": "OTC013", "name": "Consultor demo 13", "role": "R0002", "dept": "D0001", "status": "Activo", "hire": "2022-01-10", "end": "", "eligible": true, "hours": 176, "salary": 62500, "comp": [{"date": "2026-01-01", "salary": 62500, "hours": 176}], "notes": ""}, {"id": "OTC014", "name": "Consultor demo 14", "role": "R0001", "dept": "D0001", "status": "Activo", "hire": "2022-01-10", "end": "", "eligible": true, "hours": 176, "salary": 69000, "comp": [{"date": "2026-01-01", "salary": 69000, "hours": 176}], "notes": ""}, {"id": "OTC015", "name": "Consultor demo 15", "role": "R0001", "dept": "D0001", "status": "Activo", "hire": "2022-01-10", "end": "", "eligible": true, "hours": 176, "salary": 30000, "comp": [{"date": "2026-01-01", "salary": 30000, "hours": 176}], "notes": ""}, {"id": "OTC016", "name": "Consultor demo 16", "role": "R0004", "dept": "D0001", "status": "Activo", "hire": "2022-01-10", "end": "", "eligible": true, "hours": 176, "salary": 36500, "comp": [{"date": "2026-01-01", "salary": 36500, "hours": 176}], "notes": ""}, {"id": "OTC017", "name": "Consultor demo 17", "role": "R0001", "dept": "D0001", "status": "Activo", "hire": "2022-01-10", "end": "", "eligible": true, "hours": 176, "salary": 43000, "comp": [{"date": "2026-01-01", "salary": 43000, "hours": 176}], "notes": ""}, {"id": "OTC018", "name": "Consultor demo 18", "role": "R0001", "dept": "D0001", "status": "Activo", "hire": "2022-01-10", "end": "", "eligible": true, "hours": 176, "salary": 49500, "comp": [{"date": "2026-01-01", "salary": 49500, "hours": 176}], "notes": ""}, {"id": "OTC019", "name": "Consultor demo 19", "role": "R0002", "dept": "D0001", "status": "Activo", "hire": "2022-01-10", "end": "", "eligible": true, "hours": 176, "salary": 56000, "comp": [{"date": "2026-01-01", "salary": 56000, "hours": 176}], "notes": ""}, {"id": "OTC020", "name": "Consultor demo 20", "role": "R0001", "dept": "D0001", "status": "Activo", "hire": "2022-01-10", "end": "", "eligible": true, "hours": 176, "salary": 62500, "comp": [{"date": "2026-01-01", "salary": 62500, "hours": 176}], "notes": ""}, {"id": "OTC021", "name": "Consultor demo 21", "role": "R0004", "dept": "D0001", "status": "Activo", "hire": "2022-01-10", "end": "", "eligible": true, "hours": 176, "salary": 69000, "comp": [{"date": "2026-01-01", "salary": 69000, "hours": 176}], "notes": ""}, {"id": "OTC022", "name": "Consultor demo 22", "role": "R0002", "dept": "D0001", "status": "Baja", "hire": "2022-01-10", "end": "2026-09-30", "eligible": true, "hours": 176, "salary": 30000, "comp": [{"date": "2026-01-01", "salary": 30000, "hours": 176}], "notes": ""}, {"id": "OTC023", "name": "Consultor demo 23", "role": "R0005", "dept": "D0002", "status": "Activo", "hire": "2022-01-10", "end": "", "eligible": false, "hours": 176, "salary": 36500, "comp": [{"date": "2026-01-01", "salary": 36500, "hours": 176}], "notes": ""}, {"id": "OTC024", "name": "Consultor demo 24", "role": "R0006", "dept": "D0003", "status": "Activo", "hire": "2022-01-10", "end": "", "eligible": false, "hours": 176, "salary": 43000, "comp": [{"date": "2026-01-01", "salary": 43000, "hours": 176}], "notes": ""}], "assessments": [{"id": "EV0010001", "employee": "OTC001", "skill": "H0001", "level": 1, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0010003", "employee": "OTC001", "skill": "H0003", "level": 3, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0010004", "employee": "OTC001", "skill": "H0004", "level": 4, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0010007", "employee": "OTC001", "skill": "H0007", "level": 3, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0010008", "employee": "OTC001", "skill": "H0008", "level": 4, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0010010", "employee": "OTC001", "skill": "H0010", "level": 2, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0010011", "employee": "OTC001", "skill": "H0011", "level": 3, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0020001", "employee": "OTC002", "skill": "H0001", "level": 2, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0020002", "employee": "OTC002", "skill": "H0002", "level": 3, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0020005", "employee": "OTC002", "skill": "H0005", "level": 2, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0020006", "employee": "OTC002", "skill": "H0006", "level": 3, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0020008", "employee": "OTC002", "skill": "H0008", "level": 1, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0020009", "employee": "OTC002", "skill": "H0009", "level": 2, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0020012", "employee": "OTC002", "skill": "H0012", "level": 1, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0030003", "employee": "OTC003", "skill": "H0003", "level": 1, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0030004", "employee": "OTC003", "skill": "H0004", "level": 2, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0030006", "employee": "OTC003", "skill": "H0006", "level": 4, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0030007", "employee": "OTC003", "skill": "H0007", "level": 1, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0030010", "employee": "OTC003", "skill": "H0010", "level": 4, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0030011", "employee": "OTC003", "skill": "H0011", "level": 1, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0040001", "employee": "OTC004", "skill": "H0001", "level": 4, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0040002", "employee": "OTC004", "skill": "H0002", "level": 1, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0040004", "employee": "OTC004", "skill": "H0004", "level": 3, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0040005", "employee": "OTC004", "skill": "H0005", "level": 4, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0040008", "employee": "OTC004", "skill": "H0008", "level": 3, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0040009", "employee": "OTC004", "skill": "H0009", "level": 4, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0040011", "employee": "OTC004", "skill": "H0011", "level": 2, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0040012", "employee": "OTC004", "skill": "H0012", "level": 3, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0050002", "employee": "OTC005", "skill": "H0002", "level": 2, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0050003", "employee": "OTC005", "skill": "H0003", "level": 3, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0050006", "employee": "OTC005", "skill": "H0006", "level": 2, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0050007", "employee": "OTC005", "skill": "H0007", "level": 3, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0050009", "employee": "OTC005", "skill": "H0009", "level": 1, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0050010", "employee": "OTC005", "skill": "H0010", "level": 2, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0060001", "employee": "OTC006", "skill": "H0001", "level": 2, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0060004", "employee": "OTC006", "skill": "H0004", "level": 1, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0060005", "employee": "OTC006", "skill": "H0005", "level": 2, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0060007", "employee": "OTC006", "skill": "H0007", "level": 4, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0060008", "employee": "OTC006", "skill": "H0008", "level": 1, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0060011", "employee": "OTC006", "skill": "H0011", "level": 4, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0060012", "employee": "OTC006", "skill": "H0012", "level": 1, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0070002", "employee": "OTC007", "skill": "H0002", "level": 4, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0070003", "employee": "OTC007", "skill": "H0003", "level": 1, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0070005", "employee": "OTC007", "skill": "H0005", "level": 3, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0070006", "employee": "OTC007", "skill": "H0006", "level": 4, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0070009", "employee": "OTC007", "skill": "H0009", "level": 3, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0070010", "employee": "OTC007", "skill": "H0010", "level": 4, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0070012", "employee": "OTC007", "skill": "H0012", "level": 2, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0080001", "employee": "OTC008", "skill": "H0001", "level": 4, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0080003", "employee": "OTC008", "skill": "H0003", "level": 2, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0080004", "employee": "OTC008", "skill": "H0004", "level": 3, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0080007", "employee": "OTC008", "skill": "H0007", "level": 2, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0080008", "employee": "OTC008", "skill": "H0008", "level": 3, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0080010", "employee": "OTC008", "skill": "H0010", "level": 1, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0080011", "employee": "OTC008", "skill": "H0011", "level": 2, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0090001", "employee": "OTC009", "skill": "H0001", "level": 1, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0090002", "employee": "OTC009", "skill": "H0002", "level": 2, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0090005", "employee": "OTC009", "skill": "H0005", "level": 1, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0090006", "employee": "OTC009", "skill": "H0006", "level": 2, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0090008", "employee": "OTC009", "skill": "H0008", "level": 4, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0090009", "employee": "OTC009", "skill": "H0009", "level": 1, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0090012", "employee": "OTC009", "skill": "H0012", "level": 4, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0100003", "employee": "OTC010", "skill": "H0003", "level": 4, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0100004", "employee": "OTC010", "skill": "H0004", "level": 1, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0100006", "employee": "OTC010", "skill": "H0006", "level": 3, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0100007", "employee": "OTC010", "skill": "H0007", "level": 4, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0100010", "employee": "OTC010", "skill": "H0010", "level": 3, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0100011", "employee": "OTC010", "skill": "H0011", "level": 4, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0110001", "employee": "OTC011", "skill": "H0001", "level": 3, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0110002", "employee": "OTC011", "skill": "H0002", "level": 4, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0110004", "employee": "OTC011", "skill": "H0004", "level": 2, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0110005", "employee": "OTC011", "skill": "H0005", "level": 3, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0110008", "employee": "OTC011", "skill": "H0008", "level": 2, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0110009", "employee": "OTC011", "skill": "H0009", "level": 3, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0110011", "employee": "OTC011", "skill": "H0011", "level": 1, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0110012", "employee": "OTC011", "skill": "H0012", "level": 2, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0120002", "employee": "OTC012", "skill": "H0002", "level": 1, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0120003", "employee": "OTC012", "skill": "H0003", "level": 2, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0120006", "employee": "OTC012", "skill": "H0006", "level": 1, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0120007", "employee": "OTC012", "skill": "H0007", "level": 2, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0120009", "employee": "OTC012", "skill": "H0009", "level": 4, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0120010", "employee": "OTC012", "skill": "H0010", "level": 1, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0130001", "employee": "OTC013", "skill": "H0001", "level": 1, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0130004", "employee": "OTC013", "skill": "H0004", "level": 4, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0130005", "employee": "OTC013", "skill": "H0005", "level": 1, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0130007", "employee": "OTC013", "skill": "H0007", "level": 3, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0130008", "employee": "OTC013", "skill": "H0008", "level": 4, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0130011", "employee": "OTC013", "skill": "H0011", "level": 3, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0130012", "employee": "OTC013", "skill": "H0012", "level": 4, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0140002", "employee": "OTC014", "skill": "H0002", "level": 3, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0140003", "employee": "OTC014", "skill": "H0003", "level": 4, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0140005", "employee": "OTC014", "skill": "H0005", "level": 2, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0140006", "employee": "OTC014", "skill": "H0006", "level": 3, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0140009", "employee": "OTC014", "skill": "H0009", "level": 2, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0140010", "employee": "OTC014", "skill": "H0010", "level": 3, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0140012", "employee": "OTC014", "skill": "H0012", "level": 1, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0150001", "employee": "OTC015", "skill": "H0001", "level": 3, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0150003", "employee": "OTC015", "skill": "H0003", "level": 1, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0150004", "employee": "OTC015", "skill": "H0004", "level": 2, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0150007", "employee": "OTC015", "skill": "H0007", "level": 1, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0150008", "employee": "OTC015", "skill": "H0008", "level": 2, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0150010", "employee": "OTC015", "skill": "H0010", "level": 4, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0150011", "employee": "OTC015", "skill": "H0011", "level": 1, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0160001", "employee": "OTC016", "skill": "H0001", "level": 4, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0160002", "employee": "OTC016", "skill": "H0002", "level": 1, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0160005", "employee": "OTC016", "skill": "H0005", "level": 4, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0160006", "employee": "OTC016", "skill": "H0006", "level": 1, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0160008", "employee": "OTC016", "skill": "H0008", "level": 3, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0160009", "employee": "OTC016", "skill": "H0009", "level": 4, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0160012", "employee": "OTC016", "skill": "H0012", "level": 3, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0170003", "employee": "OTC017", "skill": "H0003", "level": 3, "date": "2026-02-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0170004", "employee": "OTC017", "skill": "H0004", "level": 4, "date": "2026-02-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0170006", "employee": "OTC017", "skill": "H0006", "level": 2, "date": "2026-02-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0170007", "employee": "OTC017", "skill": "H0007", "level": 3, "date": "2026-02-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0170010", "employee": "OTC017", "skill": "H0010", "level": 2, "date": "2026-02-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0170011", "employee": "OTC017", "skill": "H0011", "level": 3, "date": "2026-02-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0180001", "employee": "OTC018", "skill": "H0001", "level": 2, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0180002", "employee": "OTC018", "skill": "H0002", "level": 3, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0180004", "employee": "OTC018", "skill": "H0004", "level": 1, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0180005", "employee": "OTC018", "skill": "H0005", "level": 2, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0180008", "employee": "OTC018", "skill": "H0008", "level": 1, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0180009", "employee": "OTC018", "skill": "H0009", "level": 2, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0180011", "employee": "OTC018", "skill": "H0011", "level": 4, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0180012", "employee": "OTC018", "skill": "H0012", "level": 1, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0190002", "employee": "OTC019", "skill": "H0002", "level": 4, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0190003", "employee": "OTC019", "skill": "H0003", "level": 1, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0190006", "employee": "OTC019", "skill": "H0006", "level": 4, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0190007", "employee": "OTC019", "skill": "H0007", "level": 1, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0190009", "employee": "OTC019", "skill": "H0009", "level": 3, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0190010", "employee": "OTC019", "skill": "H0010", "level": 4, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0200001", "employee": "OTC020", "skill": "H0001", "level": 4, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0200004", "employee": "OTC020", "skill": "H0004", "level": 3, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0200005", "employee": "OTC020", "skill": "H0005", "level": 4, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0200007", "employee": "OTC020", "skill": "H0007", "level": 2, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0200008", "employee": "OTC020", "skill": "H0008", "level": 3, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0200011", "employee": "OTC020", "skill": "H0011", "level": 2, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0200012", "employee": "OTC020", "skill": "H0012", "level": 3, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0210002", "employee": "OTC021", "skill": "H0002", "level": 2, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0210003", "employee": "OTC021", "skill": "H0003", "level": 3, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0210005", "employee": "OTC021", "skill": "H0005", "level": 1, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0210006", "employee": "OTC021", "skill": "H0006", "level": 2, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0210009", "employee": "OTC021", "skill": "H0009", "level": 1, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0210010", "employee": "OTC021", "skill": "H0010", "level": 2, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0210012", "employee": "OTC021", "skill": "H0012", "level": 4, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0220001", "employee": "OTC022", "skill": "H0001", "level": 2, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0220003", "employee": "OTC022", "skill": "H0003", "level": 4, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0220004", "employee": "OTC022", "skill": "H0004", "level": 1, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0220007", "employee": "OTC022", "skill": "H0007", "level": 4, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0220008", "employee": "OTC022", "skill": "H0008", "level": 1, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0220010", "employee": "OTC022", "skill": "H0010", "level": 3, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}, {"id": "EV0220011", "employee": "OTC022", "skill": "H0011", "level": 4, "date": "2026-10-01", "reviewer": "RH / Operaciones", "status": "Validada"}], "projects": [{"id": "P0001", "name": "AMS Manufactura", "client": "C0001", "type": "Soporte", "model": "Recurrente", "fee": 220000, "amount": 0, "target": 0.28, "start": "2026-10-01", "end": "", "manager": "OTC005", "status": "En curso", "currency": "MXN", "discount": 0, "budget": 100000, "baselineRevenue": 150000, "direct": 4000, "review": "2027-01-15"}, {"id": "P0002", "name": "Migración eBS", "client": "C0002", "type": "Migración", "model": "Precio fijo", "fee": 0, "amount": 480000, "target": 0.3, "start": "2026-11-01", "end": "2027-01-31", "manager": "OTC005", "status": "En curso", "currency": "MXN", "discount": 0, "budget": 336000, "baselineRevenue": 480000, "direct": 4000, "review": ""}, {"id": "P0003", "name": "Soporte DBA", "client": "C0003", "type": "Soporte", "model": "Por hora", "fee": 0, "amount": 0, "target": 0.3, "start": "2026-10-01", "end": "2027-01-02", "manager": "OTC010", "status": "En curso", "currency": "MXN", "discount": 0, "budget": 100000, "baselineRevenue": 150000, "direct": 4000, "review": ""}, {"id": "P0004", "name": "Desarrollo de indicadores", "client": "C0004", "type": "Desarrollo", "model": "Precio fijo", "fee": 0, "amount": 170000, "target": 0.32, "start": "2026-11-01", "end": "2026-12-31", "manager": "OTC010", "status": "En curso", "currency": "MXN", "discount": 0, "budget": 115600, "baselineRevenue": 170000, "direct": 18000, "review": ""}, {"id": "P0005", "name": "Oracle Cloud", "client": "C0005", "type": "Implementación", "model": "Por hora", "fee": 0, "amount": 0, "target": 0.3, "start": "2026-12-01", "end": "2027-03-31", "manager": "OTC005", "status": "Planeación", "currency": "MXN", "discount": 0, "budget": 100000, "baselineRevenue": 150000, "direct": 4000, "review": ""}, {"id": "P0006", "name": "Hosting eBS", "client": "C0001", "type": "Soporte", "model": "Recurrente", "fee": 115000, "amount": 0, "target": 0.25, "start": "2026-10-01", "end": "", "manager": "OTC010", "status": "En curso", "currency": "MXN", "discount": 0, "budget": 100000, "baselineRevenue": 150000, "direct": 4000, "review": "2027-01-15"}], "requirements": [{"id": "Q0001", "project": "P0001", "role": "R0001", "skills": [{"id": "H0001", "level": 3}], "count": 1, "hours": 80, "start": "2026-10-01", "end": "2027-03-31", "priority": "Obligatorio"}, {"id": "Q0002", "project": "P0001", "role": "R0002", "skills": [{"id": "H0002", "level": 3}], "count": 1, "hours": 60, "start": "2026-10-01", "end": "2027-03-31", "priority": "Obligatorio"}, {"id": "Q0003", "project": "P0002", "role": "R0001", "skills": [{"id": "H0001", "level": 3}], "count": 1, "hours": 100, "start": "2026-11-01", "end": "2027-01-31", "priority": "Obligatorio"}, {"id": "Q0004", "project": "P0002", "role": "R0002", "skills": [{"id": "H0005", "level": 2}], "count": 1, "hours": 80, "start": "2026-11-01", "end": "2027-01-31", "priority": "Obligatorio"}, {"id": "Q0005", "project": "P0003", "role": "R0001", "skills": [{"id": "H0004", "level": 4}], "count": 1, "hours": 80, "start": "2026-10-01", "end": "2027-01-02", "priority": "Obligatorio"}, {"id": "Q0006", "project": "P0004", "role": "R0002", "skills": [{"id": "H0010", "level": 3}], "count": 1, "hours": 80, "start": "2026-11-01", "end": "2026-12-31", "priority": "Obligatorio"}, {"id": "Q0007", "project": "P0005", "role": "R0001", "skills": [{"id": "H0003", "level": 3}], "count": 2, "hours": 100, "start": "2026-12-01", "end": "2027-03-31", "priority": "Obligatorio"}, {"id": "Q0008", "project": "P0006", "role": "R0002", "skills": [{"id": "H0002", "level": 2}], "count": 1, "hours": 80, "start": "2026-10-01", "end": "2027-03-31", "priority": "Obligatorio"}], "assignments": [{"id": "A0001", "employee": "OTC001", "project": "P0001", "role": "R0004", "start": "2026-10-01", "end": "", "review": "2027-01-15", "hours": 120, "billable": 120, "rate": 850, "status": "Confirmada", "exception": "", "requirement": ""}, {"id": "A0002", "employee": "OTC002", "project": "P0002", "role": "R0001", "start": "2026-11-01", "end": "2027-01-31", "review": "", "hours": 130, "billable": 120, "rate": 900, "status": "Confirmada", "exception": "", "requirement": ""}, {"id": "A0003", "employee": "OTC003", "project": "P0003", "role": "R0001", "start": "2026-10-01", "end": "2027-01-02", "review": "", "hours": 100, "billable": 90, "rate": 950, "status": "Confirmada", "exception": "", "requirement": ""}, {"id": "A0004", "employee": "OTC004", "project": "P0004", "role": "R0002", "start": "2026-11-01", "end": "2026-12-31", "review": "", "hours": 100, "billable": 85, "rate": 850, "status": "Confirmada", "exception": "", "requirement": ""}, {"id": "A0005", "employee": "OTC005", "project": "P0001", "role": "R0003", "start": "2026-10-01", "end": "", "review": "2027-01-15", "hours": 48, "billable": 40, "rate": 1100, "status": "Confirmada", "exception": "", "requirement": ""}, {"id": "A0006", "employee": "OTC005", "project": "P0002", "role": "R0003", "start": "2026-11-01", "end": "2027-01-31", "review": "", "hours": 50, "billable": 45, "rate": 1100, "status": "Confirmada", "exception": "", "requirement": ""}, {"id": "A0007", "employee": "OTC006", "project": "P0006", "role": "R0004", "start": "2026-10-01", "end": "", "review": "2027-01-15", "hours": 100, "billable": 90, "rate": 850, "status": "Confirmada", "exception": "", "requirement": ""}, {"id": "A0008", "employee": "OTC007", "project": "P0001", "role": "R0002", "start": "2026-10-01", "end": "", "review": "2027-01-15", "hours": 125, "billable": 120, "rate": 850, "status": "Confirmada", "exception": "", "requirement": ""}, {"id": "A0009", "employee": "OTC008", "project": "P0003", "role": "R0001", "start": "2026-10-01", "end": "2027-01-02", "review": "", "hours": 110, "billable": 100, "rate": 900, "status": "Confirmada", "exception": "", "requirement": ""}, {"id": "A0010", "employee": "OTC010", "project": "P0003", "role": "R0003", "start": "2026-10-01", "end": "2027-01-02", "review": "", "hours": 48, "billable": 40, "rate": 1100, "status": "Confirmada", "exception": "", "requirement": ""}, {"id": "A0011", "employee": "OTC010", "project": "P0004", "role": "R0003", "start": "2026-11-01", "end": "2026-12-31", "review": "", "hours": 48, "billable": 40, "rate": 1100, "status": "Confirmada", "exception": "", "requirement": ""}, {"id": "A0012", "employee": "OTC011", "project": "P0002", "role": "R0004", "start": "2026-11-01", "end": "2027-01-31", "review": "", "hours": 120, "billable": 110, "rate": 850, "status": "Confirmada", "exception": "", "requirement": ""}, {"id": "A0013", "employee": "OTC012", "project": "P0005", "role": "R0001", "start": "2026-12-01", "end": "2027-03-31", "review": "", "hours": 140, "billable": 130, "rate": 950, "status": "Confirmada", "exception": "", "requirement": ""}], "times": [{"id": "T0001", "employee": "OTC001", "assignment": "A0001", "date": "2026-11-10", "hours": 6, "billable": 5, "activity": "Consultoría facturable", "status": "Aprobada", "approver": "PM demo"}, {"id": "T0002", "employee": "OTC002", "assignment": "A0002", "date": "2026-11-10", "hours": 6, "billable": 5, "activity": "Consultoría facturable", "status": "Aprobada", "approver": "PM demo"}, {"id": "T0003", "employee": "OTC003", "assignment": "A0003", "date": "2026-11-10", "hours": 6, "billable": 5, "activity": "Consultoría facturable", "status": "Aprobada", "approver": "PM demo"}, {"id": "T0004", "employee": "OTC004", "assignment": "A0004", "date": "2026-11-10", "hours": 6, "billable": 5, "activity": "Consultoría facturable", "status": "Aprobada", "approver": "PM demo"}, {"id": "T0005", "employee": "OTC005", "assignment": "A0005", "date": "2026-11-10", "hours": 6, "billable": 5, "activity": "Consultoría facturable", "status": "Pendiente", "approver": ""}, {"id": "T0006", "employee": "OTC005", "assignment": "A0006", "date": "2026-11-10", "hours": 6, "billable": 5, "activity": "Consultoría facturable", "status": "Aprobada", "approver": "PM demo"}, {"id": "T0007", "employee": "OTC006", "assignment": "A0007", "date": "2026-11-10", "hours": 6, "billable": 5, "activity": "Consultoría facturable", "status": "Aprobada", "approver": "PM demo"}], "blocks": [{"id": "B0001", "employee": "OTC013", "start": "2026-11-23", "end": "2026-11-30", "hours": 8, "type": "Vacaciones"}, {"id": "B0002", "employee": "OTC014", "start": "2026-11-01", "end": "2026-12-31", "hours": 2, "type": "Capacitación"}], "settings": {"overhead": 20, "reference": 176, "reviewMonths": 6, "marginTolerance": 0, "holidays": ["2026-11-16", "2026-12-25", "2027-01-01"], "asof": "2026-11-29", "horizon": "2027-03-31"}, "policies": [{"date": "2026-01-01", "overhead": 20}], "dismissed": {}, "audit": []};</script>
@@ -92,10 +716,10 @@ function validateBackup(s){
 </script>
 <script>
 const $=id=>document.getElementById(id), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), money=x=>x==null?'—':new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN',maximumFractionDigits:0}).format(x), num=x=>x==null?'—':new Intl.NumberFormat('es-MX',{maximumFractionDigits:1}).format(x), pct=x=>x==null?'—':num(x*100)+'%', shortMoney=x=>x==null?'—':Math.abs(x)>=1e6?'$'+(x/1e6).toFixed(2)+' M':money(x), textdate=x=>x||'Indefinida';
-const icons={overview:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',employees:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M22 21v-2a4 4 0 0 0-3-3.9 M16 3a4 4 0 0 1 0 8',skills:'M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z',projects:'M3 7h18v14H3z M8 7V3h8v4 M3 12h18',planner:'M3 5h18v16H3z M7 2v6 M17 2v6 M3 10h18 M7 14h3 M14 14h3 M7 18h3',assignments:'M4 3h16v18H4z M8 8h8 M8 12h8 M8 16h5',times:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20 M12 6v6l4 2',finance:'M3 20h18 M5 16v-5h4v5 M10 16V7h4v9 M15 16V3h4v13',alerts:'M12 3a6 6 0 0 0-6 6v5l-3 3h18l-3-3V9a6 6 0 0 0-6-6 M10 21h4',settings:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8 M12 2v3 M12 19v3 M2 12h3 M19 12h3 M5 5l2 2 M17 17l2 2 M19 5l-2 2 M7 17l-2 2',catalogs:'M3 3h18v18H3z M3 9h18 M9 9v12'};
-const navGroups=[['DIRECCIÓN',[['overview','Resumen directivo'],['planner','Planeador de recursos'],['finance','Rentabilidad']]],['OPERACIÓN',[['employees','Colaboradores'],['skills','Habilidades'],['projects','Clientes y proyectos'],['assignments','Asignaciones'],['times','Registro de horas']]],['CONTROL',[['alerts','Alertas'],['catalogs','Catálogos'],['settings','Configuración']]]];const titleMap=Object.fromEntries(navGroups.flatMap(g=>g[1]));
+const icons={overview:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',assistant:'M12 3v3 M12 18v3 M3 12h3 M18 12h3 M5.6 5.6l2.1 2.1 M16.3 16.3l2.1 2.1 M18.4 5.6l-2.1 2.1 M7.7 16.3l-2.1 2.1 M12 8l1.2 2.8L16 12l-2.8 1.2L12 16l-1.2-2.8L8 12l2.8-1.2z',employees:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M22 21v-2a4 4 0 0 0-3-3.9 M16 3a4 4 0 0 1 0 8',skills:'M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z',projects:'M3 7h18v14H3z M8 7V3h8v4 M3 12h18',planner:'M3 5h18v16H3z M7 2v6 M17 2v6 M3 10h18 M7 14h3 M14 14h3 M7 18h3',assignments:'M4 3h16v18H4z M8 8h8 M8 12h8 M8 16h5',times:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20 M12 6v6l4 2',finance:'M3 20h18 M5 16v-5h4v5 M10 16V7h4v9 M15 16V3h4v13',alerts:'M12 3a6 6 0 0 0-6 6v5l-3 3h18l-3-3V9a6 6 0 0 0-6-6 M10 21h4',settings:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8 M12 2v3 M12 19v3 M2 12h3 M19 12h3 M5 5l2 2 M17 17l2 2 M19 5l-2 2 M7 17l-2 2',catalogs:'M3 3h18v18H3z M3 9h18 M9 9v12'};
+const navGroups=[['DIRECCIÓN',[['overview','Resumen directivo'],['planner','Planeador de recursos'],['finance','Rentabilidad'],['assistant','Asistente IA']]],['OPERACIÓN',[['employees','Colaboradores'],['skills','Habilidades'],['projects','Clientes y proyectos'],['assignments','Asignaciones'],['times','Registro de horas']]],['CONTROL',[['alerts','Alertas'],['catalogs','Catálogos'],['settings','Configuración']]]];const titleMap=Object.fromEntries(navGroups.flatMap(g=>g[1]));
 let state;try{state=JSON.parse(localStorage.getItem('otc_hr_demo_v1'))}catch{}if(!state||validateBackup(state).length)state=seed();let page='overview',selectedMonth='2026-11',search='',tab='',focus='',plannerReq='',showExcluded=false,filters={};let M,alerts;const save=()=>{try{localStorage.setItem('otc_hr_demo_v1',JSON.stringify(state))}catch{toast('El navegador no permitió guardar. Exporta un respaldo.')}};function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').hidden=true,3600)}function audit(action,detail){state.audit.unshift({date:new Date().toISOString(),action,detail});save()}
-function go(p,id=''){page=p;search='';tab='';focus=id;filters={};if(p==='planner'&&by(state.requirements,id))plannerReq=id;$('sidebar').classList.remove('open');render();window.scrollTo(0,0)}function refresh(){render()}function setMonth(v){selectedMonth=v;render()}function setSearch(v){search=v;render();const i=$('search');if(i){i.focus();i.setSelectionRange(v.length,v.length)}}function setFilter(k,v){filters[k]=v;render()}function setTab(v){tab=v;search='';filters={};render()}const lookup=(a,id)=>by(state[a],id)?.name||id||'Sin definir';const tag=(s,c='')=>`<span class="tag ${c}">${esc(s)}</span>`;const statTag=s=>tag(s,['Disponible','Activo','Aprobada','Validada','Confirmada','En curso'].includes(s)?'good':['Sobreasignado','Baja','Cancelado','Alta'].includes(s)?'bad':['Parcial','Pendiente','Planeación','Media','Sin confirmar'].includes(s)?'warn':'');const empty=t=>`<div class="empty">${esc(t)}</div>`;const heading=(h,p,a='')=>`<div class="heading"><div><h1>${h}</h1><p>${p}</p></div><div class="actions">${a}</div></div>`;const btn=(t,fn,primary=false)=>`<button type="button" ${primary?'class="primary"':''} onclick="${fn}">${t}</button>`;const link=(t,fn)=>`<button type="button" class="link" onclick="${fn}">${esc(t)}</button>`;const table=(h,rows)=>`<div class="tablewrap"><table><thead><tr>${h.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.map(r=>`<tr>${r.map(v=>`<td>${v??'—'}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${h.length}">${empty('No hay registros para esta selección.')}</td></tr>`}</tbody></table></div>`;const panel=(h,body,action='')=>`<section class="panel"><div class="sectionhead"><h2>${h}</h2>${action}</div>${body}</section>`;const kpi=(label,value,sub,to,cls='')=>`<button class="kpi" onclick="go('${to}')"><div class="label">${label}</div><div class="value ${cls}">${value}</div><small>${sub}</small></button>`;const bar=(label,value,max,display,color='var(--red)')=>`<div class="barrow"><span>${esc(label)}</span><div class="track"><div class="fill" style="width:${max?Math.max(0,Math.min(100,value/max*100)):0}%;background:${color}"></div></div><strong class="right">${display}</strong></div>`;const select=(id,options,value,fn)=>`<select id="${id}" aria-label="${id}" onchange="${fn}">${options.map(([v,l])=>`<option value="${esc(v)}" ${String(v)===String(value)?'selected':''}>${esc(l)}</option>`).join('')}</select>`;const searchBox=(placeholder='Buscar…')=>`<input id="search" type="search" value="${esc(search)}" placeholder="${placeholder}" oninput="setSearch(this.value)">`;const found=(...x)=>!search||x.join(' ').toLowerCase().includes(search.toLowerCase());const monthSelect=()=>select('Periodo',months('2026-10-01',maxDate(state.settings.horizon,selectedMonth+'-01')).map(m=>[m,new Date(m+'-02T00:00:00').toLocaleDateString('es-MX',{month:'long',year:'numeric'})]),selectedMonth,'setMonth(this.value)');const tabs=(items)=>`<div class="subtabs">${items.map(([v,l])=>`<button class="${tab===v?'active':''}" onclick="setTab('${v}')">${l}</button>`).join('')}</div>`;
+function go(p,id=''){page=p;search='';tab='';focus=id;filters={};if(p==='planner'&&by(state.requirements,id))plannerReq=id;$('sidebar').classList.remove('open');render();window.scrollTo(0,0);if(p==='assistant')checkAssistantConnection()}function refresh(){render()}function setMonth(v){selectedMonth=v;render()}function setSearch(v){search=v;render();const i=$('search');if(i){i.focus();i.setSelectionRange(v.length,v.length)}}function setFilter(k,v){filters[k]=v;render()}function setTab(v){tab=v;search='';filters={};render()}const lookup=(a,id)=>by(state[a],id)?.name||id||'Sin definir';const tag=(s,c='')=>`<span class="tag ${c}">${esc(s)}</span>`;const statTag=s=>tag(s,['Disponible','Activo','Aprobada','Validada','Confirmada','En curso'].includes(s)?'good':['Sobreasignado','Baja','Cancelado','Alta'].includes(s)?'bad':['Parcial','Pendiente','Planeación','Media','Sin confirmar'].includes(s)?'warn':'');const empty=t=>`<div class="empty">${esc(t)}</div>`;const heading=(h,p,a='')=>`<div class="heading"><div><h1>${h}</h1><p>${p}</p></div><div class="actions">${a}</div></div>`;const btn=(t,fn,primary=false)=>`<button type="button" ${primary?'class="primary"':''} onclick="${fn}">${t}</button>`;const link=(t,fn)=>`<button type="button" class="link" onclick="${fn}">${esc(t)}</button>`;const table=(h,rows)=>`<div class="tablewrap"><table><thead><tr>${h.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.map(r=>`<tr>${r.map(v=>`<td>${v??'—'}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${h.length}">${empty('No hay registros para esta selección.')}</td></tr>`}</tbody></table></div>`;const panel=(h,body,action='')=>`<section class="panel"><div class="sectionhead"><h2>${h}</h2>${action}</div>${body}</section>`;const kpi=(label,value,sub,to,cls='')=>`<button class="kpi" onclick="go('${to}')"><div class="label">${label}</div><div class="value ${cls}">${value}</div><small>${sub}</small></button>`;const bar=(label,value,max,display,color='var(--red)')=>`<div class="barrow"><span>${esc(label)}</span><div class="track"><div class="fill" style="width:${max?Math.max(0,Math.min(100,value/max*100)):0}%;background:${color}"></div></div><strong class="right">${display}</strong></div>`;const select=(id,options,value,fn)=>`<select id="${id}" aria-label="${id}" onchange="${fn}">${options.map(([v,l])=>`<option value="${esc(v)}" ${String(v)===String(value)?'selected':''}>${esc(l)}</option>`).join('')}</select>`;const searchBox=(placeholder='Buscar…')=>`<input id="search" type="search" value="${esc(search)}" placeholder="${placeholder}" oninput="setSearch(this.value)">`;const found=(...x)=>!search||x.join(' ').toLowerCase().includes(search.toLowerCase());const monthSelect=()=>select('Periodo',months('2026-10-01',maxDate(state.settings.horizon,selectedMonth+'-01')).map(m=>[m,new Date(m+'-02T00:00:00').toLocaleDateString('es-MX',{month:'long',year:'numeric'})]),selectedMonth,'setMonth(this.value)');const tabs=(items)=>`<div class="subtabs">${items.map(([v,l])=>`<button class="${tab===v?'active':''}" onclick="setTab('${v}')">${l}</button>`).join('')}</div>`;
 function alertRows(rows,full=false){return rows.length?rows.map(a=>`<div class="alertrow"><div>${tag(a.severity,a.severity==='Alta'?'bad':'warn')}</div><div class="detail"><strong>${esc(a.title)}</strong><p>${esc(a.sub)}</p></div>${link('Revisar',`go('${a.page}','${esc(a.record)}')`)}${full?link('Descartar',`dismissAlert('${esc(a.id)}')`):''}</div>`).join(''):empty('No hay alertas abiertas.')}
 function trend(){let ms=months('2026-10-01',state.settings.horizon).slice(-12);let vals=ms.map(m=>{let pp=state.employees.filter(e=>e.eligible).map(e=>period(state,e,m+'-01',monthEnd(m)));return ratio(sum(pp,p=>p.planned),sum(pp,p=>p.capacity))||0});let max=Math.max(1,...vals);let points=vals.map((v,i)=>[35+i*450/Math.max(1,ms.length-1),145-v/max*120]);return `<svg class="svgchart" viewBox="0 0 520 180" role="img" aria-label="Utilización planeada mensual">${[0,.25,.5,.75,1].map(v=>`<line x1="35" x2="495" y1="${145-v*120}" y2="${145-v*120}" stroke="#e5e8ed"/><text x="4" y="${149-v*120}" font-size="10" fill="#657181">${Math.round(v*max*100)}%</text>`).join('')}<polyline points="${points.map(p=>p.join(',')).join(' ')}" stroke="#b91c1c" stroke-width="3" fill="none" stroke-linejoin="round"/>${points.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#b91c1c"><title>${ms[i]}: ${pct(vals[i])}</title></circle><text x="${p[0]}" y="165" text-anchor="middle" font-size="10" fill="#657181">${ms[i].slice(2)}</text>`).join('')}</svg>`}
 function overview(){let st=['Disponible','Parcial','Asignado','Sobreasignado','No disponible','Sin confirmar'].map((n,i)=>[n,M.people.filter(p=>statusOf(p)===n&&active(p.e,state.settings.asof)).length,['#16803d','#b4c2a8','#667085','#b91c1c','#c9cdd4','#d97706'][i]]);let pr=[...M.fs].sort((a,b)=>(a.dev??99)-(b.dev??99));return heading('Resumen directivo','Talento disponible, aprovechamiento y rentabilidad de los proyectos.',monthSelect())+`<div class="notice">Entorno de demostración. Todos los registros y resultados son ficticios. Corte operativo: <strong>${state.settings.asof}</strong> · Periodo financiero: <strong>${selectedMonth}</strong>.</div><div class="grid g4">${kpi('Cobertura de plazas requerida',pct(M.cover.pct),`${M.cover.covered} de ${M.cover.total} · estimación conservadora`,'planner')}${kpi('Disponibilidad de consultores',pct(M.availability),`${M.avail} de ${M.denom} con capacidad y política compatible*`,'planner')}${kpi('Utilización planeada',pct(M.util),`${num(M.planned)} de ${num(M.cap)} h`,'assignments')}${kpi('Nómina sin asignar',shortMoney(M.unalloc),pct(M.pay===null?null:ratio(M.unalloc,M.pay))+' de nómina operativa','finance','warn')}${kpi('Utilidad proyectada',shortMoney(M.profit),'Ingresos menos costos atribuibles','finance',M.profit<0?'bad':'')}${kpi('Margen proyectado',pct(M.margin),'Utilidad / ingresos netos','finance')}${kpi('Desviación del margen',M.dev==null?'—':(M.dev>=0?'+':'')+num(M.dev*100)+' pp','Pronóstico actual vs. objetivo ponderado','finance',M.dev<0?'bad':'good')}<div class="panel"><h3>Horas libres de compromiso</h3><div class="big">${num(M.free)} h</div><p class="muted small">Considera ausencias y carga diaria. <button type="button" class="link" onclick="go('planner')">Buscar talento →</button></p></div></div><div class="grid g2 section">${panel('Capacidad y disponibilidad',`<div class="splitbar">${st.map(([n,v,c])=>`<div style="width:${M.denom?v/M.denom*100:0}%;background:${c}" title="${n}: ${v}"></div>`).join('')}</div><div class="legend">${st.filter(x=>x[1]).map(([n,v,c])=>`<span><i class="dot" style="background:${c}"></i>${n}: <b>${v}</b></span>`).join('')}</div><div class="statrow"><span>Capacidad de proyectos</span><b>${num(M.cap)} h</b></div><div class="statrow"><span>Horas comprometidas</span><b>${num(M.planned)} h</b></div><div class="statrow"><span>Horas disponibles</span><b>${num(M.free)} h</b></div><p class="muted small">*La disponibilidad ejecutiva excluye consultores con asignación simultánea no permitida; el planeador valida fechas exactas.</p>`)}${panel('Utilización mensual',trend()+`<p class="muted small">Proyección de horas comprometidas respecto de la capacidad neta.</p>`)}${panel('Rentabilidad por proyecto',table(['Proyecto','Utilidad','Margen','Vs. meta'],pr.slice(0,6).map(f=>[link(f.p.name,`go('finance','${f.p.id}')`),money(f.profit),pct(f.margin),f.dev==null?'—':`<span class="${f.dev<0?'bad':'good'}">${num(f.dev*100)} pp</span>`])),link('Ver detalle',"go('finance')"))}${panel('Situaciones que requieren atención',alertRows(alerts.slice(0,5)),link('Ver alertas',"go('alerts')"))}</div>`}
@@ -118,7 +742,7 @@ function alertsPage(){return heading('Centro de alertas','Prioriza las decisione
 function catalogs(){if(!tab)tab='departments';let arr=state[tab];return heading('Catálogos','Mantén identificadores y clasificaciones consistentes.',btn('+ Nuevo registro',`editCatalog('${tab}')`,true))+tabs([['departments','Departamentos'],['roles','Roles'],['clients','Clientes'],['skills','Habilidades']])+panel('Registros',table(['ID','Nombre','Clasificación','Estatus',''],arr.map(x=>[x.id,esc(x.name),esc(x.type||x.level||x.industry),statTag(x.status),link('Editar',`editCatalog('${tab}','${x.id}')`)])))}
 function settingsPage(){return heading('Configuración','Parámetros de demostración y políticas de negocio.')+`<div class="grid g2">${panel('Parámetros de cálculo',`<form id="settingsForm" onsubmit="saveSettings(event)"><div class="formgrid">${field('Fecha de corte','asof',state.settings.asof,'date')}${field('Horizonte de planeación','horizon',state.settings.horizon,'date')}${field('Horas de referencia/mes','reference',state.settings.reference,'number',true,' min="1" max="300" step="1"')}${field('Carga administrativa (%)','overhead',state.settings.overhead,'number',true,' min="0" max="100" step="0.1"')}${field('Vigencia evaluaciones (meses)','reviewMonths',state.settings.reviewMonths,'number',true,' min="1" max="36"')}${field('Tolerancia margen (pp)','marginTolerance',state.settings.marginTolerance,'number',true,' min="0" max="100" step="0.1"')}${field('Vigencia nueva política de costos','effective',state.settings.asof,'date')}${field('Festivos (AAAA-MM-DD separados por coma)','holidays',state.settings.holidays.join(', '),'text',false)}</div><div class="actions section"><button class="primary">Guardar parámetros</button></div></form><p class="muted small" style="margin-top:10px">20% de carga administrativa según la referencia documentada del reto; 25% puede reproducirse configurando otra política. Cambiar las horas de referencia no modifica contratos individuales.</p>`)}${panel('Historial de política de costos',table(['Vigencia','Carga administrativa'],state.policies.map(p=>[p.date,num(p.overhead)+'%'])))}${panel('Respaldo local',`<p class="muted">Guarda o restaura el estado completo de la demostración.</p><div class="actions section">${btn('Descargar JSON',"backup()")}${btn('Restaurar JSON',"restoreBackup()")}${btn('Restablecer datos demo',"resetDemo()")}</div><div class="notice section">Este prototipo no implementa autenticación real ni permisos de servidor. No introduzcas datos personales o salarios reales.</div>`)}${panel('Bitácora de cambios',table(['Fecha','Acción','Detalle'],state.audit.slice(0,12).map(a=>[esc(a.date.slice(0,16).replace('T',' ')),esc(a.action),esc(a.detail)])))}</div>`}
 function render(){M=metrics(state,selectedMonth); // respect exclusive role policy in availability KPI
-M.avail=M.people.filter(p=>active(p.e,state.settings.asof)&&['Disponible','Parcial'].includes(statusOf(p))&&(by(state.roles,p.e.role)?.multi||p.planned<=.01)).length;M.availability=ratio(M.avail,M.denom);alerts=alertList(state,selectedMonth,M);$('nav').innerHTML=navGroups.map(([l,items])=>`<div class="navlabel">${l}</div>${items.map(([p,n])=>`<button class="nav ${page===p?'active':''}" onclick="go('${p}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[p]}"/></svg>${n}</button>`).join('')}`).join('');$('crumb').textContent=titleMap[page]||'Gestión de recursos';$('bell').textContent='Alertas · '+alerts.length;let routes={overview,employees,skills,projects,planner,assignments,times,finance:financePage,alerts:alertsPage,catalogs,settings:settingsPage};$('main').innerHTML=routes[page]()+`<div class="footnote">OT Consulting · Prototipo Lumina Consulting · Datos de demostración · MXN · Fecha de corte ${state.settings.asof}</div>`;if(focus){let id=focus;focus='';if(page==='employees'&&by(state.employees,id))employeeDetail(id);if(page==='projects'&&by(state.projects,id))projectDetail(id);if(page==='assignments'&&by(state.assignments,id))editAssignment(id);if(page==='times'&&by(state.times,id))editTime(id);if(page==='skills'&&by(state.assessments,id))editAssessment(id);if(page==='finance'&&by(state.projects,id))projectDetail(id)}}
+M.avail=M.people.filter(p=>active(p.e,state.settings.asof)&&['Disponible','Parcial'].includes(statusOf(p))&&(by(state.roles,p.e.role)?.multi||p.planned<=.01)).length;M.availability=ratio(M.avail,M.denom);alerts=alertList(state,selectedMonth,M);$('nav').innerHTML=navGroups.map(([l,items])=>`<div class="navlabel">${l}</div>${items.map(([p,n])=>`<button class="nav ${page===p?'active':''}" onclick="go('${p}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[p]}"/></svg>${n}</button>`).join('')}`).join('');$('crumb').textContent=titleMap[page]||'Gestión de recursos';$('bell').textContent='Alertas · '+alerts.length;let routes={overview,assistant:assistantPage,employees,skills,projects,planner,assignments,times,finance:financePage,alerts:alertsPage,catalogs,settings:settingsPage};$('main').innerHTML=routes[page]()+`<div class="footnote">OT Consulting · Prototipo Lumina Consulting · Datos de demostración · MXN · Fecha de corte ${state.settings.asof}</div>`;if(focus){let id=focus;focus='';if(page==='employees'&&by(state.employees,id))employeeDetail(id);if(page==='projects'&&by(state.projects,id))projectDetail(id);if(page==='assignments'&&by(state.assignments,id))editAssignment(id);if(page==='times'&&by(state.times,id))editTime(id);if(page==='skills'&&by(state.assessments,id))editAssessment(id);if(page==='finance'&&by(state.projects,id))projectDetail(id)}}
 
 </script>
 <script>
@@ -150,6 +774,627 @@ function backup(){downloadFile('OTC_demo_respaldo.json',JSON.stringify(state,nul
 function restoreBackup(){modal('Restaurar respaldo',`<p>Selecciona un respaldo generado por esta aplicación.</p><input type="file" id="restoreFile" accept=".json" required><div class="info">Se reemplazará el estado local.</div>`,()=>err('Selecciona el archivo para restaurar mediante el botón de abajo.'));$('restoreFile').onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(x.version!==1||!['departments','roles','skills','clients','employees','assessments','projects','requirements','assignments','times','blocks','policies','audit'].every(k=>Array.isArray(x[k]))||!x.settings||!x.dismissed)throw Error('Respaldo incompatible.');let issues=validateBackup(x);if(issues.length)throw Error('El respaldo contiene referencias inválidas: '+issues[0]);state=x;save();$('dialog').close();render();toast('Respaldo restaurado.')}catch(e){$('formerror').textContent=e.message}}}
 function parseCSV(s){let out=[],row=[],cell='',quoted=false;for(let i=0;i<s.length;i++){let c=s[i];if(c==='"'){if(quoted&&s[i+1]==='"'){cell+='"';i++}else quoted=!quoted}else if(c===','&&!quoted){row.push(cell);cell=''}else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&s[i+1]==='\n')i++;row.push(cell);if(row.some(Boolean))out.push(row);row=[];cell=''}else cell+=c}row.push(cell);if(row.some(Boolean))out.push(row);return out}
 function importTimes(){modal('Importar horas desde CSV',`<p>Columnas: id_colaborador, id_asignacion, fecha, horas_trabajadas, horas_facturables, actividad.</p>${btn('Descargar plantilla',"downloadFile('plantilla_horas.csv','id_colaborador,id_asignacion,fecha,horas_trabajadas,horas_facturables,actividad\\n','text/csv')")}<div class="section"><input id="csvFile" type="file" accept=".csv" required></div><div class="info">Se importan como pendientes. El lote completo se valida antes de guardar.</div>`,()=>err('Selecciona el archivo CSV.'));$('csvFile').onchange=async e=>{try{let [head,...rows]=parseCSV((await e.target.files[0].text()).replace(/^\uFEFF/,''));let needed=['id_colaborador','id_asignacion','fecha','horas_trabajadas','horas_facturables','actividad'];if(!needed.every(k=>head.includes(k)))err('Encabezados incorrectos.');let draft=[...state.times];for(let i=0;i<rows.length;i++){let r=Object.fromEntries(head.map((k,j)=>[k,rows[i][j]||'']));if(!/^\d{4}-\d{2}-\d{2}$/.test(r.fecha)||iso(r.fecha)!==r.fecha)err('Fecha inválida en fila '+(i+2));let t={id:uid('T',draft),employee:r.id_colaborador,assignment:r.id_asignacion,date:r.fecha,hours:N(r.horas_trabajadas),billable:N(r.horas_facturables),activity:r.actividad,status:'Pendiente',approver:'',submittedAt:new Date().toISOString()};try{validateTime(t,'',draft)}catch(e){err('Fila '+(i+2)+': '+e.message)}draft.push(t)}state.times=draft;audit('Importación CSV',rows.length+' registros');$('dialog').close();render();toast('Importados '+rows.length+' registros.')}catch(e){$('formerror').textContent=e.message}}}
+
+</script>
+<script>
+'use strict';
+
+const ASSISTANT_HISTORY_KEY = 'otc_copilot_history_v1';
+const ASSISTANT_RETRY_KEY = 'otc_copilot_retry_after_v1';
+const ASSISTANT_SUGGESTIONS = [
+  '¿Qué proyectos requieren atención prioritaria?',
+  '¿Qué consultores están disponibles para un nuevo proyecto?',
+  '¿Qué habilidades tienen menor cobertura?',
+  '¿Qué proyectos están por debajo de su margen objetivo?',
+  '¿Cómo podemos reducir la nómina operativa sin asignar?',
+  '¿Qué consultores se liberarán durante los próximos 30 días?'
+];
+let assistantHistory = loadAssistantHistory();
+let assistantBusy = false;
+let assistantConnection = 'unknown';
+let assistantError = '';
+let assistantRetryQuestion = assistantHistory.at(-1)?.role === 'user' ? assistantHistory.at(-1).text : '';
+let assistantRetryPending = Boolean(assistantRetryQuestion);
+let assistantRetryAt = loadAssistantRetryAt();
+let assistantRetryTimer = null;
+let assistantCopiedIndex = -1;
+if (assistantRetryPending && !assistantError) assistantError = 'La solicitud anterior no recibió respuesta.';
+
+function loadAssistantRetryAt() {
+  try {
+    const saved = Number(localStorage.getItem(ASSISTANT_RETRY_KEY));
+    return Number.isFinite(saved) ? saved : 0;
+  } catch {
+    return 0;
+  }
+}
+
+function loadAssistantHistory() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(ASSISTANT_HISTORY_KEY) || '[]');
+    return Array.isArray(saved)
+      ? saved.filter(message => message && ['user', 'model'].includes(message.role) && typeof message.text === 'string').slice(-24)
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveAssistantHistory() {
+  try {
+    localStorage.setItem(ASSISTANT_HISTORY_KEY, JSON.stringify(assistantHistory.slice(-24)));
+  } catch {
+    assistantError = 'No se pudo guardar el historial en este navegador.';
+  }
+}
+
+function assistantAliases() {
+  const employees = [...state.employees].sort((a, b) => a.id.localeCompare(b.id));
+  const projects = [...state.projects].sort((a, b) => a.id.localeCompare(b.id));
+  const clients = [...state.clients].sort((a, b) => a.id.localeCompare(b.id));
+  return {
+    employees: new Map(employees.map((employee, index) => [employee.id, `Consultor ${String(index + 1).padStart(2, '0')}`])),
+    projects: new Map(projects.map((project, index) => [project.id, `Proyecto ${String(index + 1).padStart(2, '0')}`])),
+    clients: new Map(clients.map((client, index) => [client.id, `Cliente ${String(index + 1).padStart(2, '0')}`]))
+  };
+}
+
+function assistantContext() {
+  const aliases = assistantAliases();
+  const current = metrics(state, selectedMonth);
+  const cutoff = state.settings.asof;
+  const activeProjects = state.projects.filter(project =>
+    project.status !== 'Cancelado' && project.status !== 'Finalizado'
+  );
+  const requiredSkills = [...new Set(state.requirements
+    .filter(requirement => requirement.end >= cutoff && activeProjects.some(project => project.id === requirement.project))
+    .flatMap(requirement => (requirement.skills || []).map(skill => skill.id)))];
+  const availablePeople = new Map(current.people.map(person => [person.e.id, person]));
+  const consultants = state.employees
+    .filter(employee => employee.eligible && active(employee, cutoff))
+    .map(employee => {
+      const person = availablePeople.get(employee.id);
+      const availabilityStatus = person ? statusOf(person) : 'Sin capacidad en el periodo';
+      const available = Boolean(person && ['Disponible', 'Parcial'].includes(availabilityStatus)
+        && (by(state.roles, employee.role)?.multi || person.planned <= .01));
+      const skills = requiredSkills.map(id => {
+        const definition = by(state.skills, id);
+        const assessment = currentAssessment(state, employee.id, id, cutoff);
+        const validUntil = assessment ? expires(assessment.date, state.settings.reviewMonths) : '';
+        const valid = Boolean(assessment && validUntil >= cutoff);
+        return {
+          name: definition?.name || id,
+          level: valid ? assessment.level : null,
+          status: valid ? 'Vigente' : assessment ? 'Vencida' : 'Sin evaluación',
+          validUntil
+        };
+      });
+      return {
+        alias: aliases.employees.get(employee.id),
+        role: lookup('roles', employee.role),
+        available,
+        availabilityStatus,
+        freeHours: person ? Math.round(person.free * 100) / 100 : 0,
+        skills
+      };
+    });
+  const staffing = [];
+  for (const requirement of state.requirements.filter(item =>
+    item.end >= cutoff && activeProjects.some(project => project.id === item.project)
+  )) {
+    const project = by(state.projects, requirement.project);
+    if (!project) continue;
+    const need = { ...requirement, start: maxDate(requirement.start, cutoff) };
+    const matches = state.employees
+      .filter(employee => employee.eligible)
+      .map(employee => match(state, employee, need, { skills: requirement.skills || [] }));
+    const assigned = state.assignments
+      .filter(assignment => assignment.status === 'Confirmada'
+        && assignment.project === requirement.project
+        && (assignment.requirement === requirement.id || (!assignment.requirement && assignment.role === requirement.role)))
+      .map(assignment => assignment.employee);
+    const candidates = matches
+      .filter(candidate => candidate.ok && !assigned.includes(candidate.e.id))
+      .map(candidate => aliases.employees.get(candidate.e.id))
+      .filter(Boolean);
+    const estimate = current.cover.detail.find(item => item.q.id === requirement.id);
+    staffing.push({
+      project: aliases.projects.get(project.id),
+      role: lookup('roles', requirement.role),
+      required: requirement.count,
+      assigned: estimate?.assigned ?? 0,
+      estimated: estimate?.n ?? 0,
+      status: estimate?.staffingStatus || 'Sin cobertura',
+      candidateCount: candidates.length,
+      candidates,
+      skills: (requirement.skills || []).map(skill => ({
+        name: lookup('skills', skill.id),
+        level: skill.level
+      }))
+    });
+  }
+  const skillCoverage = activeProjects.flatMap(project =>
+    projectSkillCoverage(state, project.id).map(item => ({
+      project: aliases.projects.get(project.id),
+      skill: lookup('skills', item.id),
+      minimumLevel: item.level,
+      covered: item.covered,
+      total: item.total,
+      status: item.status
+    }))
+  );
+  const profitability = current.fs.map(finance => ({
+    project: aliases.projects.get(finance.p.id),
+    revenuePlan: finance.revenue,
+    costPlan: finance.cost,
+    profitPlan: finance.profit,
+    marginPlan: finance.margin,
+    targetMargin: finance.p.target,
+    marginDeviationPP: finance.dev === null ? null : Math.round(finance.dev * 10000) / 100,
+    actualApprovedLaborCost: finance.actualCost,
+    forecastRevenue: finance.forecastRevenue,
+    forecastCost: finance.forecastCost,
+    forecastProfit: finance.forecastProfit,
+    forecastMargin: finance.forecastMargin,
+    forecastMode: finance.forecastMode
+  }));
+  const eligibleCount = current.people.filter(person => active(person.e, cutoff)).length;
+  const availableCount = consultants.filter(consultant => consultant.available).length;
+  const payrollTotal = current.pay;
+  const payrollAllocated = current.alloc;
+  const payrollUnallocated = current.unalloc;
+  const scrubbedAlerts = alertList(state, selectedMonth, current).map(alert => {
+    let title = alert.title;
+    for (const employee of state.employees) {
+      title = title.split(employee.name).join(aliases.employees.get(employee.id));
+      title = title.split(employee.id).join(aliases.employees.get(employee.id));
+    }
+    for (const project of state.projects) {
+      title = title.split(project.name).join(aliases.projects.get(project.id));
+      title = title.split(project.id).join(aliases.projects.get(project.id));
+    }
+    return { severity: alert.severity, area: alert.sub.split(' · ').pop(), title };
+  });
+  const releases = current.releases.map(release => ({
+    consultant: aliases.employees.get(release.e.id),
+    date: release.date,
+    days: days(cutoff, release.date)
+  }));
+  return {
+    period: selectedMonth,
+    cutoff,
+    summary: {
+      availability: { available: availableCount, eligible: eligibleCount },
+      utilization: {
+        plannedHours: Math.round(current.planned * 100) / 100,
+        capacityHours: Math.round(current.cap * 100) / 100,
+        freeHours: Math.round(current.free * 100) / 100,
+        percent: current.util
+      },
+      payroll: {
+        plannedTotal: payrollTotal,
+        allocated: payrollAllocated,
+        unallocated: payrollUnallocated
+      }
+    },
+    consultants,
+    staffing,
+    skillCoverage,
+    profitability,
+    releases,
+    alerts: scrubbedAlerts
+  };
+}
+
+function sanitizeAssistantMessage(value) {
+  const aliases = assistantAliases();
+  const replacements = [];
+  for (const employee of state.employees) {
+    replacements.push([employee.name, aliases.employees.get(employee.id)], [employee.id, aliases.employees.get(employee.id)]);
+  }
+  for (const project of state.projects) {
+    replacements.push([project.name, aliases.projects.get(project.id)], [project.id, aliases.projects.get(project.id)]);
+  }
+  for (const client of state.clients) {
+    replacements.push([client.name, aliases.clients.get(client.id)], [client.id, aliases.clients.get(client.id)]);
+  }
+  let output = value;
+  for (const [source, alias] of replacements.sort((a, b) => b[0].length - a[0].length)) {
+    if (source) output = output.replace(new RegExp(source.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), alias);
+  }
+  return output;
+}
+
+function assistantEscapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, character => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[character]);
+}
+
+function assistantRenderInline(value) {
+  const codeSegments = [];
+  let output = String(value ?? '').replace(/`([^`\n]+)`/g, (match, code) => {
+    const token = `\u0000CODE${codeSegments.length}\u0000`;
+    codeSegments.push(`<code>${assistantEscapeHtml(code)}</code>`);
+    return token;
+  });
+  output = assistantEscapeHtml(output)
+    .replace(/\*\*(.+?)\*\*|__(.+?)__/g, (match, a, b) => `<strong>${a || b}</strong>`)
+    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '<em>$1</em>')
+    .replace(/(?<!_)_([^_\n]+)_(?!_)/g, '<em>$1</em>');
+  for (let index = 0; index < codeSegments.length; index += 1) {
+    output = output.split(`\u0000CODE${index}\u0000`).join(codeSegments[index]);
+  }
+  return output;
+}
+
+function assistantTableCells(line) {
+  let source = line.trim();
+  if (source.startsWith('|')) source = source.slice(1);
+  if (source.endsWith('|') && !source.endsWith('\\|')) source = source.slice(0, -1);
+  const cells = [];
+  let cell = '';
+  let inCode = false;
+  for (let index = 0; index < source.length; index += 1) {
+    const character = source[index];
+    if (character === '\\' && source[index + 1] === '|') {
+      cell += '|';
+      index += 1;
+    } else if (character === '`') {
+      inCode = !inCode;
+      cell += character;
+    } else if (character === '|' && !inCode) {
+      cells.push(cell.trim());
+      cell = '';
+    } else {
+      cell += character;
+    }
+  }
+  cells.push(cell.trim());
+  return cells;
+}
+
+function assistantTableAlignments(line) {
+  const cells = assistantTableCells(line);
+  if (!cells.length || cells.some(cell => !/^:?-{3,}:?$/.test(cell))) return null;
+  return cells.map(cell => cell.startsWith(':') && cell.endsWith(':')
+    ? 'center'
+    : cell.endsWith(':') ? 'right' : 'left');
+}
+
+function assistantHasTableHeader(lines, index) {
+  return Boolean(lines[index]?.includes('|')
+    && lines[index + 1]?.includes('|')
+    && assistantTableAlignments(lines[index + 1]));
+}
+
+function assistantRenderTable(lines, start) {
+  const headers = assistantTableCells(lines[start]);
+  const alignments = assistantTableAlignments(lines[start + 1]) || [];
+  const renderCell = (tag, value, index) =>
+    `<${tag} class="assistant-align-${alignments[index] || 'left'}">${assistantRenderInline(value)}</${tag}>`;
+  const rows = [];
+  let index = start + 2;
+  while (index < lines.length && lines[index].trim() && lines[index].includes('|')) {
+    const cells = assistantTableCells(lines[index]);
+    rows.push(`<tr>${headers.map((header, cellIndex) => renderCell('td', cells[cellIndex] || '', cellIndex)).join('')}</tr>`);
+    index += 1;
+  }
+  return {
+    html: `<div class="assistant-table-wrap"><table class="assistant-table"><thead><tr>${headers.map((header, cellIndex) => renderCell('th', header, cellIndex)).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`,
+    next: index
+  };
+}
+
+function assistantIsFence(line) {
+  return /^\s{0,3}```/.test(line);
+}
+
+function assistantIsHorizontalRule(line) {
+  return /^\s{0,3}(?:(?:\*\s*){3,}|(?:-\s*){3,}|(?:_\s*){3,})$/.test(line);
+}
+
+function assistantListMatch(line) {
+  return line.match(/^\s{0,3}([-+*]|\d+[.)])\s+(.+)$/);
+}
+
+function assistantIsBlockStart(lines, index) {
+  const line = lines[index];
+  return /^\s{0,3}#{1,6}\s+/.test(line)
+    || assistantIsFence(line)
+    || assistantIsHorizontalRule(line)
+    || assistantListMatch(line)
+    || assistantHasTableHeader(lines, index);
+}
+
+function assistantRenderMarkdown(markdown) {
+  const lines = String(markdown ?? '').replace(/\r\n?/g, '\n').split('\n');
+  const blocks = [];
+  let index = 0;
+  while (index < lines.length) {
+    const line = lines[index];
+    if (!line.trim()) {
+      index += 1;
+      continue;
+    }
+    if (assistantIsFence(line)) {
+      const code = [];
+      index += 1;
+      while (index < lines.length && !assistantIsFence(lines[index])) {
+        code.push(lines[index]);
+        index += 1;
+      }
+      if (index < lines.length) index += 1;
+      blocks.push(`<pre class="assistant-code-block"><code>${assistantEscapeHtml(code.join('\n'))}</code></pre>`);
+      continue;
+    }
+    if (assistantHasTableHeader(lines, index)) {
+      const table = assistantRenderTable(lines, index);
+      blocks.push(table.html);
+      index = table.next;
+      continue;
+    }
+    const heading = line.match(/^\s{0,3}(#{1,6})\s+(.+?)\s*#*\s*$/);
+    if (heading) {
+      const tag = `h${Math.min(5, heading[1].length + 2)}`;
+      blocks.push(`<${tag}>${assistantRenderInline(heading[2])}</${tag}>`);
+      index += 1;
+      continue;
+    }
+    if (assistantIsHorizontalRule(line)) {
+      blocks.push('<hr class="assistant-markdown-rule">');
+      index += 1;
+      continue;
+    }
+    const list = assistantListMatch(line);
+    if (list) {
+      const ordered = /^\d/.test(list[1]);
+      const tag = ordered ? 'ol' : 'ul';
+      const items = [];
+      while (index < lines.length) {
+        const item = assistantListMatch(lines[index]);
+        if (!item || /^\d/.test(item[1]) !== ordered) break;
+        items.push(`<li>${assistantRenderInline(item[2])}</li>`);
+        index += 1;
+      }
+      blocks.push(`<${tag}>${items.join('')}</${tag}>`);
+      continue;
+    }
+    const paragraph = [line.trim()];
+    index += 1;
+    while (index < lines.length && lines[index].trim() && !assistantIsBlockStart(lines, index)) {
+      paragraph.push(lines[index].trim());
+      index += 1;
+    }
+    blocks.push(`<p>${paragraph.map(assistantRenderInline).join('<br>')}</p>`);
+  }
+  return blocks.join('');
+}
+
+function assistantRetrySeconds() {
+  return Math.max(0, Math.ceil((assistantRetryAt - Date.now()) / 1000));
+}
+
+function assistantScheduleRetryRefresh() {
+  const seconds = assistantRetrySeconds();
+  if (!assistantRetryPending || !seconds || assistantRetryTimer) return;
+  assistantRetryTimer = setTimeout(() => {
+    assistantRetryTimer = null;
+    if (page === 'assistant') render();
+  }, seconds * 1000 + 25);
+}
+
+function assistantScrollToLatest() {
+  const history = $('assistant-history');
+  if (history) history.scrollTop = history.scrollHeight;
+}
+
+function assistantReferenceDetails(aliases) {
+  const projects = [...aliases.projects].map(([id, alias]) => `${alias} = ${esc(lookup('projects', id))}`);
+  const consultants = [...aliases.employees].map(([id, alias]) => `${alias} = ${esc(lookup('employees', id))}`);
+  return `<details class="assistant-references"><summary>Referencias de alias (solo visibles aquí)</summary><div class="assistant-reference-list"><strong>Proyectos</strong>${projects.map(item => `<span>${item}</span>`).join('')}<strong>Consultores</strong>${consultants.map(item => `<span>${item}</span>`).join('')}</div></details>`;
+}
+
+function assistantPage() {
+  const aliases = assistantAliases();
+  const messages = assistantHistory.map((message, index) => {
+    const isUser = message.role === 'user';
+    const copyButton = isUser ? '' : `<button type="button" class="assistant-copy" aria-label="Copiar respuesta ${index + 1}" onclick="copyAssistantResponse(${index})">${assistantCopiedIndex === index ? 'Copiado' : 'Copiar'}</button>`;
+    const content = isUser
+      ? `<div class="assistant-message-content">${assistantEscapeHtml(message.text)}</div>`
+      : `<div class="assistant-message-content assistant-markdown">${assistantRenderMarkdown(message.text)}</div>`;
+    return `<article class="assistant-message ${isUser ? 'user' : 'copilot'}"><div class="assistant-message-head"><strong>${isUser ? 'Tú' : 'OT Copilot'}</strong>${copyButton}</div>${content}</article>`;
+  }).join('');
+  const welcome = assistantHistory.length ? '' : `<div class="assistant-welcome"><h2>¿Cómo podemos mejorar tu operación hoy?</h2><p>Consulta talento, asignaciones y rentabilidad con datos actuales de la aplicación.</p></div>`;
+  const suggestions = assistantHistory.length ? '' : `<div class="assistant-suggestions">${ASSISTANT_SUGGESTIONS.map((question, index) =>
+    `<button type="button" class="assistant-suggestion" onclick="askAssistant(${JSON.stringify(question).replace(/"/g, '&quot;')})"><span aria-hidden="true">${['⌖', '♙', '◇', '↗', '▤', '◷'][index]}</span>${esc(question)}</button>`
+  ).join('')}</div>`;
+  const retrySeconds = assistantRetrySeconds();
+  const inputDisabled = assistantBusy || retrySeconds > 0;
+  const inputPlaceholder = retrySeconds ? `Disponible en ${retrySeconds} s` : 'Pregúntame sobre OT Consulting…';
+  const retryButton = assistantRetryPending
+    ? `<button type="button" class="assistant-retry" onclick="retryAssistant()" ${inputDisabled ? 'disabled' : ''}>${retrySeconds ? `Reintentar en ${retrySeconds} s` : 'Reintentar'}</button>`
+    : '';
+  const connectionText = assistantConnection === 'checking' || assistantConnection === 'unknown'
+    ? 'Conectando con el servidor local…'
+    : assistantConnection === 'ready'
+      ? 'Gemini conectado'
+      : assistantConnection === 'configured'
+        ? 'Servidor local listo'
+      : assistantConnection === 'unconfigured'
+        ? 'Configura GEMINI_API_KEY en .env'
+        : assistantConnection === 'error'
+          ? 'Error al consultar Gemini'
+        : 'No se pudo conectar al servidor local';
+  const connectionClass = assistantConnection === 'ready' ? 'connected' : ['unconfigured', 'offline', 'error'].includes(assistantConnection) ? 'disconnected' : '';
+  assistantScheduleRetryRefresh();
+  setTimeout(assistantScrollToLatest, 0);
+  return heading('Asistente IA','') + `<section class="assistant-panel">
+    <div class="assistant-brand"><span class="assistant-mark" aria-hidden="true">✦</span><div><strong>OT Copilot — Powered by Gemini</strong><small>Información del prototipo · solo lectura</small></div><span class="assistant-connection ${connectionClass}" role="status">${esc(connectionText)}</span></div>
+    ${welcome}
+    ${suggestions}
+    <div id="assistant-history" class="assistant-history" role="log" aria-live="polite">${messages}${assistantBusy ? '<div class="assistant-loading" role="status"><span class="assistant-typing"><i></i><i></i><i></i></span>OT Copilot está preparando una respuesta…</div>' : ''}</div>
+    ${assistantError ? `<div class="assistant-error" role="alert"><span>${esc(assistantError)}</span>${retryButton}</div>` : ''}
+    <div class="assistant-footer"><span>No incluyas datos personales ni salarios individuales. Se comparten cifras agregadas y alias.</span><button type="button" class="link" onclick="clearAssistantHistory()" ${assistantBusy || !assistantHistory.length ? 'disabled' : ''}>Limpiar conversación</button></div>
+    ${assistantReferenceDetails(aliases)}
+    <form class="assistant-composer" onsubmit="sendAssistant(event)"><textarea id="assistant-input" aria-label="Pregunta para OT Copilot" maxlength="1800" rows="2" placeholder="${esc(inputPlaceholder)}" ${inputDisabled ? 'disabled' : ''} onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();this.form.requestSubmit()}"></textarea><button type="submit" class="assistant-send" aria-label="Enviar mensaje" ${inputDisabled ? 'disabled' : ''}>➤</button></form>
+  </section>`;
+}
+
+async function checkAssistantConnection() {
+  assistantConnection = 'checking';
+  if (page === 'assistant') render();
+  try {
+    const response = await fetch('/api/health', { headers: { Accept: 'application/json' } });
+    let result;
+    try {
+      result = await response.json();
+    } catch {
+      throw new Error('El servidor respondió con un formato no válido. Intenta de nuevo.');
+    }
+    assistantConnection = response.ok && result.configured ? 'configured' : 'unconfigured';
+    if (!response.ok) assistantError = 'No se pudo consultar el servidor local.';
+  } catch {
+    assistantConnection = 'offline';
+  }
+  if (page === 'assistant') render();
+}
+
+function saveAssistantRetryAt() {
+  try {
+    if (assistantRetryAt > 0) localStorage.setItem(ASSISTANT_RETRY_KEY, String(assistantRetryAt));
+    else localStorage.removeItem(ASSISTANT_RETRY_KEY);
+  } catch {
+    assistantError = 'No se pudo guardar el tiempo de espera en este navegador.';
+  }
+}
+
+async function requestAssistant(question, isRetry = false) {
+  if (assistantBusy || !question) return;
+  if (assistantRetrySeconds() > 0) {
+    assistantError = `Espera ${assistantRetrySeconds()} segundos antes de volver a consultar.`;
+    render();
+    return;
+  }
+  if (isRetry && !assistantRetryPending) return;
+  if (!isRetry) {
+    assistantHistory.push({ role: 'user', text: question });
+    assistantHistory = assistantHistory.slice(-24);
+    assistantRetryQuestion = '';
+    assistantRetryPending = false;
+    assistantRetryAt = 0;
+    saveAssistantRetryAt();
+    saveAssistantHistory();
+  }
+  assistantError = '';
+  assistantBusy = true;
+  render();
+  assistantScrollToLatest();
+  try {
+    const requestHistory = assistantHistory.slice(0, -1);
+    while (requestHistory.length && requestHistory[requestHistory.length - 1].role === 'user') requestHistory.pop();
+    requestHistory.push(assistantHistory[assistantHistory.length - 1]);
+    const messages = requestHistory.slice(-12).map(message => ({
+      role: message.role,
+      text: sanitizeAssistantMessage(message.text)
+    }));
+    const response = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ messages, context: assistantContext() })
+    });
+    if (response.status === 429) {
+      const requestedDelay = Number.parseInt(response.headers.get('Retry-After'), 10);
+      assistantRetryAt = Date.now() + Math.min(3600, Math.max(1, Number.isFinite(requestedDelay) ? requestedDelay : 60)) * 1000;
+      saveAssistantRetryAt();
+    }
+    const result = await response.json();
+    if (!response.ok || typeof result.reply !== 'string') {
+      throw new Error(result.error || 'No se recibió una respuesta válida.');
+    }
+    assistantHistory.push({ role: 'model', text: result.reply });
+    assistantHistory = assistantHistory.slice(-24);
+    saveAssistantHistory();
+    assistantConnection = 'ready';
+    assistantRetryQuestion = '';
+    assistantRetryPending = false;
+    assistantRetryAt = 0;
+    saveAssistantRetryAt();
+  } catch (error) {
+    assistantError = error instanceof TypeError
+      ? 'No se pudo conectar al servidor local. Inicia la aplicación con npm start.'
+      : error.message || 'No se pudo obtener una respuesta. Intenta de nuevo.';
+    assistantConnection = error instanceof TypeError ? 'offline' : 'error';
+    assistantRetryPending = assistantHistory.at(-1)?.role === 'user';
+    assistantRetryQuestion = assistantRetryPending ? assistantHistory.at(-1).text : '';
+    assistantScheduleRetryRefresh();
+  } finally {
+    assistantBusy = false;
+    render();
+    assistantScrollToLatest();
+  }
+}
+
+function sendAssistant(event) {
+  if (event?.preventDefault) event.preventDefault();
+  if (assistantBusy || assistantRetrySeconds() > 0) return;
+  const question = $('assistant-input')?.value.trim();
+  if (question) requestAssistant(question);
+}
+
+function retryAssistant() {
+  if (!assistantRetryPending || assistantBusy || assistantRetrySeconds() > 0) return;
+  requestAssistant(assistantRetryQuestion, true);
+}
+
+function askAssistant(question) {
+  const input = $('assistant-input');
+  if (input) input.value = question;
+  sendAssistant();
+}
+
+async function copyAssistantResponse(index) {
+  const message = assistantHistory[index];
+  if (!message || message.role !== 'model') return;
+  try {
+    if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+    await navigator.clipboard.writeText(message.text);
+    assistantCopiedIndex = index;
+    assistantError = '';
+    render();
+    setTimeout(() => {
+      if (assistantCopiedIndex !== index) return;
+      assistantCopiedIndex = -1;
+      if (page === 'assistant') render();
+    }, 1400);
+  } catch {
+    assistantError = 'No se pudo copiar la respuesta desde este navegador.';
+    render();
+  }
+}
+
+function clearAssistantHistory() {
+  if (assistantBusy) return;
+  if (assistantRetryTimer) clearTimeout(assistantRetryTimer);
+  assistantRetryTimer = null;
+  assistantHistory = [];
+  assistantError = '';
+  assistantRetryQuestion = '';
+  assistantRetryPending = false;
+  assistantRetryAt = 0;
+  assistantCopiedIndex = -1;
+  try {
+    localStorage.removeItem(ASSISTANT_HISTORY_KEY);
+    localStorage.removeItem(ASSISTANT_RETRY_KEY);
+  } catch {
+    assistantError = 'No se pudo borrar el historial local.';
+  }
+  render();
+}
 
 </script>
 <script>render();</script>

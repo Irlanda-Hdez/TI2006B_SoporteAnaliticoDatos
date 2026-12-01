@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: ot-consulting-hr-prototype
+    runtime: node
+    plan: free
+    rootDir: "Plataforma HR - Prototipo"
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: DEMO_PASSWORD
+        sync: false

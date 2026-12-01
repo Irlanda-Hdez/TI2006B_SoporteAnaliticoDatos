@@ -3,15 +3,28 @@
 
 ## Inicio rápido
 
-**Para presentar:** abre `OT_Consulting_Prototipo.html` en Chrome o Edge. Es un archivo autónomo que contiene la interfaz, lógica y datos iniciales; no requiere dependencias ni internet. Si el navegador restringe archivos locales, utiliza el servidor local indicado abajo.
-
-**Para editar:** abre la carpeta completa en Visual Studio Code. Desde la terminal, situada en esa carpeta, ejecuta:
+**Para iniciar la aplicación y OT Copilot:** usa Node.js 18.18 o posterior. Copia `.env.example` a `.env` si aún no existe y define `GEMINI_API_KEY` y una contraseña aleatoria `DEMO_PASSWORD` de al menos 16 caracteres (si `.env` ya existe, agrega la segunda variable sin reemplazar tu clave). `.env` está excluido de Git. Desde esta carpeta ejecuta:
 
 ```bash
-python -m http.server 8000
+npm start
 ```
 
-En Windows también puedes usar `py -m http.server 8000` si `python` no se reconoce. Abre http://localhost:8000/ en el navegador. La versión modular lee `data.json` al iniciar, por lo que requiere un servidor HTTP local (también sirve Live Server de VS Code).
+Abre http://localhost:3000 e ingresa la contraseña. No se requieren dependencias npm adicionales: el backend usa módulos integrados de Node.js. La aplicación usa el endpoint y modelo Gemini ya probados; la disponibilidad queda sujeta a la cuota gratuita de Google.
+
+**Para editar:** abre la carpeta completa en Visual Studio Code. La versión modular lee `data.json` al iniciar y guarda los cambios en `localStorage`; arráncala también con `npm start`. Para regenerar el HTML autónomo ejecuta `python build.py`. El asistente requiere el backend local, incluso al abrir ese HTML.
+
+El servidor escucha en `0.0.0.0` en el puerto `PORT` (3000 localmente), sirve una lista permitida de archivos y expone `/api/chat`. Una contraseña compartida de demostración se configura solo en el servidor con `DEMO_PASSWORD`; las sesiones usan una cookie `HttpOnly` y expiran en 8 horas. `/health` está disponible sin sesión para la monitorización del despliegue. Las solicitudes a Gemini están limitadas a 5 por minuto por instancia. La clave permanece en el servidor y no forma parte del frontend, respuestas ni respaldos. Antes de enviar una consulta, el navegador calcula resultados con el estado operativo actual y comparte con Gemini solo los datos requeridos por la función consultada: aliases de consultores/proyectos, métricas agregadas y habilidades pertinentes. No se envían nombres, IDs personales ni salarios individuales. Evita capturar información personal o confidencial.
+
+## Despliegue en Render (plan gratuito)
+
+El archivo `../render.yaml` configura un servicio web Node.js gratuito con raíz `Plataforma HR - Prototipo`, comando de instalación `npm install`, inicio `npm start` y monitorización en `/health`. En Render, crea un Blueprint desde el repositorio y proporciona los valores secretos cuando se soliciten:
+
+| Variable | Valor |
+|---|---|
+| `GEMINI_API_KEY` | La clave de Gemini, únicamente en el entorno del servidor |
+| `DEMO_PASSWORD` | Contraseña aleatoria de al menos 16 caracteres para la demostración |
+
+Render asigna `PORT` automáticamente; no lo configures manualmente. El servicio enlaza `0.0.0.0` y no requiere bases de datos, servicios de pago ni dependencias npm externas. El plan gratuito puede suspender el servicio por inactividad; la primera solicitud después de la suspensión puede tardar en responder. Los límites de Gemini y de disponibilidad del hosting gratuito dependen de sus proveedores.
 
 ## Archivos
 
@@ -20,6 +33,7 @@ En Windows también puedes usar `py -m http.server 8000` si `python` no se recon
 | index.html | Estructura HTML de la aplicación modular |
 | styles.css | Tema claro, rojo corporativo, diseño responsivo |
 | app.js | Navegación, vistas, tablas, KPIs y manejo del estado local |
+| assistant.js / assistant.css | Chat OT Copilot, Markdown seguro, copia de respuestas, reintentos y preparación anonimizada de datos actuales |
 | calculations.js | Motor de cálculo de capacidad, cobertura, nómina y rentabilidad |
 | validations.js | Validaciones de asignaciones, horas y referencias de respaldos JSON |
 | forms.js | Formularios, acciones, aprobaciones, importación CSV de horas y respaldos |
@@ -28,7 +42,11 @@ En Windows también puedes usar `py -m http.server 8000` si `python` no se recon
 | build.py | Regenera el HTML autónomo a partir de los archivos anteriores |
 | OT_Consulting_Prototipo.html | Versión autónoma para presentar |
 | test_engine.cjs | Pruebas automatizadas de lógica, opcionales con Node.js 18+ |
+| server.cjs / server.test.cjs | Backend Gemini, autenticación de demostración, límite de solicitudes y pruebas |
+| package.json | Comandos `npm start` y `npm test` |
 | README.md | Manual técnico y de uso |
+| .env.example | Nombres de variables y valores placeholder para desarrollo local |
+| ../render.yaml | Configuración del servicio Render gratuito |
 
 ## Datos y respaldos
 La aplicación guarda los cambios en localStorage del navegador. Los datos de `data.json` solo son los datos iniciales: editar ese archivo no cambia automáticamente una sesión guardada. En Configuración > Restaurar JSON selecciona el archivo editado, o restablece los datos demo. La versión autónoma tiene los datos iniciales incrustados; para actualizarla tras editar código o datos ejecuta `python build.py`. La persistencia depende del navegador y del origen: las dos versiones pueden tener almacenamientos diferentes. Para mover cambios usa Configuración > Descargar JSON y Restaurar JSON. El JSON conserva registros operativos, no genera tablas analíticas.
@@ -55,6 +73,6 @@ Se eliminó completamente el módulo Exportación BI, incluyendo la interfaz y l
 - El periodo financiero inicial es noviembre de 2026. Corte operativo inicial 29/11/2026. El horizonte de planeación se inicia en octubre de 2026 y es configurable hacia adelante. Los resultados no tienen que coincidir con Power BI porque se usa un dataset ficticio independiente de 24 colaboradores.
 
 ## Pruebas y límites
-Ejecuta `node test_engine.cjs` para comprobar sintaxis, validación de respaldo, nómina, precio fijo, costos históricos, cobertura, margen ponderado, disponibilidad, selección parcial de habilidades y cobertura colectiva del equipo. Estas pruebas usan los datos iniciales y casos focalizados del planeador. Se recorrieron las doce pantallas del HTML autónomo en Chromium mediante carga de su contenido y se verificó la descarga/restauración JSON. El entorno de pruebas bloqueó navegación directa a archivos locales y localhost, por lo que no se verificó la carga HTTP modular de extremo a extremo ni la persistencia entre sesiones en ese entorno. No se realizó una regresión exhaustiva de todos los formularios.
+Ejecuta `npm test` para verificar autenticación, sesiones, límite de solicitudes, backend, datos anonimizados, function calling, renderizado seguro de Markdown, archivos privados y los cálculos/validaciones del motor. El asistente es de solo lectura y no modifica asignaciones ni registros. El historial de chat se conserva aparte en `localStorage` y no se incluye en respaldos JSON.
 
-Es un prototipo funcional frontend de un solo usuario, no un sistema productivo ni una modificación directa del sistema existente. Los controles de aprobación son demostrativos y no representan autenticación o RBAC real. No hay backend, auditoría inviolable, sincronización multiusuario, migración de datos reales, API, integración Google Workspace, facturación contable, módulo de activos, ni importación nativa XLSX de horas (sí CSV). Para producción se requieren un backend con base relacional, permisos efectivos, cifrado, control de concurrencia, auditoría y pruebas de aceptación del socio formador. No se deben introducir datos personales o salarios reales. Los cálculos son aproximaciones que deberán ser aprobadas por dirección. Los datos demo incluyen algunas evaluaciones vencidas y brechas para mostrar las alertas. El color corporativo se propuso en rojo #B91C1C (no se dispone del design system original).
+Es un prototipo funcional de demostración, no un sistema productivo ni una modificación directa del sistema existente. La protección con contraseña es compartida y no implementa cuentas individuales, RBAC, persistencia de negocio compartida ni auditoría inviolable. El límite de consultas se mantiene en memoria por instancia y se reinicia al reiniciar o suspender el servicio. Los controles de aprobación son demostrativos. No hay migración de datos reales, integración Google Workspace, facturación contable, módulo de activos ni importación XLSX (sí CSV). Para producción se requieren permisos efectivos, persistencia y controles adicionales. No se deben introducir datos personales o salarios reales. Los cálculos son aproximaciones que deberán ser aprobadas por dirección. Los datos demo incluyen algunas evaluaciones vencidas y brechas para mostrar las alertas. El color corporativo se propuso en rojo #B91C1C (no se dispone del design system original).

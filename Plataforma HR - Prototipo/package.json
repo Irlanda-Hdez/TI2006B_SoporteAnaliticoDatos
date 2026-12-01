@@ -1,0 +1,13 @@
+{
+  "name": "ot-consulting-hr-prototype",
+  "version": "2.0.0",
+  "private": true,
+  "description": "OT Consulting HR Management prototype with a local Gemini assistant",
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "scripts": {
+    "start": "node server.cjs",
+    "test": "node --test server.test.cjs && node test_engine.cjs"
+  }
+}
