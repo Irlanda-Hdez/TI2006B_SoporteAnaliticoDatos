@@ -1,0 +1,2613 @@
+{
+  "version": 1,
+  "departments": [
+    {
+      "id": "D0001",
+      "name": "Operaciones y Soporte",
+      "type": "Operativo",
+      "owner": "Dirección de operaciones",
+      "objective": "Entrega de servicios",
+      "status": "Activo"
+    },
+    {
+      "id": "D0002",
+      "name": "Administración y Finanzas",
+      "type": "Administrativo",
+      "owner": "Finanzas",
+      "objective": "Control financiero",
+      "status": "Activo"
+    },
+    {
+      "id": "D0003",
+      "name": "Comercial",
+      "type": "Comercial",
+      "owner": "Dirección comercial",
+      "objective": "Desarrollo de negocio",
+      "status": "Activo"
+    }
+  ],
+  "roles": [
+    {
+      "id": "R0001",
+      "name": "Consultor funcional senior",
+      "level": "Senior",
+      "dept": "D0001",
+      "multi": false,
+      "status": "Activo",
+      "description": "Consultor funcional senior"
+    },
+    {
+      "id": "R0002",
+      "name": "Consultor técnico analista",
+      "level": "Analista",
+      "dept": "D0001",
+      "multi": false,
+      "status": "Activo",
+      "description": "Consultor técnico analista"
+    },
+    {
+      "id": "R0003",
+      "name": "Gerente de proyectos",
+      "level": "Gerente",
+      "dept": "D0001",
+      "multi": true,
+      "status": "Activo",
+      "description": "Gerente de proyectos"
+    },
+    {
+      "id": "R0004",
+      "name": "Consultor junior",
+      "level": "Junior",
+      "dept": "D0001",
+      "multi": false,
+      "status": "Activo",
+      "description": "Consultor junior"
+    },
+    {
+      "id": "R0005",
+      "name": "Analista de finanzas",
+      "level": "Analista",
+      "dept": "D0002",
+      "multi": false,
+      "status": "Activo",
+      "description": "Analista de finanzas"
+    },
+    {
+      "id": "R0006",
+      "name": "Ejecutivo comercial",
+      "level": "Analista",
+      "dept": "D0003",
+      "multi": false,
+      "status": "Activo",
+      "description": "Ejecutivo comercial"
+    }
+  ],
+  "skills": [
+    {
+      "id": "H0001",
+      "name": "Oracle EBS",
+      "type": "Técnica",
+      "technology": "Oracle",
+      "status": "Activo"
+    },
+    {
+      "id": "H0002",
+      "name": "PL/SQL",
+      "type": "Técnica",
+      "technology": "Oracle",
+      "status": "Activo"
+    },
+    {
+      "id": "H0003",
+      "name": "Oracle Cloud",
+      "type": "Técnica",
+      "technology": "Oracle",
+      "status": "Activo"
+    },
+    {
+      "id": "H0004",
+      "name": "DBA",
+      "type": "Técnica",
+      "technology": "Oracle",
+      "status": "Activo"
+    },
+    {
+      "id": "H0005",
+      "name": "APEX",
+      "type": "Técnica",
+      "technology": "Oracle",
+      "status": "Activo"
+    },
+    {
+      "id": "H0006",
+      "name": "Java",
+      "type": "Técnica",
+      "technology": "Oracle",
+      "status": "Activo"
+    },
+    {
+      "id": "H0007",
+      "name": "Finanzas GL",
+      "type": "Técnica",
+      "technology": "Oracle",
+      "status": "Activo"
+    },
+    {
+      "id": "H0008",
+      "name": "Inventarios INV",
+      "type": "Técnica",
+      "technology": "Oracle",
+      "status": "Activo"
+    },
+    {
+      "id": "H0009",
+      "name": "Inglés",
+      "type": "Transversal",
+      "technology": "Idiomas",
+      "status": "Activo"
+    },
+    {
+      "id": "H0010",
+      "name": "Power BI",
+      "type": "Técnica",
+      "technology": "Datos y desarrollo",
+      "status": "Activo"
+    },
+    {
+      "id": "H0011",
+      "name": "Integraciones API",
+      "type": "Técnica",
+      "technology": "Datos y desarrollo",
+      "status": "Activo"
+    },
+    {
+      "id": "H0012",
+      "name": "Inteligencia artificial",
+      "type": "Técnica",
+      "technology": "Datos y desarrollo",
+      "status": "Activo"
+    }
+  ],
+  "clients": [
+    {
+      "id": "C0001",
+      "name": "METALSA",
+      "industry": "Manufactura",
+      "status": "Activo"
+    },
+    {
+      "id": "C0002",
+      "name": "Allegion",
+      "industry": "Manufactura",
+      "status": "Activo"
+    },
+    {
+      "id": "C0003",
+      "name": "Grupo Daltile",
+      "industry": "Manufactura",
+      "status": "Activo"
+    },
+    {
+      "id": "C0004",
+      "name": "Cliente demo 04",
+      "industry": "Servicios",
+      "status": "Activo"
+    },
+    {
+      "id": "C0005",
+      "name": "Cliente demo 05",
+      "industry": "Servicios",
+      "status": "Activo"
+    }
+  ],
+  "employees": [
+    {
+      "id": "OTC001",
+      "name": "Consultor demo 01",
+      "role": "R0004",
+      "dept": "D0001",
+      "status": "Activo",
+      "hire": "2022-01-10",
+      "end": "",
+      "eligible": true,
+      "hours": 176,
+      "salary": 30000,
+      "comp": [
+        {
+          "date": "2026-01-01",
+          "salary": 30000,
+          "hours": 176
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "OTC002",
+      "name": "Consultor demo 02",
+      "role": "R0001",
+      "dept": "D0001",
+      "status": "Activo",
+      "hire": "2022-01-10",
+      "end": "",
+      "eligible": true,
+      "hours": 176,
+      "salary": 36500,
+      "comp": [
+        {
+          "date": "2026-01-01",
+          "salary": 36500,
+          "hours": 176
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "OTC003",
+      "name": "Consultor demo 03",
+      "role": "R0001",
+      "dept": "D0001",
+      "status": "Activo",
+      "hire": "2022-01-10",
+      "end": "",
+      "eligible": true,
+      "hours": 176,
+      "salary": 43000,
+      "comp": [
+        {
+          "date": "2026-01-01",
+          "salary": 43000,
+          "hours": 176
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "OTC004",
+      "name": "Consultor demo 04",
+      "role": "R0002",
+      "dept": "D0001",
+      "status": "Activo",
+      "hire": "2022-01-10",
+      "end": "",
+      "eligible": true,
+      "hours": 176,
+      "salary": 49500,
+      "comp": [
+        {
+          "date": "2026-01-01",
+          "salary": 49500,
+          "hours": 176
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "OTC005",
+      "name": "Consultor demo 05",
+      "role": "R0003",
+      "dept": "D0001",
+      "status": "Activo",
+      "hire": "2022-01-10",
+      "end": "",
+      "eligible": true,
+      "hours": 176,
+      "salary": 56000,
+      "comp": [
+        {
+          "date": "2026-01-01",
+          "salary": 56000,
+          "hours": 176
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "OTC006",
+      "name": "Consultor demo 06",
+      "role": "R0004",
+      "dept": "D0001",
+      "status": "Activo",
+      "hire": "2022-01-10",
+      "end": "",
+      "eligible": true,
+      "hours": 176,
+      "salary": 62500,
+      "comp": [
+        {
+          "date": "2026-01-01",
+          "salary": 62500,
+          "hours": 176
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "OTC007",
+      "name": "Consultor demo 07",
+      "role": "R0002",
+      "dept": "D0001",
+      "status": "Activo",
+      "hire": "2022-01-10",
+      "end": "",
+      "eligible": true,
+      "hours": 176,
+      "salary": 69000,
+      "comp": [
+        {
+          "date": "2026-01-01",
+          "salary": 69000,
+          "hours": 176
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "OTC008",
+      "name": "Consultor demo 08",
+      "role": "R0001",
+      "dept": "D0001",
+      "status": "Activo",
+      "hire": "2022-01-10",
+      "end": "",
+      "eligible": true,
+      "hours": 176,
+      "salary": 30000,
+      "comp": [
+        {
+          "date": "2026-01-01",
+          "salary": 30000,
+          "hours": 176
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "OTC009",
+      "name": "Consultor demo 09",
+      "role": "R0001",
+      "dept": "D0001",
+      "status": "Activo",
+      "hire": "2022-01-10",
+      "end": "",
+      "eligible": true,
+      "hours": 176,
+      "salary": 36500,
+      "comp": [
+        {
+          "date": "2026-01-01",
+          "salary": 36500,
+          "hours": 176
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "OTC010",
+      "name": "Consultor demo 10",
+      "role": "R0003",
+      "dept": "D0001",
+      "status": "Activo",
+      "hire": "2022-01-10",
+      "end": "",
+      "eligible": true,
+      "hours": 176,
+      "salary": 43000,
+      "comp": [
+        {
+          "date": "2026-01-01",
+          "salary": 43000,
+          "hours": 176
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "OTC011",
+      "name": "Consultor demo 11",
+      "role": "R0004",
+      "dept": "D0001",
+      "status": "Activo",
+      "hire": "2022-01-10",
+      "end": "",
+      "eligible": true,
+      "hours": 176,
+      "salary": 49500,
+      "comp": [
+        {
+          "date": "2026-01-01",
+          "salary": 49500,
+          "hours": 176
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "OTC012",
+      "name": "Consultor demo 12",
+      "role": "R0001",
+      "dept": "D0001",
+      "status": "Activo",
+      "hire": "2022-01-10",
+      "end": "",
+      "eligible": true,
+      "hours": 176,
+      "salary": 56000,
+      "comp": [
+        {
+          "date": "2026-01-01",
+          "salary": 56000,
+          "hours": 176
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "OTC013",
+      "name": "Consultor demo 13",
+      "role": "R0002",
+      "dept": "D0001",
+      "status": "Activo",
+      "hire": "2022-01-10",
+      "end": "",
+      "eligible": true,
+      "hours": 176,
+      "salary": 62500,
+      "comp": [
+        {
+          "date": "2026-01-01",
+          "salary": 62500,
+          "hours": 176
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "OTC014",
+      "name": "Consultor demo 14",
+      "role": "R0001",
+      "dept": "D0001",
+      "status": "Activo",
+      "hire": "2022-01-10",
+      "end": "",
+      "eligible": true,
+      "hours": 176,
+      "salary": 69000,
+      "comp": [
+        {
+          "date": "2026-01-01",
+          "salary": 69000,
+          "hours": 176
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "OTC015",
+      "name": "Consultor demo 15",
+      "role": "R0001",
+      "dept": "D0001",
+      "status": "Activo",
+      "hire": "2022-01-10",
+      "end": "",
+      "eligible": true,
+      "hours": 176,
+      "salary": 30000,
+      "comp": [
+        {
+          "date": "2026-01-01",
+          "salary": 30000,
+          "hours": 176
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "OTC016",
+      "name": "Consultor demo 16",
+      "role": "R0004",
+      "dept": "D0001",
+      "status": "Activo",
+      "hire": "2022-01-10",
+      "end": "",
+      "eligible": true,
+      "hours": 176,
+      "salary": 36500,
+      "comp": [
+        {
+          "date": "2026-01-01",
+          "salary": 36500,
+          "hours": 176
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "OTC017",
+      "name": "Consultor demo 17",
+      "role": "R0001",
+      "dept": "D0001",
+      "status": "Activo",
+      "hire": "2022-01-10",
+      "end": "",
+      "eligible": true,
+      "hours": 176,
+      "salary": 43000,
+      "comp": [
+        {
+          "date": "2026-01-01",
+          "salary": 43000,
+          "hours": 176
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "OTC018",
+      "name": "Consultor demo 18",
+      "role": "R0001",
+      "dept": "D0001",
+      "status": "Activo",
+      "hire": "2022-01-10",
+      "end": "",
+      "eligible": true,
+      "hours": 176,
+      "salary": 49500,
+      "comp": [
+        {
+          "date": "2026-01-01",
+          "salary": 49500,
+          "hours": 176
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "OTC019",
+      "name": "Consultor demo 19",
+      "role": "R0002",
+      "dept": "D0001",
+      "status": "Activo",
+      "hire": "2022-01-10",
+      "end": "",
+      "eligible": true,
+      "hours": 176,
+      "salary": 56000,
+      "comp": [
+        {
+          "date": "2026-01-01",
+          "salary": 56000,
+          "hours": 176
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "OTC020",
+      "name": "Consultor demo 20",
+      "role": "R0001",
+      "dept": "D0001",
+      "status": "Activo",
+      "hire": "2022-01-10",
+      "end": "",
+      "eligible": true,
+      "hours": 176,
+      "salary": 62500,
+      "comp": [
+        {
+          "date": "2026-01-01",
+          "salary": 62500,
+          "hours": 176
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "OTC021",
+      "name": "Consultor demo 21",
+      "role": "R0004",
+      "dept": "D0001",
+      "status": "Activo",
+      "hire": "2022-01-10",
+      "end": "",
+      "eligible": true,
+      "hours": 176,
+      "salary": 69000,
+      "comp": [
+        {
+          "date": "2026-01-01",
+          "salary": 69000,
+          "hours": 176
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "OTC022",
+      "name": "Consultor demo 22",
+      "role": "R0002",
+      "dept": "D0001",
+      "status": "Baja",
+      "hire": "2022-01-10",
+      "end": "2026-09-30",
+      "eligible": true,
+      "hours": 176,
+      "salary": 30000,
+      "comp": [
+        {
+          "date": "2026-01-01",
+          "salary": 30000,
+          "hours": 176
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "OTC023",
+      "name": "Consultor demo 23",
+      "role": "R0005",
+      "dept": "D0002",
+      "status": "Activo",
+      "hire": "2022-01-10",
+      "end": "",
+      "eligible": false,
+      "hours": 176,
+      "salary": 36500,
+      "comp": [
+        {
+          "date": "2026-01-01",
+          "salary": 36500,
+          "hours": 176
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "OTC024",
+      "name": "Consultor demo 24",
+      "role": "R0006",
+      "dept": "D0003",
+      "status": "Activo",
+      "hire": "2022-01-10",
+      "end": "",
+      "eligible": false,
+      "hours": 176,
+      "salary": 43000,
+      "comp": [
+        {
+          "date": "2026-01-01",
+          "salary": 43000,
+          "hours": 176
+        }
+      ],
+      "notes": ""
+    }
+  ],
+  "assessments": [
+    {
+      "id": "EV0010001",
+      "employee": "OTC001",
+      "skill": "H0001",
+      "level": 1,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0010003",
+      "employee": "OTC001",
+      "skill": "H0003",
+      "level": 3,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0010004",
+      "employee": "OTC001",
+      "skill": "H0004",
+      "level": 4,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0010007",
+      "employee": "OTC001",
+      "skill": "H0007",
+      "level": 3,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0010008",
+      "employee": "OTC001",
+      "skill": "H0008",
+      "level": 4,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0010010",
+      "employee": "OTC001",
+      "skill": "H0010",
+      "level": 2,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0010011",
+      "employee": "OTC001",
+      "skill": "H0011",
+      "level": 3,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0020001",
+      "employee": "OTC002",
+      "skill": "H0001",
+      "level": 2,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0020002",
+      "employee": "OTC002",
+      "skill": "H0002",
+      "level": 3,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0020005",
+      "employee": "OTC002",
+      "skill": "H0005",
+      "level": 2,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0020006",
+      "employee": "OTC002",
+      "skill": "H0006",
+      "level": 3,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0020008",
+      "employee": "OTC002",
+      "skill": "H0008",
+      "level": 1,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0020009",
+      "employee": "OTC002",
+      "skill": "H0009",
+      "level": 2,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0020012",
+      "employee": "OTC002",
+      "skill": "H0012",
+      "level": 1,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0030003",
+      "employee": "OTC003",
+      "skill": "H0003",
+      "level": 1,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0030004",
+      "employee": "OTC003",
+      "skill": "H0004",
+      "level": 2,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0030006",
+      "employee": "OTC003",
+      "skill": "H0006",
+      "level": 4,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0030007",
+      "employee": "OTC003",
+      "skill": "H0007",
+      "level": 1,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0030010",
+      "employee": "OTC003",
+      "skill": "H0010",
+      "level": 4,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0030011",
+      "employee": "OTC003",
+      "skill": "H0011",
+      "level": 1,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0040001",
+      "employee": "OTC004",
+      "skill": "H0001",
+      "level": 4,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0040002",
+      "employee": "OTC004",
+      "skill": "H0002",
+      "level": 1,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0040004",
+      "employee": "OTC004",
+      "skill": "H0004",
+      "level": 3,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0040005",
+      "employee": "OTC004",
+      "skill": "H0005",
+      "level": 4,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0040008",
+      "employee": "OTC004",
+      "skill": "H0008",
+      "level": 3,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0040009",
+      "employee": "OTC004",
+      "skill": "H0009",
+      "level": 4,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0040011",
+      "employee": "OTC004",
+      "skill": "H0011",
+      "level": 2,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0040012",
+      "employee": "OTC004",
+      "skill": "H0012",
+      "level": 3,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0050002",
+      "employee": "OTC005",
+      "skill": "H0002",
+      "level": 2,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0050003",
+      "employee": "OTC005",
+      "skill": "H0003",
+      "level": 3,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0050006",
+      "employee": "OTC005",
+      "skill": "H0006",
+      "level": 2,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0050007",
+      "employee": "OTC005",
+      "skill": "H0007",
+      "level": 3,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0050009",
+      "employee": "OTC005",
+      "skill": "H0009",
+      "level": 1,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0050010",
+      "employee": "OTC005",
+      "skill": "H0010",
+      "level": 2,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0060001",
+      "employee": "OTC006",
+      "skill": "H0001",
+      "level": 2,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0060004",
+      "employee": "OTC006",
+      "skill": "H0004",
+      "level": 1,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0060005",
+      "employee": "OTC006",
+      "skill": "H0005",
+      "level": 2,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0060007",
+      "employee": "OTC006",
+      "skill": "H0007",
+      "level": 4,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0060008",
+      "employee": "OTC006",
+      "skill": "H0008",
+      "level": 1,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0060011",
+      "employee": "OTC006",
+      "skill": "H0011",
+      "level": 4,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0060012",
+      "employee": "OTC006",
+      "skill": "H0012",
+      "level": 1,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0070002",
+      "employee": "OTC007",
+      "skill": "H0002",
+      "level": 4,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0070003",
+      "employee": "OTC007",
+      "skill": "H0003",
+      "level": 1,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0070005",
+      "employee": "OTC007",
+      "skill": "H0005",
+      "level": 3,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0070006",
+      "employee": "OTC007",
+      "skill": "H0006",
+      "level": 4,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0070009",
+      "employee": "OTC007",
+      "skill": "H0009",
+      "level": 3,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0070010",
+      "employee": "OTC007",
+      "skill": "H0010",
+      "level": 4,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0070012",
+      "employee": "OTC007",
+      "skill": "H0012",
+      "level": 2,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0080001",
+      "employee": "OTC008",
+      "skill": "H0001",
+      "level": 4,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0080003",
+      "employee": "OTC008",
+      "skill": "H0003",
+      "level": 2,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0080004",
+      "employee": "OTC008",
+      "skill": "H0004",
+      "level": 3,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0080007",
+      "employee": "OTC008",
+      "skill": "H0007",
+      "level": 2,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0080008",
+      "employee": "OTC008",
+      "skill": "H0008",
+      "level": 3,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0080010",
+      "employee": "OTC008",
+      "skill": "H0010",
+      "level": 1,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0080011",
+      "employee": "OTC008",
+      "skill": "H0011",
+      "level": 2,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0090001",
+      "employee": "OTC009",
+      "skill": "H0001",
+      "level": 1,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0090002",
+      "employee": "OTC009",
+      "skill": "H0002",
+      "level": 2,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0090005",
+      "employee": "OTC009",
+      "skill": "H0005",
+      "level": 1,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0090006",
+      "employee": "OTC009",
+      "skill": "H0006",
+      "level": 2,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0090008",
+      "employee": "OTC009",
+      "skill": "H0008",
+      "level": 4,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0090009",
+      "employee": "OTC009",
+      "skill": "H0009",
+      "level": 1,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0090012",
+      "employee": "OTC009",
+      "skill": "H0012",
+      "level": 4,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0100003",
+      "employee": "OTC010",
+      "skill": "H0003",
+      "level": 4,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0100004",
+      "employee": "OTC010",
+      "skill": "H0004",
+      "level": 1,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0100006",
+      "employee": "OTC010",
+      "skill": "H0006",
+      "level": 3,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0100007",
+      "employee": "OTC010",
+      "skill": "H0007",
+      "level": 4,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0100010",
+      "employee": "OTC010",
+      "skill": "H0010",
+      "level": 3,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0100011",
+      "employee": "OTC010",
+      "skill": "H0011",
+      "level": 4,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0110001",
+      "employee": "OTC011",
+      "skill": "H0001",
+      "level": 3,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0110002",
+      "employee": "OTC011",
+      "skill": "H0002",
+      "level": 4,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0110004",
+      "employee": "OTC011",
+      "skill": "H0004",
+      "level": 2,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0110005",
+      "employee": "OTC011",
+      "skill": "H0005",
+      "level": 3,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0110008",
+      "employee": "OTC011",
+      "skill": "H0008",
+      "level": 2,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0110009",
+      "employee": "OTC011",
+      "skill": "H0009",
+      "level": 3,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0110011",
+      "employee": "OTC011",
+      "skill": "H0011",
+      "level": 1,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0110012",
+      "employee": "OTC011",
+      "skill": "H0012",
+      "level": 2,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0120002",
+      "employee": "OTC012",
+      "skill": "H0002",
+      "level": 1,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0120003",
+      "employee": "OTC012",
+      "skill": "H0003",
+      "level": 2,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0120006",
+      "employee": "OTC012",
+      "skill": "H0006",
+      "level": 1,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0120007",
+      "employee": "OTC012",
+      "skill": "H0007",
+      "level": 2,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0120009",
+      "employee": "OTC012",
+      "skill": "H0009",
+      "level": 4,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0120010",
+      "employee": "OTC012",
+      "skill": "H0010",
+      "level": 1,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0130001",
+      "employee": "OTC013",
+      "skill": "H0001",
+      "level": 1,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0130004",
+      "employee": "OTC013",
+      "skill": "H0004",
+      "level": 4,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0130005",
+      "employee": "OTC013",
+      "skill": "H0005",
+      "level": 1,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0130007",
+      "employee": "OTC013",
+      "skill": "H0007",
+      "level": 3,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0130008",
+      "employee": "OTC013",
+      "skill": "H0008",
+      "level": 4,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0130011",
+      "employee": "OTC013",
+      "skill": "H0011",
+      "level": 3,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0130012",
+      "employee": "OTC013",
+      "skill": "H0012",
+      "level": 4,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0140002",
+      "employee": "OTC014",
+      "skill": "H0002",
+      "level": 3,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0140003",
+      "employee": "OTC014",
+      "skill": "H0003",
+      "level": 4,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0140005",
+      "employee": "OTC014",
+      "skill": "H0005",
+      "level": 2,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0140006",
+      "employee": "OTC014",
+      "skill": "H0006",
+      "level": 3,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0140009",
+      "employee": "OTC014",
+      "skill": "H0009",
+      "level": 2,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0140010",
+      "employee": "OTC014",
+      "skill": "H0010",
+      "level": 3,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0140012",
+      "employee": "OTC014",
+      "skill": "H0012",
+      "level": 1,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0150001",
+      "employee": "OTC015",
+      "skill": "H0001",
+      "level": 3,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0150003",
+      "employee": "OTC015",
+      "skill": "H0003",
+      "level": 1,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0150004",
+      "employee": "OTC015",
+      "skill": "H0004",
+      "level": 2,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0150007",
+      "employee": "OTC015",
+      "skill": "H0007",
+      "level": 1,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0150008",
+      "employee": "OTC015",
+      "skill": "H0008",
+      "level": 2,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0150010",
+      "employee": "OTC015",
+      "skill": "H0010",
+      "level": 4,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0150011",
+      "employee": "OTC015",
+      "skill": "H0011",
+      "level": 1,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0160001",
+      "employee": "OTC016",
+      "skill": "H0001",
+      "level": 4,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0160002",
+      "employee": "OTC016",
+      "skill": "H0002",
+      "level": 1,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0160005",
+      "employee": "OTC016",
+      "skill": "H0005",
+      "level": 4,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0160006",
+      "employee": "OTC016",
+      "skill": "H0006",
+      "level": 1,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0160008",
+      "employee": "OTC016",
+      "skill": "H0008",
+      "level": 3,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0160009",
+      "employee": "OTC016",
+      "skill": "H0009",
+      "level": 4,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0160012",
+      "employee": "OTC016",
+      "skill": "H0012",
+      "level": 3,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0170003",
+      "employee": "OTC017",
+      "skill": "H0003",
+      "level": 3,
+      "date": "2026-02-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0170004",
+      "employee": "OTC017",
+      "skill": "H0004",
+      "level": 4,
+      "date": "2026-02-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0170006",
+      "employee": "OTC017",
+      "skill": "H0006",
+      "level": 2,
+      "date": "2026-02-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0170007",
+      "employee": "OTC017",
+      "skill": "H0007",
+      "level": 3,
+      "date": "2026-02-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0170010",
+      "employee": "OTC017",
+      "skill": "H0010",
+      "level": 2,
+      "date": "2026-02-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0170011",
+      "employee": "OTC017",
+      "skill": "H0011",
+      "level": 3,
+      "date": "2026-02-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0180001",
+      "employee": "OTC018",
+      "skill": "H0001",
+      "level": 2,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0180002",
+      "employee": "OTC018",
+      "skill": "H0002",
+      "level": 3,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0180004",
+      "employee": "OTC018",
+      "skill": "H0004",
+      "level": 1,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0180005",
+      "employee": "OTC018",
+      "skill": "H0005",
+      "level": 2,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0180008",
+      "employee": "OTC018",
+      "skill": "H0008",
+      "level": 1,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0180009",
+      "employee": "OTC018",
+      "skill": "H0009",
+      "level": 2,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0180011",
+      "employee": "OTC018",
+      "skill": "H0011",
+      "level": 4,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0180012",
+      "employee": "OTC018",
+      "skill": "H0012",
+      "level": 1,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0190002",
+      "employee": "OTC019",
+      "skill": "H0002",
+      "level": 4,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0190003",
+      "employee": "OTC019",
+      "skill": "H0003",
+      "level": 1,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0190006",
+      "employee": "OTC019",
+      "skill": "H0006",
+      "level": 4,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0190007",
+      "employee": "OTC019",
+      "skill": "H0007",
+      "level": 1,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0190009",
+      "employee": "OTC019",
+      "skill": "H0009",
+      "level": 3,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0190010",
+      "employee": "OTC019",
+      "skill": "H0010",
+      "level": 4,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0200001",
+      "employee": "OTC020",
+      "skill": "H0001",
+      "level": 4,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0200004",
+      "employee": "OTC020",
+      "skill": "H0004",
+      "level": 3,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0200005",
+      "employee": "OTC020",
+      "skill": "H0005",
+      "level": 4,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0200007",
+      "employee": "OTC020",
+      "skill": "H0007",
+      "level": 2,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0200008",
+      "employee": "OTC020",
+      "skill": "H0008",
+      "level": 3,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0200011",
+      "employee": "OTC020",
+      "skill": "H0011",
+      "level": 2,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0200012",
+      "employee": "OTC020",
+      "skill": "H0012",
+      "level": 3,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0210002",
+      "employee": "OTC021",
+      "skill": "H0002",
+      "level": 2,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0210003",
+      "employee": "OTC021",
+      "skill": "H0003",
+      "level": 3,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0210005",
+      "employee": "OTC021",
+      "skill": "H0005",
+      "level": 1,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0210006",
+      "employee": "OTC021",
+      "skill": "H0006",
+      "level": 2,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0210009",
+      "employee": "OTC021",
+      "skill": "H0009",
+      "level": 1,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0210010",
+      "employee": "OTC021",
+      "skill": "H0010",
+      "level": 2,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0210012",
+      "employee": "OTC021",
+      "skill": "H0012",
+      "level": 4,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0220001",
+      "employee": "OTC022",
+      "skill": "H0001",
+      "level": 2,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0220003",
+      "employee": "OTC022",
+      "skill": "H0003",
+      "level": 4,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0220004",
+      "employee": "OTC022",
+      "skill": "H0004",
+      "level": 1,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0220007",
+      "employee": "OTC022",
+      "skill": "H0007",
+      "level": 4,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0220008",
+      "employee": "OTC022",
+      "skill": "H0008",
+      "level": 1,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0220010",
+      "employee": "OTC022",
+      "skill": "H0010",
+      "level": 3,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    },
+    {
+      "id": "EV0220011",
+      "employee": "OTC022",
+      "skill": "H0011",
+      "level": 4,
+      "date": "2026-10-01",
+      "reviewer": "RH / Operaciones",
+      "status": "Validada"
+    }
+  ],
+  "projects": [
+    {
+      "id": "P0001",
+      "name": "AMS Manufactura",
+      "client": "C0001",
+      "type": "Soporte",
+      "model": "Recurrente",
+      "fee": 220000,
+      "amount": 0,
+      "target": 0.28,
+      "start": "2026-10-01",
+      "end": "",
+      "manager": "OTC005",
+      "status": "En curso",
+      "currency": "MXN",
+      "discount": 0,
+      "budget": 100000,
+      "baselineRevenue": 150000,
+      "direct": 4000,
+      "review": "2027-01-15"
+    },
+    {
+      "id": "P0002",
+      "name": "Migración eBS",
+      "client": "C0002",
+      "type": "Migración",
+      "model": "Precio fijo",
+      "fee": 0,
+      "amount": 480000,
+      "target": 0.3,
+      "start": "2026-11-01",
+      "end": "2027-01-31",
+      "manager": "OTC005",
+      "status": "En curso",
+      "currency": "MXN",
+      "discount": 0,
+      "budget": 336000,
+      "baselineRevenue": 480000,
+      "direct": 4000,
+      "review": ""
+    },
+    {
+      "id": "P0003",
+      "name": "Soporte DBA",
+      "client": "C0003",
+      "type": "Soporte",
+      "model": "Por hora",
+      "fee": 0,
+      "amount": 0,
+      "target": 0.3,
+      "start": "2026-10-01",
+      "end": "2027-01-02",
+      "manager": "OTC010",
+      "status": "En curso",
+      "currency": "MXN",
+      "discount": 0,
+      "budget": 100000,
+      "baselineRevenue": 150000,
+      "direct": 4000,
+      "review": ""
+    },
+    {
+      "id": "P0004",
+      "name": "Desarrollo de indicadores",
+      "client": "C0004",
+      "type": "Desarrollo",
+      "model": "Precio fijo",
+      "fee": 0,
+      "amount": 170000,
+      "target": 0.32,
+      "start": "2026-11-01",
+      "end": "2026-12-31",
+      "manager": "OTC010",
+      "status": "En curso",
+      "currency": "MXN",
+      "discount": 0,
+      "budget": 115600,
+      "baselineRevenue": 170000,
+      "direct": 18000,
+      "review": ""
+    },
+    {
+      "id": "P0005",
+      "name": "Oracle Cloud",
+      "client": "C0005",
+      "type": "Implementación",
+      "model": "Por hora",
+      "fee": 0,
+      "amount": 0,
+      "target": 0.3,
+      "start": "2026-12-01",
+      "end": "2027-03-31",
+      "manager": "OTC005",
+      "status": "Planeación",
+      "currency": "MXN",
+      "discount": 0,
+      "budget": 100000,
+      "baselineRevenue": 150000,
+      "direct": 4000,
+      "review": ""
+    },
+    {
+      "id": "P0006",
+      "name": "Hosting eBS",
+      "client": "C0001",
+      "type": "Soporte",
+      "model": "Recurrente",
+      "fee": 115000,
+      "amount": 0,
+      "target": 0.25,
+      "start": "2026-10-01",
+      "end": "",
+      "manager": "OTC010",
+      "status": "En curso",
+      "currency": "MXN",
+      "discount": 0,
+      "budget": 100000,
+      "baselineRevenue": 150000,
+      "direct": 4000,
+      "review": "2027-01-15"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "Q0001",
+      "project": "P0001",
+      "role": "R0001",
+      "skills": [
+        {
+          "id": "H0001",
+          "level": 3
+        }
+      ],
+      "count": 1,
+      "hours": 80,
+      "start": "2026-10-01",
+      "end": "2027-03-31",
+      "priority": "Obligatorio"
+    },
+    {
+      "id": "Q0002",
+      "project": "P0001",
+      "role": "R0002",
+      "skills": [
+        {
+          "id": "H0002",
+          "level": 3
+        }
+      ],
+      "count": 1,
+      "hours": 60,
+      "start": "2026-10-01",
+      "end": "2027-03-31",
+      "priority": "Obligatorio"
+    },
+    {
+      "id": "Q0003",
+      "project": "P0002",
+      "role": "R0001",
+      "skills": [
+        {
+          "id": "H0001",
+          "level": 3
+        }
+      ],
+      "count": 1,
+      "hours": 100,
+      "start": "2026-11-01",
+      "end": "2027-01-31",
+      "priority": "Obligatorio"
+    },
+    {
+      "id": "Q0004",
+      "project": "P0002",
+      "role": "R0002",
+      "skills": [
+        {
+          "id": "H0005",
+          "level": 2
+        }
+      ],
+      "count": 1,
+      "hours": 80,
+      "start": "2026-11-01",
+      "end": "2027-01-31",
+      "priority": "Obligatorio"
+    },
+    {
+      "id": "Q0005",
+      "project": "P0003",
+      "role": "R0001",
+      "skills": [
+        {
+          "id": "H0004",
+          "level": 4
+        }
+      ],
+      "count": 1,
+      "hours": 80,
+      "start": "2026-10-01",
+      "end": "2027-01-02",
+      "priority": "Obligatorio"
+    },
+    {
+      "id": "Q0006",
+      "project": "P0004",
+      "role": "R0002",
+      "skills": [
+        {
+          "id": "H0010",
+          "level": 3
+        }
+      ],
+      "count": 1,
+      "hours": 80,
+      "start": "2026-11-01",
+      "end": "2026-12-31",
+      "priority": "Obligatorio"
+    },
+    {
+      "id": "Q0007",
+      "project": "P0005",
+      "role": "R0001",
+      "skills": [
+        {
+          "id": "H0003",
+          "level": 3
+        }
+      ],
+      "count": 2,
+      "hours": 100,
+      "start": "2026-12-01",
+      "end": "2027-03-31",
+      "priority": "Obligatorio"
+    },
+    {
+      "id": "Q0008",
+      "project": "P0006",
+      "role": "R0002",
+      "skills": [
+        {
+          "id": "H0002",
+          "level": 2
+        }
+      ],
+      "count": 1,
+      "hours": 80,
+      "start": "2026-10-01",
+      "end": "2027-03-31",
+      "priority": "Obligatorio"
+    }
+  ],
+  "assignments": [
+    {
+      "id": "A0001",
+      "employee": "OTC001",
+      "project": "P0001",
+      "role": "R0004",
+      "start": "2026-10-01",
+      "end": "",
+      "review": "2027-01-15",
+      "hours": 120,
+      "billable": 120,
+      "rate": 850,
+      "status": "Confirmada",
+      "exception": "",
+      "requirement": ""
+    },
+    {
+      "id": "A0002",
+      "employee": "OTC002",
+      "project": "P0002",
+      "role": "R0001",
+      "start": "2026-11-01",
+      "end": "2027-01-31",
+      "review": "",
+      "hours": 130,
+      "billable": 120,
+      "rate": 900,
+      "status": "Confirmada",
+      "exception": "",
+      "requirement": ""
+    },
+    {
+      "id": "A0003",
+      "employee": "OTC003",
+      "project": "P0003",
+      "role": "R0001",
+      "start": "2026-10-01",
+      "end": "2027-01-02",
+      "review": "",
+      "hours": 100,
+      "billable": 90,
+      "rate": 950,
+      "status": "Confirmada",
+      "exception": "",
+      "requirement": ""
+    },
+    {
+      "id": "A0004",
+      "employee": "OTC004",
+      "project": "P0004",
+      "role": "R0002",
+      "start": "2026-11-01",
+      "end": "2026-12-31",
+      "review": "",
+      "hours": 100,
+      "billable": 85,
+      "rate": 850,
+      "status": "Confirmada",
+      "exception": "",
+      "requirement": ""
+    },
+    {
+      "id": "A0005",
+      "employee": "OTC005",
+      "project": "P0001",
+      "role": "R0003",
+      "start": "2026-10-01",
+      "end": "",
+      "review": "2027-01-15",
+      "hours": 48,
+      "billable": 40,
+      "rate": 1100,
+      "status": "Confirmada",
+      "exception": "",
+      "requirement": ""
+    },
+    {
+      "id": "A0006",
+      "employee": "OTC005",
+      "project": "P0002",
+      "role": "R0003",
+      "start": "2026-11-01",
+      "end": "2027-01-31",
+      "review": "",
+      "hours": 50,
+      "billable": 45,
+      "rate": 1100,
+      "status": "Confirmada",
+      "exception": "",
+      "requirement": ""
+    },
+    {
+      "id": "A0007",
+      "employee": "OTC006",
+      "project": "P0006",
+      "role": "R0004",
+      "start": "2026-10-01",
+      "end": "",
+      "review": "2027-01-15",
+      "hours": 100,
+      "billable": 90,
+      "rate": 850,
+      "status": "Confirmada",
+      "exception": "",
+      "requirement": ""
+    },
+    {
+      "id": "A0008",
+      "employee": "OTC007",
+      "project": "P0001",
+      "role": "R0002",
+      "start": "2026-10-01",
+      "end": "",
+      "review": "2027-01-15",
+      "hours": 125,
+      "billable": 120,
+      "rate": 850,
+      "status": "Confirmada",
+      "exception": "",
+      "requirement": ""
+    },
+    {
+      "id": "A0009",
+      "employee": "OTC008",
+      "project": "P0003",
+      "role": "R0001",
+      "start": "2026-10-01",
+      "end": "2027-01-02",
+      "review": "",
+      "hours": 110,
+      "billable": 100,
+      "rate": 900,
+      "status": "Confirmada",
+      "exception": "",
+      "requirement": ""
+    },
+    {
+      "id": "A0010",
+      "employee": "OTC010",
+      "project": "P0003",
+      "role": "R0003",
+      "start": "2026-10-01",
+      "end": "2027-01-02",
+      "review": "",
+      "hours": 48,
+      "billable": 40,
+      "rate": 1100,
+      "status": "Confirmada",
+      "exception": "",
+      "requirement": ""
+    },
+    {
+      "id": "A0011",
+      "employee": "OTC010",
+      "project": "P0004",
+      "role": "R0003",
+      "start": "2026-11-01",
+      "end": "2026-12-31",
+      "review": "",
+      "hours": 48,
+      "billable": 40,
+      "rate": 1100,
+      "status": "Confirmada",
+      "exception": "",
+      "requirement": ""
+    },
+    {
+      "id": "A0012",
+      "employee": "OTC011",
+      "project": "P0002",
+      "role": "R0004",
+      "start": "2026-11-01",
+      "end": "2027-01-31",
+      "review": "",
+      "hours": 120,
+      "billable": 110,
+      "rate": 850,
+      "status": "Confirmada",
+      "exception": "",
+      "requirement": ""
+    },
+    {
+      "id": "A0013",
+      "employee": "OTC012",
+      "project": "P0005",
+      "role": "R0001",
+      "start": "2026-12-01",
+      "end": "2027-03-31",
+      "review": "",
+      "hours": 140,
+      "billable": 130,
+      "rate": 950,
+      "status": "Confirmada",
+      "exception": "",
+      "requirement": ""
+    }
+  ],
+  "times": [
+    {
+      "id": "T0001",
+      "employee": "OTC001",
+      "assignment": "A0001",
+      "date": "2026-11-10",
+      "hours": 6,
+      "billable": 5,
+      "activity": "Consultoría facturable",
+      "status": "Aprobada",
+      "approver": "PM demo"
+    },
+    {
+      "id": "T0002",
+      "employee": "OTC002",
+      "assignment": "A0002",
+      "date": "2026-11-10",
+      "hours": 6,
+      "billable": 5,
+      "activity": "Consultoría facturable",
+      "status": "Aprobada",
+      "approver": "PM demo"
+    },
+    {
+      "id": "T0003",
+      "employee": "OTC003",
+      "assignment": "A0003",
+      "date": "2026-11-10",
+      "hours": 6,
+      "billable": 5,
+      "activity": "Consultoría facturable",
+      "status": "Aprobada",
+      "approver": "PM demo"
+    },
+    {
+      "id": "T0004",
+      "employee": "OTC004",
+      "assignment": "A0004",
+      "date": "2026-11-10",
+      "hours": 6,
+      "billable": 5,
+      "activity": "Consultoría facturable",
+      "status": "Aprobada",
+      "approver": "PM demo"
+    },
+    {
+      "id": "T0005",
+      "employee": "OTC005",
+      "assignment": "A0005",
+      "date": "2026-11-10",
+      "hours": 6,
+      "billable": 5,
+      "activity": "Consultoría facturable",
+      "status": "Pendiente",
+      "approver": ""
+    },
+    {
+      "id": "T0006",
+      "employee": "OTC005",
+      "assignment": "A0006",
+      "date": "2026-11-10",
+      "hours": 6,
+      "billable": 5,
+      "activity": "Consultoría facturable",
+      "status": "Aprobada",
+      "approver": "PM demo"
+    },
+    {
+      "id": "T0007",
+      "employee": "OTC006",
+      "assignment": "A0007",
+      "date": "2026-11-10",
+      "hours": 6,
+      "billable": 5,
+      "activity": "Consultoría facturable",
+      "status": "Aprobada",
+      "approver": "PM demo"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "B0001",
+      "employee": "OTC013",
+      "start": "2026-11-23",
+      "end": "2026-11-30",
+      "hours": 8,
+      "type": "Vacaciones"
+    },
+    {
+      "id": "B0002",
+      "employee": "OTC014",
+      "start": "2026-11-01",
+      "end": "2026-12-31",
+      "hours": 2,
+      "type": "Capacitación"
+    }
+  ],
+  "settings": {
+    "overhead": 20,
+    "reference": 176,
+    "reviewMonths": 6,
+    "marginTolerance": 0,
+    "holidays": [
+      "2026-11-16",
+      "2026-12-25",
+      "2027-01-01"
+    ],
+    "asof": "2026-11-29",
+    "horizon": "2027-03-31"
+  },
+  "policies": [
+    {
+      "date": "2026-01-01",
+      "overhead": 20
+    }
+  ],
+  "dismissed": {},
+  "audit": []
+}
