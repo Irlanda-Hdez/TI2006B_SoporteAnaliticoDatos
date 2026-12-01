@@ -10,6 +10,8 @@ const MODEL = 'gemini-3.5-flash-lite';
 const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
 const MAX_BODY_BYTES = 256 * 1024;
 const MAX_MESSAGES = 12;
+const MAX_GEMINI_STEPS = 3;
+const MAX_REPLY_CHARS = 8000;
 const MAX_PASSWORD_BYTES = 512;
 const SESSION_COOKIE = 'otc_demo_session';
 const SESSION_TTL_MS = 8 * 60 * 60 * 1000;
@@ -43,8 +45,7 @@ const SYSTEM_INSTRUCTION = [
 const TOOL_DECLARATIONS = [
   {
     name: 'get_operational_summary',
-    description: 'Obtiene los indicadores actuales de disponibilidad, utilización y nómina agregada del periodo seleccionado.',
-    parameters: { type: 'OBJECT', properties: {} }
+    description: 'Obtiene los indicadores actuales de disponibilidad, utilización y nómina agregada del periodo seleccionado.'
   },
   {
     name: 'list_available_consultants',
@@ -311,13 +312,56 @@ function normalizeMessages(input) {
   const messages = input.slice(-MAX_MESSAGES).map(message => {
     if (!message || !['user', 'model'].includes(message.role) || typeof message.text !== 'string') return null;
     const content = message.text.trim();
-    return content && content.length <= 2500
+    return content && content.length <= (message.role === 'model' ? MAX_REPLY_CHARS : 2500)
       ? { role: message.role, parts: [{ text: content }] }
       : null;
   });
   if (messages.some(message => !message) || messages[messages.length - 1].role !== 'user') return null;
   while (messages.length && messages[0].role !== 'user') messages.shift();
   return messages.length ? messages : null;
+}
+
+// Never log raw upstream messages: Google may echo request data in errors.
+function classifyGeminiError(data) {
+  const rawStatus = data?.error?.status;
+  const status = ['INVALID_ARGUMENT', 'FAILED_PRECONDITION', 'PERMISSION_DENIED',
+    'UNAUTHENTICATED', 'RESOURCE_EXHAUSTED', 'NOT_FOUND', 'UNAVAILABLE',
+    'INTERNAL', 'DEADLINE_EXCEEDED', 'CANCELLED', 'UNKNOWN'].includes(rawStatus)
+    ? rawStatus : 'UNSPECIFIED';
+  const message = typeof data?.error?.message === 'string' ? data.error.message : '';
+  let reason = 'OTHER';
+  if (/location|region|country|geograph/i.test(message) && /not supported|unavailable|not available|not allowed|restrict/i.test(message)) reason = 'REGION_RESTRICTION';
+  else if (/billing|paid tier|free tier/i.test(message)) reason = 'BILLING_OR_TIER';
+  else if (/api.key|credential/i.test(message)) reason = 'API_KEY';
+  else if (/thought.?signature/i.test(message)) reason = 'THOUGHT_SIGNATURE';
+  else if (/function.declaration|parameters|schema|properties/i.test(message)) reason = 'TOOL_SCHEMA';
+  else if (/function.call|function.response|tool.config/i.test(message)) reason = 'TOOL_PROTOCOL';
+  else if (/quota|rate.limit|resource.exhausted/i.test(message)) reason = 'QUOTA';
+  else if (/model.*(not found|not supported)/i.test(message)) reason = 'MODEL';
+  else if (/invalid json|unknown name|unknown field/i.test(message)) reason = 'REQUEST_FORMAT';
+  else if (/contents|role|parts/i.test(message)) reason = 'CONTENTS';
+  return { status, reason };
+}
+
+function geminiError(code, details = {}) {
+  return Object.assign(new Error('Gemini request failed'), { safeCode: code, ...details });
+}
+
+function candidateDetails(data) {
+  const candidate = data?.candidates?.[0];
+  const raw = candidate?.finishReason;
+  const finishReason = ['STOP', 'MAX_TOKENS', 'SAFETY', 'RECITATION', 'OTHER',
+    'BLOCKLIST', 'PROHIBITED_CONTENT', 'SPII', 'MALFORMED_FUNCTION_CALL',
+    'UNEXPECTED_TOOL_CALL', 'TOO_MANY_TOOL_CALLS', 'MISSING_THOUGHT_SIGNATURE',
+    'LANGUAGE', 'NO_IMAGE', 'IMAGE_SAFETY'].includes(raw) ? raw : 'UNSPECIFIED';
+  const parts = Array.isArray(candidate?.content?.parts) ? candidate.content.parts : [];
+  const usage = data?.usageMetadata || {};
+  const tokenCount = value => Number.isFinite(value) ? value : null;
+  return { finishReason, candidateCount: Array.isArray(data?.candidates) ? data.candidates.length : 0,
+    partTypes: parts.map(part => part.functionCall ? 'functionCall' : part.thought ? 'thought' : typeof part.text === 'string' ? 'text' : 'other').slice(0, 30),
+    promptTokens: tokenCount(usage.promptTokenCount), outputTokens: tokenCount(usage.candidatesTokenCount),
+    thoughtTokens: tokenCount(usage.thoughtsTokenCount),
+    blocked: Boolean(data?.promptFeedback?.blockReason && data.promptFeedback.blockReason !== 'BLOCK_REASON_UNSPECIFIED') };
 }
 
 async function geminiGenerate(fetchImpl, apiKey, body, phase) {
@@ -330,51 +374,69 @@ async function geminiGenerate(fetchImpl, apiKey, body, phase) {
       signal: AbortSignal.timeout(30000)
     });
   } catch {
-    throw Object.assign(new Error('Gemini connection failed'), { safeCode: `${phase}_CONNECTION` });
+    throw geminiError(`${phase}_CONNECTION`);
   }
   let data;
   try {
     data = await response.json();
   } catch {
-    throw Object.assign(new Error('Gemini response invalid'), { safeCode: `${phase}_INVALID_RESPONSE` });
+    if (!response.ok) throw geminiError(`${phase}_HTTP_${response.status}`, { upstreamStatus: response.status, diagnostic: { status: 'UNSPECIFIED', reason: 'NON_JSON_ERROR' } });
+    throw geminiError(`${phase}_INVALID_RESPONSE`);
   }
-  if (!response.ok) throw Object.assign(new Error('Gemini request failed'), { safeCode: `${phase}_HTTP_${response.status}` });
+  if (!response.ok) {
+    throw geminiError(`${phase}_HTTP_${response.status}`, { upstreamStatus: response.status, diagnostic: classifyGeminiError(data) });
+  }
   return data;
 }
 
 async function answerWithGemini(fetchImpl, apiKey, messages, context) {
   const shared = {
-    system_instruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
-    tools: [{ function_declarations: TOOL_DECLARATIONS }],
-    generationConfig: { temperature: 0.2, maxOutputTokens: 700 }
+    systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
+    tools: [{ functionDeclarations: TOOL_DECLARATIONS }],
+    generationConfig: { temperature: 0.2, maxOutputTokens: 4096, thinkingConfig: { thinkingLevel: 'MINIMAL' } }
   };
-  const first = await geminiGenerate(fetchImpl, apiKey, {
-    ...shared,
-    contents: messages,
-    tool_config: { function_calling_config: { mode: 'ANY' } }
-  }, 'TOOL_SELECTION');
-  const modelContent = first.candidates?.[0]?.content;
-  const calls = modelContent?.parts?.filter(part => part.functionCall) || [];
-  if (!calls.length) throw Object.assign(new Error('Gemini did not request business data'), { safeCode: 'NO_FUNCTION_CALL' });
+  const contents = [...messages];
   const allowed = new Set(TOOL_DECLARATIONS.map(tool => tool.name));
-  const responses = calls.filter(call => allowed.has(call.functionCall.name)).map(call => ({
-    functionResponse: {
-      name: call.functionCall.name,
-      response: { result: executeTool(context, call.functionCall.name, call.functionCall.args) }
+  let executed = 0;
+  for (let step = 0; step < MAX_GEMINI_STEPS; step++) {
+    // Force current business data initially, allow a follow-up tool round,
+    // then force a final text answer. At most three upstream requests per chat.
+    const mode = step === 0 ? 'ANY' : step === MAX_GEMINI_STEPS - 1 ? 'NONE' : 'AUTO';
+    const phase = step === 0 ? 'TOOL_SELECTION' : step === MAX_GEMINI_STEPS - 1 ? 'FINAL_RESPONSE' : 'TOOL_FOLLOWUP';
+    const data = await geminiGenerate(fetchImpl, apiKey, {
+      ...shared, contents, toolConfig: { functionCallingConfig: { mode } }
+    }, phase);
+    const diagnostic = candidateDetails(data);
+    const modelContent = data?.candidates?.[0]?.content;
+    const parts = Array.isArray(modelContent?.parts) ? modelContent.parts : [];
+    if (diagnostic.blocked || ['SAFETY', 'BLOCKLIST', 'PROHIBITED_CONTENT', 'SPII', 'RECITATION'].includes(diagnostic.finishReason)) {
+      throw geminiError(`${phase}_BLOCKED`, { diagnostic });
     }
-  }));
-  if (!responses.length) throw Object.assign(new Error('Gemini requested an unknown function'), { safeCode: 'UNKNOWN_FUNCTION' });
-  const final = await geminiGenerate(fetchImpl, apiKey, {
-    ...shared,
-    contents: [...messages, modelContent, { role: 'user', parts: responses }],
-    tool_config: { function_calling_config: { mode: 'NONE' } }
-  }, 'FINAL_RESPONSE');
-  const reply = (final.candidates?.[0]?.content?.parts || [])
-    .map(part => typeof part.text === 'string' ? part.text : '')
-    .join('')
-    .trim();
-  if (!reply) throw Object.assign(new Error('Gemini returned no answer'), { safeCode: 'EMPTY_FINAL_RESPONSE' });
-  return reply.slice(0, 8000);
+    if (diagnostic.finishReason === 'MAX_TOKENS') throw geminiError(`${phase}_MAX_TOKENS`, { diagnostic });
+    const calls = parts.filter(part => part.functionCall);
+    if (calls.length) {
+      if (mode === 'NONE' || calls.length > 20) throw geminiError(`${phase}_TOOL_LIMIT`, { diagnostic });
+      const responses = calls.map(part => {
+        const call = part.functionCall;
+        const known = allowed.has(call.name);
+        if (known) executed++;
+        return { functionResponse: {
+          name: call.name,
+          ...(typeof call.id === 'string' && call.id ? { id: call.id } : {}),
+          response: known ? { result: executeTool(context, call.name, call.args) } : { error: 'Función de consulta no disponible.' }
+        } };
+      });
+      if (!executed) throw geminiError('UNKNOWN_FUNCTION', { diagnostic });
+      // Retain the complete original model content and signatures, preserving order.
+      contents.push(modelContent, { role: 'user', parts: responses });
+      continue;
+    }
+    const reply = parts.filter(part => !part.thought && typeof part.text === 'string')
+      .map(part => part.text).join('').trim();
+    if (executed && reply && diagnostic.finishReason === 'STOP') return reply.slice(0, MAX_REPLY_CHARS);
+    throw geminiError(executed ? 'EMPTY_FINAL_RESPONSE' : 'NO_FUNCTION_CALL', { diagnostic });
+  }
+  throw geminiError('TOOL_ROUND_LIMIT');
 }
 
 function sendJson(response, status, body, headers = {}) {
@@ -493,7 +555,7 @@ function createServer(options = {}) {
     : CHAT_RATE_LIMIT;
   if (chatRateLimit < 1) throw new Error('Gemini rate limit must be at least one request per minute.');
   const fetchImpl = options.fetchImpl || globalThis.fetch;
-  const reportGeminiError = options.onGeminiError || (code => console.error('Gemini request failure:', code));
+  const reportGeminiError = options.onGeminiError || ((code, diagnostic) => console.error('Gemini request failure:', code, JSON.stringify(diagnostic || {})));
   const sessions = new Map();
   let chatWindowStartedAt = 0;
   let chatRequestCount = 0;
@@ -591,13 +653,24 @@ function createServer(options = {}) {
         const reply = await answerWithGemini(fetchImpl, apiKey, messages, context);
         return sendJson(response, 200, { reply });
       } catch (error) {
-        if (error.safeCode) reportGeminiError(error.safeCode);
-        const status = error.statusCode || 502;
+        if (error.safeCode) reportGeminiError(error.safeCode, error.diagnostic);
+        const status = error.statusCode || (error.upstreamStatus === 429 ? 429 : 502);
+        const reason = error.diagnostic?.reason;
         const message = status === 413
           ? 'La solicitud excede el tamaño permitido.'
           : status === 400
             ? 'La solicitud no contiene JSON válido.'
-            : 'No se pudo obtener una respuesta de Gemini. Revisa la conexión y vuelve a intentar.';
+            : status === 429
+              ? 'Gemini alcanzó un límite de consultas. Intenta más tarde.'
+              : reason === 'REGION_RESTRICTION'
+                ? 'Google no permite Gemini desde la ubicación del servidor. Contacta al administrador.'
+                : reason === 'BILLING_OR_TIER' || reason === 'API_KEY' || error.upstreamStatus === 403 || error.upstreamStatus === 401
+                  ? 'Gemini no está disponible con la configuración actual del servidor. Contacta al administrador.'
+                  : error.upstreamStatus === 400
+                    ? 'Gemini rechazó la solicitud. Contacta al administrador para revisar los registros.'
+                    : error.safeCode?.endsWith('_BLOCKED')
+                      ? 'Gemini no pudo responder a esta consulta. Intenta reformularla.'
+                      : 'No se pudo obtener una respuesta de Gemini. Revisa la conexión y vuelve a intentar.';
         return sendJson(response, status, { error: message });
       }
     }
