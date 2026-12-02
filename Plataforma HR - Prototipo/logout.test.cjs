@@ -1,0 +1,17 @@
+'use strict';
+const test=require('node:test');const assert=require('node:assert/strict');const {createServer}=require('./server.cjs');const {SCOPES}=require('./google-workspace.cjs');
+test('logout clears cookie, invalidates prior session, and preserves other sessions',async t=>{
+ const server=createServer({demoPassword:'test-password-1234',apiKey:'mock',googleEnv:k=>({GOOGLE_CLIENT_ID:'test',GOOGLE_CLIENT_SECRET:'test',GOOGLE_REDIRECT_URI:'http://127.0.0.1:3000/api/google/callback'})[k]||'',googleFetch:async()=>new Response(JSON.stringify({access_token:'test-token',expires_in:3600,scope:SCOPES.calendar.join(' ')}),{status:200})});
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));t.after(()=>{server.closeAllConnections();server.close();});const base='http://127.0.0.1:'+server.address().port;
+ const req=(route,{cookie,body,origin=base,secure=false}={})=>fetch(base+route,{redirect:'manual',method:body===undefined?'GET':'POST',headers:{...(cookie?{cookie}:{}),...(body===undefined?{}:{'content-type':'application/json',origin}),...(secure?{'x-forwarded-proto':'https'}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});
+ const login=async()=> (await req('/api/login',{body:{password:'test-password-1234'}})).headers.get('set-cookie').split(';')[0];
+ const a=await login(),b=await login();const start=await (await req('/api/google/connect',{cookie:a,body:{service:'calendar'}})).json();const state=new URL(start.url).searchParams.get('state');assert.match((await req('/api/google/callback?code=demo&state='+state,{cookie:a})).headers.get('location'),/conectado/);
+ assert.equal((await (await req('/api/google/status',{cookie:a})).json()).calendar.connected,true);
+ assert.equal((await req('/api/logout',{cookie:a})).status,405);
+ assert.equal((await req('/api/logout',{cookie:a,body:{},origin:'https://other.example'})).status,403);
+ assert.equal((await req('/api/google/status',{cookie:a})).status,200);
+ const out=await req('/api/logout',{cookie:a,body:{},secure:true});assert.equal(out.status,200);assert.match(out.headers.get('set-cookie'),/Max-Age=0/);assert.match(out.headers.get('set-cookie'),/HttpOnly/);assert.match(out.headers.get('set-cookie'),/; Secure/);assert.equal((await out.json()).authenticated,false);
+ assert.equal((await req('/api/google/status',{cookie:a})).status,401);assert.equal((await req('/api/chat',{cookie:a,body:{}})).status,401);assert.equal((await req('/api/agent/propose',{cookie:a,body:{}})).status,401);assert.match(await (await req('/',{cookie:a})).text(),/Ingresa la contraseña/);assert.equal((await req('/api/google/status',{cookie:b})).status,200);
+ const c=await login();assert.equal((await (await req('/api/google/status',{cookie:c})).json()).calendar.connected,false);assert.equal((await req('/api/logout',{cookie:a,body:{}})).status,200);
+});
+test('protected workspace HTML receives sidebar script',async t=>{const server=createServer({demoPassword:'test-password-1234'});await new Promise(r=>server.listen(0,'127.0.0.1',r));t.after(()=>{server.closeAllConnections();server.close();});const base='http://127.0.0.1:'+server.address().port;const r=await fetch(base+'/api/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({password:'test-password-1234'})});const cookie=r.headers.get('set-cookie').split(';')[0];const ws=await fetch(base+'/workspace',{headers:{cookie}});assert.equal(ws.status,200);assert.match(await ws.text(),/src="\/workspace-nav.js"/);assert.equal(ws.headers.get('cache-control'),'no-store');});

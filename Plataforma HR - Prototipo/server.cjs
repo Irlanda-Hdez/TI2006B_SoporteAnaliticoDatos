@@ -629,6 +629,21 @@ function createServer(options = {}) {
       const cookie = `${SESSION_COOKIE}=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${SESSION_TTL_MS / 1000}${secure ? '; Secure' : ''}`;
       return sendJson(response, 200, { authenticated: true }, { 'Set-Cookie': cookie });
     }
+    if (url.pathname === '/api/logout') {
+      if (request.method !== 'POST') return sendJson(response, 405, { error: 'Método no permitido.' }, { Allow: 'POST' });
+      if (!sameOrigin(request) || !request.headers['content-type']?.toLowerCase().startsWith('application/json')) {
+        return sendJson(response, 403, { error: 'Solicitud no permitida.' });
+      }
+      const session = sessionInfo(request);
+      if (session) {
+        sessions.delete(session.token);
+        workspace.clearSession(session.token);
+      }
+      const forwardedProtocol = String(request.headers['x-forwarded-proto'] || '').split(',')[0].trim();
+      const secure = Boolean(request.socket.encrypted) || forwardedProtocol === 'https';
+      const cookie = `${SESSION_COOKIE}=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT${secure ? '; Secure' : ''}`;
+      return sendJson(response, 200, { authenticated: false }, { 'Set-Cookie': cookie });
+    }
     if (url.pathname.startsWith('/api/google/')) {
       await workspace.handle(request, response, url);
       return;
@@ -714,6 +729,10 @@ function createServer(options = {}) {
         const html = content.toString('utf8');
         const additions = (html.includes('workspace-nav.js') ? '' : '<script src="/workspace-nav.js" defer></script>') + (html.includes('agent-actions.js') ? '' : '<link rel="stylesheet" href="/agent-actions.css"><script src="/agent-actions.js" defer></script>');
         if (additions) content = Buffer.from(html.replace(/<\/body>/i, additions + '</body>'));
+      }
+      if (file === 'workspace.html') {
+        const html = content.toString('utf8');
+        if (!html.includes('workspace-nav.js')) content = Buffer.from(html.replace(/<\/body>/i, '<script src="/workspace-nav.js" defer></script></body>'));
       }
       response.writeHead(200, {
         'Content-Type': CONTENT_TYPES[path.extname(file)] || 'application/octet-stream',
