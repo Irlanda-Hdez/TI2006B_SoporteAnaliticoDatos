@@ -7,7 +7,7 @@
     button.style.cssText='color:var(--red,#b91c1c);border-top:1px solid var(--line,#e3e6eb);border-radius:0;margin-top:16px;padding-top:14px';
     button.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5M15 12H3M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/></svg><span>Cerrar sesión</span>';
     button.addEventListener('click',async()=>{
-      if(!window.confirm('¿Cerrar sesión en HR Management? Tendrás que volver a conectar Calendar y Drive.'))return;
+      if(!window.confirm('¿Cerrar sesión en HR Management?'))return;
       button.disabled=true;
       try{
         const res=await fetch('/api/logout',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',cache:'no-store',body:'{}'});
