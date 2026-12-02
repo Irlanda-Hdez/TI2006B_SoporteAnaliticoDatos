@@ -1,0 +1,14 @@
+(() => {
+  function install(){
+    const nav=document.getElementById('nav');
+    if(nav&&!document.getElementById('workspace-navigation')){
+      const a=document.createElement('a');a.id='workspace-navigation';a.className='nav';a.href='/workspace';a.style.textDecoration='none';a.textContent='▦  Integraciones';nav.after(a);
+    }
+    if(!nav&&!document.getElementById('workspace-navigation')){const a=document.createElement('a');a.id='workspace-navigation';a.href='/workspace';a.textContent='Integraciones';a.style.cssText='position:fixed;bottom:16px;left:16px;z-index:1000;background:#b91c1c;color:white;padding:10px;border-radius:8px';document.body.append(a);}
+    const main=document.getElementById('main');const h=main?.querySelector('.heading');if(!h||h.querySelector('[data-workspace]'))return;
+    const name=h.querySelector('h1')?.textContent||'';let target,label;
+    if(/planeador|asignaciones/i.test(name)){target='calendar';label='Google Calendar';}else if(/proyectos|habilidades/i.test(name)){target=/habilidades/i.test(name)?'evidence':'drive';label='Google Drive';}else return;
+    const link=document.createElement('a');link.dataset.workspace='1';link.href='/workspace#'+target;link.textContent=label;link.style.cssText='display:inline-block;color:#b91c1c;font-weight:600;padding:8px';(h.querySelector('.actions')||h).append(link);
+  }
+  let scheduled=false;const obs=new MutationObserver(()=>{if(!scheduled){scheduled=true;requestAnimationFrame(()=>{scheduled=false;install();});}});obs.observe(document.body,{childList:true,subtree:true});install();
+})();

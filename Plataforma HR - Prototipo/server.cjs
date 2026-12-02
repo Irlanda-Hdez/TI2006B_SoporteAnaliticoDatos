@@ -5,6 +5,8 @@ const path = require('node:path');
 const http = require('node:http');
 const crypto = require('node:crypto');
 
+const { createWorkspace } = require('./google-workspace.cjs');
+const { propose } = require('./agent-actions.cjs');
 const ROOT = __dirname;
 const MODEL = 'gemini-3.5-flash-lite';
 const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
@@ -20,7 +22,7 @@ const CHAT_RATE_WINDOW_MS = 60 * 1000;
 const STATIC_FILES = new Set([
   'index.html', 'styles.css', 'assistant.css', 'bootstrap.js', 'calculations.js',
   'validations.js', 'app.js', 'forms.js', 'assistant.js', 'data.json',
-  'OT_Consulting_Prototipo.html'
+  'OT_Consulting_Prototipo.html', 'workspace.html', 'workspace.js', 'workspace-nav.js', 'workspace.css', 'agent-actions.js', 'agent-actions.css'
 ]);
 const CONTENT_TYPES = {
   '.css': 'text/css; charset=utf-8',
@@ -278,14 +280,14 @@ function executeTool(context, name, args = {}) {
   }
 }
 
-function readJson(request) {
+function readJson(request, maxBytes = MAX_BODY_BYTES) {
   return new Promise((resolve, reject) => {
     let size = 0;
     let tooLarge = false;
     const chunks = [];
     request.on('data', chunk => {
       size += chunk.length;
-      if (size > MAX_BODY_BYTES) {
+      if (size > maxBytes) {
         tooLarge = true;
         chunks.length = 0;
         return;
@@ -560,7 +562,7 @@ function createServer(options = {}) {
   let chatWindowStartedAt = 0;
   let chatRequestCount = 0;
 
-  function hasValidSession(request) {
+  function sessionInfo(request) {
     const cookie = String(request.headers.cookie || '').split(';')
       .map(part => part.trim())
       .find(part => part.startsWith(`${SESSION_COOKIE}=`));
@@ -571,8 +573,10 @@ function createServer(options = {}) {
       sessions.delete(token);
       return false;
     }
-    return true;
+    return { token, expires: expiresAt };
   }
+  const hasValidSession = request => Boolean(sessionInfo(request));
+  const workspace = createWorkspace({ getEnv: options.googleEnv || loadEnvironmentValue, fetchImpl: options.googleFetch || globalThis.fetch, readJson, sendJson, sessionInfo, sameOrigin });
 
   function consumeChatRequest() {
     const now = Date.now();
@@ -625,11 +629,31 @@ function createServer(options = {}) {
       const cookie = `${SESSION_COOKIE}=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${SESSION_TTL_MS / 1000}${secure ? '; Secure' : ''}`;
       return sendJson(response, 200, { authenticated: true }, { 'Set-Cookie': cookie });
     }
+    if (url.pathname.startsWith('/api/google/')) {
+      await workspace.handle(request, response, url);
+      return;
+    }
     if (!hasValidSession(request)) {
       if (request.method === 'GET' || request.method === 'HEAD') {
         return sendHtml(response, 200, request.method === 'HEAD' ? '' : LOGIN_PAGE);
       }
       return sendJson(response, 401, { error: 'Inicia sesión para continuar.' });
+    }
+    if (request.method === 'POST' && url.pathname === '/api/agent/propose') {
+      if (!sameOrigin(request)) return sendJson(response, 403, { error: 'Origen no permitido.' });
+      if (!apiKey) return sendJson(response, 503, { error: 'Gemini no está configurado.' });
+      if (!request.headers['content-type']?.toLowerCase().startsWith('application/json')) return sendJson(response, 415, { error: 'Se requiere JSON.' });
+      try {
+        const body = await readJson(request);
+        const retryAfter = consumeChatRequest();
+        if (retryAfter) return sendJson(response, 429, { error: 'Límite de consultas alcanzado. Intenta más tarde.' }, { 'Retry-After': String(retryAfter) });
+        const plan = await propose({ generate: geminiGenerate, fetchImpl, apiKey, body });
+        return sendJson(response, 200, { plan });
+      } catch (error) {
+        if (error.safeCode) reportGeminiError(error.safeCode, error.diagnostic);
+        const status = error.statusCode || (error.upstreamStatus === 429 ? 429 : 502);
+        return sendJson(response, status, { error: error.statusCode ? error.message : status === 429 ? 'Gemini alcanzó su cuota. Intenta más tarde.' : 'No se pudo preparar la acción con Gemini. Revisa los logs del servidor.' });
+      }
     }
     if (request.method === 'POST' && url.pathname === '/api/chat') {
       if (!sameOrigin(request)) return sendJson(response, 403, { error: 'Origen no permitido.' });
@@ -679,13 +703,18 @@ function createServer(options = {}) {
     }
     let file;
     try {
-      file = decodeURIComponent(url.pathname === '/' ? 'index.html' : url.pathname.slice(1));
+      file = decodeURIComponent(url.pathname === '/' ? 'index.html' : url.pathname === '/workspace' ? 'workspace.html' : url.pathname.slice(1));
     } catch {
       return sendJson(response, 400, { error: 'Ruta no válida.' });
     }
     if (!STATIC_FILES.has(file)) return sendJson(response, 404, { error: 'Recurso no encontrado.' });
     try {
-      const content = await fs.promises.readFile(path.join(ROOT, file));
+      let content = await fs.promises.readFile(path.join(ROOT, file));
+      if (file === 'index.html' || file === 'OT_Consulting_Prototipo.html') {
+        const html = content.toString('utf8');
+        const additions = (html.includes('workspace-nav.js') ? '' : '<script src="/workspace-nav.js" defer></script>') + (html.includes('agent-actions.js') ? '' : '<link rel="stylesheet" href="/agent-actions.css"><script src="/agent-actions.js" defer></script>');
+        if (additions) content = Buffer.from(html.replace(/<\/body>/i, additions + '</body>'));
+      }
       response.writeHead(200, {
         'Content-Type': CONTENT_TYPES[path.extname(file)] || 'application/octet-stream',
         'Cache-Control': 'no-store',
